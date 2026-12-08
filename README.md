@@ -28,3 +28,14 @@ The held-out schedule supplies skill/item sequence and length, which may reflect
 ## Next gate
 
 Investigate excessive feedback amplification with a separate development split, establish distinct stable learner variation and state dynamics, then evaluate on fresh schools/datasets. Test independent item selection, skill acquisition and long-term retention only once relevant observations are available. Keep deployment and educational effectiveness claims out of scope until independently validated.
+
+## v0.3 experimental branch
+
+See `PROTOCOL_V03.md`, `V03_FINDINGS.md`, `results_v03.json` and `report_v03.html`. The v0.3 model is a statistical trait/state prototype; it failed the prespecified improvement and full fidelity gates. Do not substitute it for v0.2 as the reference model.
+
+```sh
+python -m unittest discover -v
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python evaluate_v03.py /path/to/skill_builder_data.csv --out results_v03_fresh.json
+```
+
+The optional `--resume` flag reuses completed splits in the supplied output file; only use with the same code, data, and protocol. The previous results remain in the repository for comparison. No external validation or native IdentityOS integration is claimed.
