@@ -42,3 +42,25 @@ The optional `--resume` flag reuses completed splits in the supplied output file
 
 ## v0.3.1 calibration research
 See [protocol](PROTOCOL_V031.md), [findings](V031_FINDINGS.md) and [aggregate results](results_v031.json). Run `python evaluate_v031.py /path/to/skill_builder_data.csv` and `python -m unittest discover -v`. v0.2 remains the reference; adjusted-10 is a diagnostic candidate only.
+
+## v0.5 intervention prediction and native continuity
+
+See [protocol](PROTOCOL_V05.md), [findings](V05_FINDINGS.md) and [aggregate results](results_v05.json). The reference learner is unchanged. The committed numbers are an exploratory policy simulation, not human intervention effects.
+
+Native equivalence is measured against IdentityOS SDK 2.1.0 pinned to `91ae328e69b3edf14491ac85c8e3b27ed5fd661f`. Each matched profile is a real identity, each arm is an independent fork, and a fresh interpreter resumes and commits the forks. Event, checkpoint and aggregate traces are compared exactly.
+
+```sh
+# isolated environment (never the production identity store)
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install 'identityos @ git+https://github.com/IdentityOS/IdentityOS.git@91ae328e69b3edf14491ac85c8e3b27ed5fd661f'
+
+# 30 -> 100 -> 1024 matched profiles using a locally obtained CSV
+CSV=/path/to/skill_builder_data.csv PYTHON=.venv/bin/python ./run_native_scale.sh
+python summarize_native.py /tmp/opencode/iel-native-runs/p*-result.json --out results_v05_native.json
+python build_native_report.py results_v05_native.json --out NATIVE_EQUIVALENCE.md
+```
+
+External validation remains blocked on an independent custodian: see [dataset acquisition](DATASET_ACQUISITION.md), [custodian protocol](CUSTODIAN_PROTOCOL.md) and the [intervention support matrix](INTERVENTION_SUPPORT.md). No outcome-bearing file has been opened, and no specific trial outcome has been observed.
+
+The ASSISTments terms prohibit commercial use and redistribution; collaborators must obtain the data from the original source. No raw data, student identifiers, donor pools, individual traces, checkpoints or identity store files belong in Git.
