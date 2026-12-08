@@ -213,7 +213,11 @@ def test_fresh_interpreter_restores_predictions(
     agent = build_agent()
     assert checkpoint(agent) == population.checkpoint_of(identity)
     for problem in small_dataset.problems:
-        train_task(agent, small_dataset.task(problem))
+        evaluate_task(agent, small_dataset.task(problem), teaching="feedback")
+    assert any(
+        {-1, 1}.issubset(sublearner.y)
+        for sublearner in agent.when_learner.sub_learners.values()
+    ), "the restart test must cover a classifier trained on feedback"
     population.commit(identity, agent)
 
     comparison = list(small_dataset.problems)

@@ -48,7 +48,13 @@ describe different training regimes. No exact authenticated mapping was
 established from the two paper cohorts to dataset versions, tutor graphs,
 student-specific order, aligned first-attempt and KC records, or runnable
 historical model presets and one-back revision. No historical agreement, CI,
-or learning curve was recomputed. A code license is not a data license; follow
+or learning curve was recomputed. One archival lead is
+[AL_Core `935ea9e`](https://github.com/apprenticelearner/AL_Core/tree/935ea9e9f95dde3c0695fb23338c72b64a643cd2):
+its `LogicalWhereWhenHow` defaults to FOIL when, MostSpecific where, and
+`SimStudentHow`, which revisits earlier training examples. This candidate
+does not establish the paper's exact Version Space configuration, one-back
+implementation, or tutor and problem-order pairing. A code license is not a
+data license; follow
 [DATA_POLICY.md](DATA_POLICY.md) and applicable source terms before using any
 local educational artifacts. See [MIT notices](apprentice_learner/UPSTREAM_NOTICES.md).
 
@@ -143,6 +149,19 @@ and legal-action metrics.
   works from its checkout. `python al_outerloop/server.py --help` works from
   the outer-loop checkout; module invocation fails on its `controllers`
   import. Browser/CTAT interactions were not exercised.
+
+The recorded-state adapter suite passed 35 tests (282.92 s of pytest time).
+In the same-process JSON round-trip, all 480 canonical predictions matched.
+A fresh interpreter reproduced the 28 measured proposals and the checkpoint
+produced by an additional demonstration, including after training with both
+positive and negative feedback. In a separate local check, the
+writer process exited before a reader started; the reader matched all eight
+measured proposals and the checkpoint after a new demonstration. Two native forks shared a prefix,
+gave equal checkpoints following identical further training, and committing
+one left the persisted parent and sibling unchanged. Checks also covered stale
+writes, schema, configuration, and checksum rejection. Continuation was
+verified with `PYTHONHASHSEED=0`; changing Python or dependency versions is
+outside this evidence.
 
 ## Native continuation and IEL comparison
 
