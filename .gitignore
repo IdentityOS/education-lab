@@ -3,3 +3,4 @@
 *.joblib
 __pycache__/
 .venv/
+*.dev.json
