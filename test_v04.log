@@ -1,0 +1,51 @@
+test_adjustment (test_calibration.CalibrationTests.test_adjustment) ... ok
+test_checkpoint (test_calibration.CalibrationTests.test_checkpoint) ... ok
+test_determinism (test_calibration.CalibrationTests.test_determinism) ... ok
+test_isolation_and_unknown (test_calibration.CalibrationTests.test_isolation_and_unknown) ... ok
+test_refit (test_calibration.CalibrationTests.test_refit) ... ok
+test_schedule_only (test_calibration.CalibrationTests.test_schedule_only) ... ok
+test_shrinkage (test_calibration.CalibrationTests.test_shrinkage) ... ok
+test_supported_events (test_calibration.CalibrationTests.test_supported_events) ... ok
+test_deterministic (test_cognitive.CognitiveTests.test_deterministic) ... ok
+test_isolation (test_cognitive.CognitiveTests.test_isolation) ... ok
+test_probability_finite (test_cognitive.CognitiveTests.test_probability_finite) ... ok
+test_recovery (test_cognitive.CognitiveTests.test_recovery) ... ok
+test_restart (test_cognitive.CognitiveTests.test_restart) ... ok
+test_schedule_only (test_cognitive.CognitiveTests.test_schedule_only) ... ok
+test_supported_events (test_cognitive.CognitiveTests.test_supported_events) ... ok
+test_trait_immutable (test_cognitive.CognitiveTests.test_trait_immutable) ... ok
+test_unknown (test_cognitive.CognitiveTests.test_unknown) ... ok
+test_checkpoint (test_engine.EngineTests.test_checkpoint) ... ok
+test_determinism (test_engine.EngineTests.test_determinism) ... ok
+test_joint_support (test_engine.EngineTests.test_joint_support) ... ok
+test_schedule_only (test_engine.EngineTests.test_schedule_only) ... ok
+test_state_isolation (test_engine.EngineTests.test_state_isolation) ... ok
+test_teacher_budget (test_engine.EngineTests.test_teacher_budget) ... ok
+test_unknown_items (test_engine.EngineTests.test_unknown_items) ... ok
+test_independent (test_modular_v04.Tests.test_independent) ... ok
+test_joint_sampling (test_modular_v04.Tests.test_joint_sampling) ... ok
+test_memory (test_modular_v04.Tests.test_memory) ... ok
+test_memory_decay (test_modular_v04.Tests.test_memory_decay) ... ok
+test_reasoning_budget (test_modular_v04.Tests.test_reasoning_budget) ... ok
+test_restart (test_modular_v04.Tests.test_restart) ... ok
+test_sandbox (test_modular_v04.Tests.test_sandbox) ... ok
+test_state_recovery (test_modular_v04.Tests.test_state_recovery) ... ok
+test_cohort_disjoint (test_population_pilot.PopulationTests.test_cohort_disjoint) ... ok
+test_degenerate_pool (test_population_pilot.PopulationTests.test_degenerate_pool) ... ok
+test_invalid_calibration (test_population_pilot.PopulationTests.test_invalid_calibration) ... ok
+test_joint_events_and_determinism (test_population_pilot.PopulationTests.test_joint_events_and_determinism) ... ok
+test_offset_direction_and_regularization (test_population_pilot.PopulationTests.test_offset_direction_and_regularization) ... ok
+test_small_cohort_rejected (test_population_pilot.PopulationTests.test_small_cohort_rejected) ... ok
+test_all_schools_once_no_leakage (test_v032.ValidationTests.test_all_schools_once_no_leakage) ... ok
+test_bootstrap_reproducible (test_v032.ValidationTests.test_bootstrap_reproducible) ... ok
+test_cross_school_rejected (test_v032.ValidationTests.test_cross_school_rejected) ... ok
+test_external_adapter (test_v032.ValidationTests.test_external_adapter) ... ok
+test_invalid_score_rejected (test_v032.ValidationTests.test_invalid_score_rejected) ... ok
+test_missing_schema_rejected (test_v032.ValidationTests.test_missing_schema_rejected) ... ok
+test_missing_school_rejected (test_v032.ValidationTests.test_missing_school_rejected) ... ok
+test_school_count_rejected (test_v032.ValidationTests.test_school_count_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.083s
+
+OK
