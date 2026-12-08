@@ -1,5 +1,7 @@
 # IdentityOS Education Lab
 
+[Visit the research website](https://identityos.github.io/education-lab/)
+
 Public research infrastructure for longitudinal learner modeling, controlled educational simulation and independent scientific validation, built around [IdentityOS](https://github.com/IdentityOS/IdentityOS).
 
 Our long-term vision is to help researchers examine educational approaches before responsible human evaluation, eventually informing locally led educational innovation in Rwanda and elsewhere. IEL is not a validated substitute for students or classroom trials.
