@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "2": {
+      "practice_questions": 8.7451171875,
+      "threshold_attainment": 0.9404296875,
+      "first_response_seconds": 290.1822822265623,
+      "assessment_accuracy": 0.5966796874999997
+    },
+    "3": {
+      "practice_questions": 13.162109375,
+      "threshold_attainment": 0.8798828125,
+      "first_response_seconds": 457.8319882812504,
+      "assessment_accuracy": 0.6105957031249992
+    },
+    "4": {
+      "practice_questions": 17.4677734375,
+      "threshold_attainment": 0.7900390625,
+      "first_response_seconds": 616.864419921876,
+      "assessment_accuracy": 0.604573567708333
+    }
+  },
+  "contrasts": {
+    "2-vs-3": {
+      "practice_questions": {
+        "difference": -4.4169921875,
+        "mc95": [
+          -4.849658203125,
+          -3.9823974609375004
+        ]
+      },
+      "threshold_attainment": {
+        "difference": 0.060546875,
+        "mc95": [
+          0.0468505859375,
+          0.0751953125
+        ]
+      },
+      "first_response_seconds": {
+        "difference": -167.64970605468758,
+        "mc95": [
+          -212.20514750976534,
+          -130.97773916015646
+        ]
+      },
+      "assessment_accuracy": {
+        "difference": -0.013916015625000017,
+        "mc95": [
+          -0.028238932291666644,
+          2.034505208319107e-06
+        ]
+      }
+    },
+    "4-vs-3": {
+      "practice_questions": {
+        "difference": 4.3056640625,
+        "mc95": [
+          3.8552734375,
+          4.7597900390625
+        ]
+      },
+      "threshold_attainment": {
+        "difference": -0.08984375,
+        "mc95": [
+          -0.1064453125,
+          -0.0732421875
+        ]
+      },
+      "first_response_seconds": {
+        "difference": 159.03243164062505,
+        "mc95": [
+          134.06682866210923,
+          190.19536442871097
+        ]
+      },
+      "assessment_accuracy": {
+        "difference": -0.006022135416666664,
+        "mc95": [
+          -0.017333984374999993,
+          0.004803466796874989
+        ]
+      }
+    }
+  },
+  "learners_per_arm": 1024,
+  "practice_and_assessment_events": 77184,
+  "dataset_sha256": "f22e3fb7872c1784ce93b0f9ebabbe0cbcac4f896fd8b4a11667b9715d77dbdc",
+  "training_rows": 183356,
+  "training_students": 3063,
+  "held_out_rows": 31069,
+  "skills": 8,
+  "external_validation": "BLOCKED: independent RCT outcomes not available; no trial-level outcomes used",
+  "model": "unchanged v0.2",
+  "protocol_sha256": "7ec2395310b11fc94d6bda7a3140a080aa742b4b21b28ac8148988466fa69cf8"
+}

@@ -1,0 +1,25 @@
+name: IEL native IdentityOS smoke
+on:
+  pull_request:
+    branches: ['research/v0.5-intervention-validation']
+  push:
+    branches: ['research/v0.5-native-identity']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned native SDK and lab dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install 'identityos @ git+https://github.com/IdentityOS/IdentityOS.git@91ae328e69b3edf14491ac85c8e3b27ed5fd661f'
+      - name: Verify real SDK in isolated synthetic store
+        run: python native_sdk_smoke.py
+      - name: Run lab regression tests
+        run: python -m unittest discover -v
