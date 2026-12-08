@@ -17,7 +17,7 @@ sandbox tenant provisioned for this publisher.
 
 | Step | Result | Evidence |
 | --- | --- | --- |
-| Publisher-scoped roster isolation | **Enforced in code** | 12 localhost regression tests; real sandbox returns 36 users / 30 students, all carrying the publisher id |
+| Publisher-scoped roster isolation | **Enforced in code** | 11 localhost regression tests; real sandbox returns 36 users / 30 students, all carrying the publisher id |
 | Scope-request workflow | **Blocked** | `devplatform_request_scope` returns "not yet implemented" |
 | Sandbox Caliper enablement | **Enabled, inferred from ingest** | exactly one `POST /caliper/v1p2` → `202 Accepted` |
 | Single synthetic event | **Accepted** | event `urn:uuid:bc97ef50-8dc9-505e-814c-4b10eace8ad7` |
@@ -140,7 +140,7 @@ python -m unittest discover -v   -> 39 tests OK
 
 The suite covers the existing resilience tests plus:
 
-- `test_roster_scope.py` — 12 tests: filters always applied, no catalog
+- `test_roster_scope.py` — 11 tests: filters always applied, no catalog
   listing, cross-publisher items rejected for users, classes, and enrollments.
 - `test_iel_caliper.py` — 12 tests: schema, URNs, deterministic ids, required
   timing, cross-type id uniqueness, no PII fields.
