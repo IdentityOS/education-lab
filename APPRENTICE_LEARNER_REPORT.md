@@ -165,7 +165,9 @@ and legal-action metrics.
   the outer-loop checkout; module invocation fails on its `controllers`
   import. Browser/CTAT interactions were not exercised.
 
-The recorded-state adapter suite passed 35 tests (282.92 s of pytest time).
+The recorded-state adapter suite passed 36 tests (237.46 s of pytest time;
+530,172 KiB peak RSS). The strengthened mixed-feedback restart case also
+passed in isolation (48.90 s of pytest time).
 In the same-process JSON round-trip, all 480 canonical predictions matched.
 A fresh interpreter reproduced the 28 measured proposals and the checkpoint
 produced by an additional demonstration, including after training with both
