@@ -1,0 +1,183 @@
+{
+  "dataset_sha256": "f22e3fb7872c1784ce93b0f9ebabbe0cbcac4f896fd8b4a11667b9715d77dbdc",
+  "clean_rows": 214425,
+  "clean_students": 4003,
+  "network_requests": 0,
+  "model": "unchanged v0.2",
+  "seeds": [
+    4101,
+    4102
+  ],
+  "splits": {
+    "student": {
+      "counts": {
+        "observations": 79938,
+        "projected_observations": 57572,
+        "caliper_events": 172716,
+        "retained_internal_only": 22366,
+        "not_single_attempt": 17445,
+        "hinted": 12497,
+        "missing_positive_time": 91
+      },
+      "metrics_before": {
+        "correct": 0.65852285521279,
+        "hints": 0.1563336585854037,
+        "multiple": 0.19441317020691035,
+        "previous_correct": 0.7744605758885891,
+        "previous_incorrect": 0.4764132985233131,
+        "first_skill": 0.5802187040966216,
+        "hint_after_error": 0.2710800754275983,
+        "hint_after_correct": 0.09466885488608763,
+        "repeat_transition": 0.6668070874183006,
+        "student_q10": 0.3,
+        "time_q10": 5.009,
+        "student_q50": 0.6949510970129527,
+        "time_q50": 19.85925,
+        "student_q90": 0.9,
+        "time_q90": 91.42085
+      },
+      "metrics_after": {
+        "correct": 0.65852285521279,
+        "hints": 0.1563336585854037,
+        "multiple": 0.19441317020691035,
+        "previous_correct": 0.7744605758885891,
+        "previous_incorrect": 0.4764132985233131,
+        "first_skill": 0.5802187040966216,
+        "hint_after_error": 0.2710800754275983,
+        "hint_after_correct": 0.09466885488608763,
+        "repeat_transition": 0.6668070874183006,
+        "student_q10": 0.3,
+        "time_q10": 5.009,
+        "student_q50": 0.6949510970129527,
+        "time_q50": 19.85925,
+        "student_q90": 0.9,
+        "time_q90": 91.42085
+      },
+      "comparison": {
+        "errors": {
+          "correct": 0.01850183892516699,
+          "hints": 0.016049938702494465,
+          "multiple": 0.0077184818234131425,
+          "previous_correct": 0.010653251529959551,
+          "previous_incorrect": 0.03359937574791633,
+          "first_skill": 0.031173494369185484,
+          "student_q10": 0.07317591499409687,
+          "student_q50": 0.025720327782183472,
+          "student_q90": 0.01764705882352946,
+          "time_q10": 0.05936038759835505,
+          "time_q50": 0.043503913305237965,
+          "time_q90": 0.011850228930404607,
+          "hint_after_error": 0.029821056954594277,
+          "hint_after_correct": 0.005495441216345584,
+          "repeat_transition": 0.005604064542483633
+        },
+        "passed": {
+          "correct": true,
+          "hints": true,
+          "multiple": true,
+          "previous_correct": true,
+          "previous_incorrect": true,
+          "first_skill": true,
+          "student_q10": false,
+          "student_q50": true,
+          "student_q90": true,
+          "time_q10": true,
+          "time_q50": true,
+          "time_q90": true,
+          "hint_after_error": true,
+          "hint_after_correct": true,
+          "repeat_transition": true
+        },
+        "normalized_error": 0.4555757844365395
+      },
+      "all_15_metrics_identical": true,
+      "test_students": 801,
+      "train_students": 3202
+    },
+    "school": {
+      "counts": {
+        "observations": 62138,
+        "projected_observations": 42678,
+        "caliper_events": 128034,
+        "retained_internal_only": 19460,
+        "not_single_attempt": 14345,
+        "hinted": 11037,
+        "missing_positive_time": 270
+      },
+      "metrics_before": {
+        "correct": 0.6576008239724485,
+        "hints": 0.17762077955518363,
+        "multiple": 0.2063632559786282,
+        "previous_correct": 0.7922160382944891,
+        "previous_incorrect": 0.4335145087038764,
+        "first_skill": 0.5431034482758621,
+        "hint_after_error": 0.351696829161815,
+        "hint_after_correct": 0.08097962054674727,
+        "repeat_transition": 0.7048856583358226,
+        "student_q10": 0.15629543471939517,
+        "time_q10": 4.22555,
+        "student_q50": 0.6984848484848485,
+        "time_q50": 15.496500000000001,
+        "student_q90": 0.9055059523809523,
+        "time_q90": 76.9701
+      },
+      "metrics_after": {
+        "correct": 0.6576008239724485,
+        "hints": 0.17762077955518363,
+        "multiple": 0.2063632559786282,
+        "previous_correct": 0.7922160382944891,
+        "previous_incorrect": 0.4335145087038764,
+        "first_skill": 0.5431034482758621,
+        "hint_after_error": 0.351696829161815,
+        "hint_after_correct": 0.08097962054674727,
+        "repeat_transition": 0.7048856583358226,
+        "student_q10": 0.15629543471939517,
+        "time_q10": 4.22555,
+        "student_q50": 0.6984848484848485,
+        "time_q50": 15.496500000000001,
+        "student_q90": 0.9055059523809523,
+        "time_q90": 76.9701
+      },
+      "comparison": {
+        "errors": {
+          "correct": 0.04621970452862978,
+          "hints": 0.03902603881682706,
+          "multiple": 0.006292445846342004,
+          "previous_correct": 0.02125145396557282,
+          "previous_incorrect": 0.0701918096865225,
+          "first_skill": 0.02774294670846389,
+          "student_q10": 0.34370456528060483,
+          "student_q50": 0.07074592074592079,
+          "student_q90": 0.03567051820728295,
+          "time_q10": 0.079902014153511,
+          "time_q50": 0.03879791589132855,
+          "time_q90": 0.01504117319615328,
+          "hint_after_error": 0.07938689746323702,
+          "hint_after_correct": 0.005029059173032771,
+          "repeat_transition": 0.0006140263533472856
+        },
+        "passed": {
+          "correct": false,
+          "hints": false,
+          "multiple": true,
+          "previous_correct": true,
+          "previous_incorrect": false,
+          "first_skill": true,
+          "student_q10": false,
+          "student_q50": false,
+          "student_q90": true,
+          "time_q10": true,
+          "time_q50": true,
+          "time_q90": true,
+          "hint_after_error": false,
+          "hint_after_correct": true,
+          "repeat_transition": true
+        },
+        "normalized_error": 1.0884933373499652
+      },
+      "all_15_metrics_identical": true,
+      "test_students": 940,
+      "train_students": 3063
+    }
+  }
+}
