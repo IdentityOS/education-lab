@@ -94,7 +94,9 @@ done
 The populated virtualenv used Python 3.11.18, NumPy 1.26.4, numba 0.58.1,
 scikit-learn 1.9.1, SciPy 1.17.1, CRE 0.5.1 and CPU Torch 2.15.0. The setup
 script reproduces the key pins and local compatibility edits; the transitive
-dependency set is not locked. The `numbert` edit replaces the removed
+dependency set is not locked. The headless install omits the upstream Django
+server packages and numbert's IPython dependency; `uv pip check` lists these
+five omissions. The `numbert` edit replaces the removed
 `inspect.getargspec`; the AL_Core edit skips registering the `nb_object`
 transform when `numbalizer` is absent. AL_Core at this revision disables
 `numbalizer`, so the published-era or later `numba` configurations were not
@@ -195,9 +197,10 @@ fixed classifier seed. Earlier refit and set reconstruction attempts changed
 top-ranked responses across interpreters. The adapter uses no pickle/dill
 checkpoint and rejects incompatible schemas. Checksums detect corruption;
 they do not authenticate a checkpoint. Use with locally written research
-state. The optional stale-write precondition assumes one writer; neither
-multiwriter isolation nor crash-atomic identity creation plus namespace
-initialization was demonstrated. Arbitrary AL agents, planners, alternative
+state. A Linux advisory lock serializes commits for the same identity in a
+local store, including the optional stale-write check. This does not establish
+cross-host locking or crash-atomic initialization of an identity and its
+namespace. Arbitrary AL agents, planners, alternative
 learner components, host process RNG concurrency, one-back revision, and
 unrecorded tutor working memory are outside the supported protocol.
 

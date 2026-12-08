@@ -9,9 +9,12 @@ from __future__ import annotations
 import copy
 import json
 import os
+import random
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 
@@ -140,6 +143,29 @@ def test_commit_with_current_checkpoint_succeeds(
     train_task(changed, dataset.task(heldout))
     population.commit(identity, changed, expected_checkpoint=current)
     assert population.checkpoint_of(identity) == checkpoint(changed)
+
+
+def test_concurrent_stale_writer_rejected(upstream, population):
+    from apprentice_learner.native import ApprenticeIdentityPopulation, StaleCheckpointError
+
+    identity = population.create()
+    original = population.checkpoint_of(identity)
+    writers_ready = Barrier(2, timeout=30)
+
+    def commit(seed):
+        store = ApprenticeIdentityPopulation(population.root)
+        candidate = store.load(identity)
+        candidate.research_rng = random.Random(seed).getstate(), candidate.research_rng[1]
+        writers_ready.wait()
+        try:
+            return store.commit(identity, candidate, expected_checkpoint=original)
+        except StaleCheckpointError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        winners = [result for result in pool.map(commit, (1, 2)) if result is not None]
+
+    assert winners == [population.checkpoint_of(identity)]
 
 
 def test_store_marker_required(tmp_path):

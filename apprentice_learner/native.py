@@ -23,6 +23,7 @@ import hashlib
 import json
 import re
 import uuid
+from fcntl import LOCK_EX, flock
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -169,13 +170,14 @@ class ApprenticeIdentityPopulation:
         self._write(identity_id, initial, parent=None, agent_config=cfg)
         return identity_id
 
-    def load(self, identity_id: str) -> Any:
-        envelope = self.read(identity_id)
+    def _require_native_identity(self, identity_id: str) -> None:
         native = self._identity_api.load(identity_id, storage_path=str(self.root))
         if getattr(native, "id", None) != identity_id:
             raise NativeStoreError("IdentityOS native identity mismatch")
-        # ``loads`` validates the agent checkpoint (schema, kind, config,
-        # checksum) and restores its deterministic continuation state.
+
+    def load(self, identity_id: str) -> Any:
+        envelope = self.read(identity_id)
+        self._require_native_identity(identity_id)
         return loads(envelope["checkpoint"])
 
     def checkpoint_of(self, identity_id: str) -> Dict[str, Any]:
@@ -188,28 +190,32 @@ class ApprenticeIdentityPopulation:
         *,
         expected_checkpoint: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
-        """Persist ``agent``; the optional stale check assumes a single writer."""
-        envelope = self.read(identity_id)
-        parent = envelope.get("parent")
-        if expected_checkpoint is not None:
-            if digest(expected_checkpoint) != envelope["checkpoint_sha256"]:
+        """Serialize local commits and optionally reject stale writers."""
+        valid_identity_id(identity_id)
+        with (self.root / f".{identity_id}.lock").open("a") as lock:
+            flock(lock, LOCK_EX)
+            envelope = self.read(identity_id)
+            if (
+                expected_checkpoint is not None
+                and digest(expected_checkpoint) != envelope["checkpoint_sha256"]
+            ):
                 raise StaleCheckpointError(
                     "commit is based on a stale Apprentice Learner checkpoint"
                 )
-        agent_checkpoint = checkpoint(agent, envelope["agent_config"])
-        self._write(
-            identity_id,
-            agent_checkpoint,
-            parent,
-            envelope["agent_config"],
-        )
-        return agent_checkpoint
+            agent_checkpoint = checkpoint(agent, envelope["agent_config"])
+            self._write(
+                identity_id,
+                agent_checkpoint,
+                envelope["parent"],
+                envelope["agent_config"],
+            )
+            return agent_checkpoint
 
     def fork(self, identity_id: str) -> str:
         """Create a new identity that starts from the same checkpoint."""
         envelope = self.read(identity_id)
-        # Loading the parent proves the checkpoint restores in this runtime.
-        self.load(identity_id)
+        self._require_native_identity(identity_id)
+        loads(envelope["checkpoint"])
         child = "al-" + uuid.uuid4().hex
         self._identity_api.create(
             name="Synthetic Apprentice Learner (fork)",

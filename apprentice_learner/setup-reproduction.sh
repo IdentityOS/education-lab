@@ -5,7 +5,7 @@ set -euo pipefail
 root="$(realpath -m "${1:?provide a new scratch directory}")"
 mkdir "$root"
 clone() {
-    git clone "$1" "$root/$2"
+    git clone --no-checkout "$1" "$root/$2"
     git -C "$root/$2" checkout --detach "$3"
 }
 
@@ -25,8 +25,9 @@ uv pip install --python "$python" \
     'numpy==1.26.4' 'scipy==1.17.1' 'scikit-learn==1.9.1' 'numba==0.58.1' \
     'cre==0.5.1' 'concept-formation==0.3.4' 'py-search==2.0.1' \
     'pytest==9.2.0' pytest-benchmark flask setuptools \
-    colorama coloredlogs munkres ordered-set prettytable pytz six tabulate \
-    verlib jsondiff nltk PyYAML multiprocess dill \
+    'colorama==0.4.3' coloredlogs 'munkres==1.0.12' 'ordered-set==3.0.2' \
+    'prettytable==0.7.2' 'pytz==2018.5' 'six==1.11.0' 'tabulate==0.8.2' \
+    'verlib==0.1' jsondiff nltk PyYAML multiprocess dill \
     -e "$root/IdentityOS"
 uv pip install --python "$python" --no-deps \
     -e "$root/numbert" -e "$root/STAND" -e "$root/AL_Core"
