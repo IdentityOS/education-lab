@@ -1,0 +1,17 @@
+# v0.3.1 research verdict: retain v0.2
+
+All 24 synthetic engineering tests passed. Five configurations were evaluated using two nested group splits per outer partition and two development seeds. The predeclared selection rule selected v0.2 on both partitions. The adjusted-10 diagnostic, not the selected model, improved regression error from 0.49534 to 0.24936 (student) and 1.23257 to 0.53225 (school); school targets improved from 9/15 to 14/15, student remained 14/15. Only lower-tail individual correctness failed for adjusted-10 in each partition. Formal promotion gate failed because the selected model is the reference itself. Do not promote adjusted-10 based on already inspected regression partitions. No test labels are consumed by trajectory generation. The original question schedules are supplied.
+
+The adjusted-10 history is a cumulative residual relative to item/skill difficulty, shrunk toward training prevalence with ten pseudo-observations. Local skill history and previous hints remain separate. It is an empirical proxy, not a measured ability or neurological construct. Joint event sampling still uses training-only donor pools; no fitted pools or generated student trajectories are distributed.
+
+## Population shift
+The school regression partition is 70.38% correct versus 65.06% training and 64.53% expected from training-only difficulty on the test schedule. Its two nested development partitions are 57.88% and 43.72% correct; training-schedule expectations are 66.30% and 65.20%. They contain 25,575 and 1,704 interactions, respectively, and were equally weighted by protocol. School shift is not merely unseen items: only 3.23% of school regression interactions use unknown items, and known-item observed correctness is 70.07%. This is descriptive, not a causal diagnosis of school quality. School assignments, selection, tutor policy and population differences may all contribute.
+
+Cross-fitted split-half correlations for training learners with >=20 events: student training raw r=.582, adjusted r=.608 (1,523 learners); school training raw r=.611, adjusted r=.634 (1,561 learners). The persistence remains after coarse difficulty adjustment, but is not proof of innate aptitude or causal state separation.
+
+Total generated interactions: 1,647,600 (development and regression, all candidates/seeds). Run elapsed time is machine-specific. Full aggregate metrics and seeds in results_v031.json. The same ASSISTments data and outer partitions were used in prior versions; independent validation remains pending. No actual learning or developmental/affective validity established.
+
+## Next experiment
+Freeze the candidate family and protocol before accessing fresh data. Obtain ASSISTments 2012-13 School Data with Affect: https://sites.google.com/site/assistmentsdata/datasets/2012-13-school-data-with-affect (affect fields are predictions, not necessarily observed emotions); verify data terms and schema. Treat it as an external dataset, with separate groups and no learner overlap assumption unless verified. Consider EdNet for cross-domain correctness/timing replication, not school-age validity: https://github.com/riiid/ednet (CC BY-NC 4.0 research use). Do not use outer test results to select variants. A future multi-school protocol should use more group folds, minimum sample sizes, and uncertainty across schools; any thresholds must be set before the new data is evaluated.
+
+Reproduce: `python -m unittest discover -v` and `python evaluate_v031.py /path/to/skill_builder_data.csv`. The CSV remains external to Git.

@@ -39,3 +39,6 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python evaluate_v03.py /path/to/skill_b
 ```
 
 The optional `--resume` flag reuses completed splits in the supplied output file; only use with the same code, data, and protocol. The previous results remain in the repository for comparison. No external validation or native IdentityOS integration is claimed.
+
+## v0.3.1 calibration research
+See [protocol](PROTOCOL_V031.md), [findings](V031_FINDINGS.md) and [aggregate results](results_v031.json). Run `python evaluate_v031.py /path/to/skill_builder_data.csv` and `python -m unittest discover -v`. v0.2 remains the reference; adjusted-10 is a diagnostic candidate only.
