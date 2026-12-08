@@ -63,4 +63,10 @@ python build_native_report.py results_v05_native.json --out NATIVE_EQUIVALENCE.m
 
 External validation remains blocked on an independent custodian: see [dataset acquisition](DATASET_ACQUISITION.md), [custodian protocol](CUSTODIAN_PROTOCOL.md) and the [intervention support matrix](INTERVENTION_SUPPORT.md). No outcome-bearing file has been opened, and no specific trial outcome has been observed.
 
+Full-scale acceptance passed: 4,096 identities, 3,072 trajectories, 77,184 events.
+See `results_v05_native_audit.json` and `NATIVE_PERFORMANCE_NOTES.md`. The real
+SDK stale-checkpoint regression is included in the 92-test suite. Actual trial
+prediction still requires the complete outcome-free parameters listed in
+`TRIAL_PREDICTION_REQUIREMENTS.md`; intervention labels alone are insufficient.
+
 The ASSISTments terms prohibit commercial use and redistribution; collaborators must obtain the data from the original source. No raw data, student identifiers, donor pools, individual traces, checkpoints or identity store files belong in Git.

@@ -1,5 +1,38 @@
 # Native scale performance investigation
 
+## Completed original execution
+
+The preserved run exited successfully, without resume or rerun.
+
+| Measurement | Full-scale result |
+|---|---:|
+| Native identities / experimental arms | 4,096 / 3,072 |
+| Total process elapsed | 4,691.62 s (78.19 min) |
+| Training/fingerprinting | 8.28 s |
+| Standalone comparison computation | 5.44 s |
+| Native population setup | 1,316.44 s |
+| Fresh child, including startup/training | 1,558.25 s |
+| Parent peak RSS | 391,300 KiB (382.13 MiB) |
+| Child peak RSS | 368,980 KiB (360.33 MiB) |
+| Logical store bytes | 46,855,977 (44.69 MiB) |
+| Allocated file bytes (excludes directory blocks) | 83,890,176 (80.00 MiB) |
+| Restore latency median / p95 | 469.76 / 815.00 ms |
+| Checkpoint commit latency median / p95 | 10.22 / 13.76 ms |
+
+Total elapsed includes final parent-side reload/verification and other overhead,
+which the phase timers did not separately capture. Subtracting the measured
+phases leaves approximately 1,803 s; this is an uninstrumented residual, not a
+direct measurement of one particular operation.
+
+The original run's `events_compared: 3072` counts **arm trajectories**, not
+individual response events. The supplementary read-only audit counts the actual
+77,184 events and verifies unique/full identity inventory. It passed in 48.16 s,
+recomputing standalone trajectories and comparing hashes, checkpoints, metrics,
+all immutable base states and branch lineages. Aggregate evidence, source-result
+digest and elapsed-time measurement are in `results_v05_native_audit.json`.
+
+## Initial inspection and profiling
+
 The original 1,024-profile process was found alive, CPU-active, still in native
 population setup, with empty stdout/stderr. At inspection it had run 1,251 s
 (1,112 s CPU) and `/proc` reported 349,128 KiB RSS/high-water RSS. These are

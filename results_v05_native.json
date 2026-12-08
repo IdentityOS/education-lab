@@ -122,6 +122,63 @@
         "restores": 300,
         "commits": 300
       }
+    },
+    {
+      "profiles": 1024,
+      "arms": [
+        2,
+        3,
+        4
+      ],
+      "identities": 4096,
+      "status": "PASS",
+      "model_sha256": "89935c624d02a1073137f23384f9268a5610ae297fbaae754f6eaf4792edcd08",
+      "comparison": {
+        "exact": true,
+        "mismatches": [],
+        "events_compared": 3072,
+        "event_level": "sha256 of canonical event trace",
+        "checkpoint_level": "exact JSON string equality",
+        "aggregate_level": "exact metric list equality"
+      },
+      "lineage": {
+        "parent_identity_ok": true,
+        "base_checkpoint_unchanged": true,
+        "branches_persisted": true,
+        "all_checks_ok": true
+      },
+      "compatibility": {
+        "model_mismatch_rejected": true,
+        "integrity_mismatch_rejected": true,
+        "wrong_model_rejected": true,
+        "wrong_schema_rejected": true,
+        "invalid_transition_rejected": true
+      },
+      "measurements": {
+        "profiles": 1024,
+        "clean_rows": 214425,
+        "fit_ms": 8284.740812001473,
+        "standalone_ms": 5435.464209998827,
+        "native_setup_ms": 1316436.5176229984,
+        "child_wall_ms": 1558248.889466,
+        "parent_peak_rss_kb": 391300,
+        "create_ms_median": 115.35956199986686,
+        "create_ms_p95": 197.64194555073118,
+        "fork_ms_median": 372.4445964999177,
+        "fork_ms_p95": 655.8485166500753,
+        "storage_bytes": 46855977,
+        "identities": 4096
+      },
+      "child": {
+        "wall_ms": 1542540.7815689996,
+        "peak_rss_kb": 368980,
+        "restore_ms_median": 469.75822750027874,
+        "restore_ms_p95": 814.9989889991044,
+        "commit_ms_median": 10.223482000583317,
+        "commit_ms_p95": 13.755384150317695,
+        "restores": 3072,
+        "commits": 3072
+      }
     }
   ],
   "all_pass": true

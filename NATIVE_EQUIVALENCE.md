@@ -1,7 +1,7 @@
 # Native v0.5 equivalence
 
 Status: **PASS**. Generated from
-`results_v05_native.json` (SHA-256 `581db9a9bb3d2e446d5ef5b3311f5d3fd49807469927ed3063cbfd22e82ab65c`). Do not edit by hand; rerun
+`results_v05_native.json` (SHA-256 `5e1f39c841577782a9b4d78070f6843c1f35f3151b2a0c474d8f2674bcdc673f`). Do not edit by hand; rerun
 `build_native_report.py`.
 
 ## Claim
@@ -51,7 +51,7 @@ harness cannot silently change simulation semantics.
 - Aggregate level: the metric list `[questions, threshold reached, seconds,
   assessment accuracy]` must be exactly equal.
 
-Across all tiers this is 390 arm traces over 520
+Across all tiers this is 3,462 arm traces over 4,616
 identities with zero mismatches.
 
 ## Results
@@ -60,6 +60,7 @@ identities with zero mismatches.
 |---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 30 | 120 | 90 | PASS | 7633 | 18990 | 18461 | 84.5 | 174.4 | 89.1 | 2.77 | 293.27 | 1.31 |
 | 100 | 400 | 300 | PASS | 7473 | 47471 | 43031 | 49.7 | 114.0 | 115.4 | 2.80 | 291.23 | 4.36 |
+| 1024 | 4096 | 3072 | PASS | 8285 | 1316437 | 1558249 | 115.4 | 372.4 | 469.8 | 10.22 | 360.33 | 44.69 |
 
 Timings are from this single machine and are illustrative, not a benchmark
 contract. Store size grows with the number of identities, not with raw data.

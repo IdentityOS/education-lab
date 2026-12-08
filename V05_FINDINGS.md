@@ -1,6 +1,6 @@
 # v0.5 findings and reproducibility
 
-Status: exploratory policy simulation, completed 30/100-profile native comparisons, a pending 1,024-profile run, and external-validation scaffolding. **No external RCT outcome has been scored and no causal or human learning-effect claim is made.**
+Status: exploratory policy simulation, completed 30/100/1,024-profile native comparisons, and external-validation scaffolding. **No external RCT outcome has been scored and no causal or human learning-effect claim is made.**
 
 The empirical reference learner (`learner_engine.py`) is unchanged. The historical school-group training partition uses 183,356 interactions from 3,063 learners. No held-out outcomes were used to generate the policy simulation. The assessment item pool is distinct from the practice pool, not distinct from the historical training items. There are 1,024 matched simulated profiles across eight skills. Results are conditional on the model. The model is not a causal learner model and cannot represent elapsed-time forgetting, feedback content, affect, or teacher effects. The stopping rule is not a validated mastery declaration.
 
@@ -35,20 +35,29 @@ The traced loop is also asserted against the original `run_arm` metrics, so the 
 |---:|---:|---:|---|---:|
 | 30 | 120 | 90 | PASS | 0 |
 | 100 | 400 | 300 | PASS | 0 |
-| 1,024 | 4,096 | 3,072 | PENDING | — |
+| 1,024 | 4,096 | 3,072 | PASS | 0 |
 
-The 1,024-profile tier is still running at the time of writing; its row must be
-replaced only with an observed result. The full measurements and the generated
-report are written to `results_v05_native.json` and `NATIVE_EQUIVALENCE.md` after
-all tiers complete.
+The original 1,024-profile execution completed with exit code 0. Full measured
+results are in `results_v05_native.json` and `NATIVE_EQUIVALENCE.md`.
+
+A separate read-only audit recomputed all standalone trajectories and verified
+4,096 distinct native identities, 3,072 arms and 77,184 response events. Event
+hashes, final checkpoints, metrics, unchanged bases and branch lineages all match.
+See `results_v05_native_audit.json`. Total elapsed was 4,691.62 s; parent/child
+peak RSS was 382.13/360.33 MiB. Logical store size was 44.69 MiB (80.00 MiB
+allocated file blocks, excluding directories). Restore median/p95:
+469.76/815.00 ms; commit median/p95: 10.22/13.76 ms.
+See `NATIVE_PERFORMANCE_NOTES.md` for bottlenecks and measurement limits.
 
 The completed tiers pass: parent identity recorded on every fork, base checkpoint
 unchanged after arm commits, committed forks reloadable, and rejection of
 model-fingerprint mismatch, integrity tampering, wrong model, wrong schema, and
 invalid learner transitions. The original run labels that last check
 `stale_commit_rejected`, but it uses a current checkpoint and a different seed;
-it does not establish native stale-CAS rejection. The disk-fake regression
-separately covers stale-CAS behavior.
+it does not establish native stale-CAS rejection. The new real pinned-SDK
+`test_native_stale.py` separately verifies sequential stale-checkpoint rejection,
+unchanged committed/sibling state, and successful retry using the current
+checkpoint. This does not establish multiwriter safety.
 
 Resource observations on one machine (illustrative, not a benchmark contract): the 100-profile tier used about 291 MiB peak RSS and 4.36 MiB of store; the 1,024-profile tier creates 4,096 identities and is correspondingly larger. Timings grow with identity count and filesystem behavior, not with raw data size. Raw student data is never written to the store.
 
@@ -95,6 +104,6 @@ python build_native_report.py results_v05_native.json --out NATIVE_EQUIVALENCE.m
 python freeze_manifest.py results_v05.json /tmp/opencode/iel-native-runs/p100-result.json --out MODEL_MANIFEST_V05.json
 ```
 
-91 local tests pass. Completed native comparisons ran against the real SDK.
-The full-scale run is pending. Never commit raw student data, fitted buckets,
+92 local tests pass, including the genuine native stale-checkpoint regression.
+All scale tiers ran against the real SDK. Never commit raw student data, fitted buckets,
 individual traces, credentials, native store files or actual private outcomes.

@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "identities": 4096,
+  "arm_trajectories": 3072,
+  "sdk_version": "2.1.0",
+  "sdk_source_pin": "91ae328e69b3edf14491ac85c8e3b27ed5fd661f",
+  "events": 77184,
+  "exact_event_hashes": true,
+  "exact_final_checkpoints": true,
+  "exact_metrics": true,
+  "unique_identities_and_complete_inventory": true,
+  "all_bases_unchanged": true,
+  "all_branch_lineages_and_states_match": true,
+  "arm_metric_sums": {
+    "2": [
+      8955,
+      963,
+      297146.6569999998,
+      610.9999999999997
+    ],
+    "3": [
+      13478,
+      901,
+      468819.9560000004,
+      625.2499999999992
+    ],
+    "4": [
+      17887,
+      809,
+      631669.166000001,
+      619.083333333333
+    ]
+  },
+  "model_sha256": "89935c624d02a1073137f23384f9268a5610ae297fbaae754f6eaf4792edcd08",
+  "dataset_sha256": "f22e3fb7872c1784ce93b0f9ebabbe0cbcac4f896fd8b4a11667b9715d77dbdc",
+  "storage_logical_bytes": 46855977,
+  "storage_allocated_file_bytes": 83890176,
+  "audit_seconds": 48.16454696799883,
+  "source_result_sha256": "6ce72e9b863c3d88d6cd5e7607812a6850f84773aa36a468faf6df40e5f348bc",
+  "execution_time": {
+    "process_elapsed_seconds": 4691.619999999999,
+    "method": "Linux process start ticks to pidfd exit readiness; includes scheduling/suspension",
+    "precision_seconds": 1.0
+  },
+  "native_stale_checkpoint_test": {
+    "test": "test_native_stale.NativeStaleTests.test_stale_write_preserves_committed_state_and_sibling",
+    "status": "PASS",
+    "scope": "sequential expected-checkpoint check; not multiwriter safety"
+  },
+  "regressions": {
+    "passed": 92,
+    "seconds": 5.228
+  }
+}
