@@ -33,9 +33,9 @@ memory for arithmetic; raw agreement favored full memory in both.
 |---|---|---|
 | [AL_Core](https://github.com/apprenticelearner/AL_Core) | `2fab6e57835b6eb3dfa8ced7b0e60379466bb90c` | MIT; genuine upstream rule induction, prediction, and feedback |
 | [AL_Train](https://github.com/apprenticelearner/AL_Train) | `63e9a4d1a7c3b5a6add3c690b58117be7549832e` | MIT software; `examples/gt-frac.txt` is a tutor-state graph, not the two historical cohorts |
-| [AL_Outerloop](https://github.com/apprenticelearner/AL_Outerloop) | `efca91672ced88904bd9941d81bdef9bd3505d20` | License not located; inspected and used for a CLI smoke check only |
+| [AL_Outerloop](https://github.com/apprenticelearner/AL_Outerloop) | `efca91672ced88904bd9941d81bdef9bd3505d20` | Package metadata declares MIT; standalone notice not located. CLI smoke check only |
 | [Student_Modeling_Examples](https://github.com/apprenticelearner/Student_Modeling_Examples) | `c836e494a945415ad843a91abec887b4296091ce` | EDM2019 and AIED2020 materials; no blanket data redistribution grant located |
-| [numbert](https://github.com/DannyWeitekamp/numbert) / [STAND](https://github.com/DannyWeitekamp/STAND) | `40b5e5d11a264b1daa5bf9b4954b7320c2f3785b` / `e5c990fba9becc38a8043f2a7b86fafb6c7fcbaf` | Local dependencies, no source vendored; standalone license files not located at these revisions |
+| [numbert](https://github.com/DannyWeitekamp/numbert) / [STAND](https://github.com/DannyWeitekamp/STAND) | `40b5e5d11a264b1daa5bf9b4954b7320c2f3785b` / `e5c990fba9becc38a8043f2a7b86fafb6c7fcbaf` | Both declare MIT in package metadata; standalone notices not located. No code vendored |
 | [IdentityOS SDK](https://github.com/IdentityOS/IdentityOS) | `91ae328e69b3edf14491ac85c8e3b27ed5fd661f` | Apache-2.0; native identity and namespace storage |
 
 `AL_Train/analysis/learning_curves.R` filters non-instructional fields,
@@ -57,6 +57,20 @@ implementation, or tutor and problem-order pairing. A code license is not a
 data license; follow
 [DATA_POLICY.md](DATA_POLICY.md) and applicable source terms before using any
 local educational artifacts. See [MIT notices](apprentice_learner/UPSTREAM_NOTICES.md).
+
+For a local copy that you are authorized to use, the raw-count provenance
+check can be repeated without printing participant keys:
+
+```bash
+python3 - /local/AL_Train/analysis/human.txt <<'PY'
+import csv
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    rows = list(csv.DictReader(handle, delimiter="\t"))
+print({"rows": len(rows), "participants": len({r["Anon Student Id"] for r in rows})})
+PY
+```
 
 ## Rerun the conceptual replication
 
@@ -137,7 +151,8 @@ and legal-action metrics.
 ### Upstream checks
 
 - `AL_Core`: `timeout 150 python -m pytest apprentice/agents/cre_agents/tests -q`
-  timed out (124); `python -m pytest apprentice/working_memory/skills_test.py -q`
+  timed out (124); the targeted `test_state.py::test_flatten_featurize`
+  retry also timed out at 120 s. `python -m pytest apprentice/working_memory/skills_test.py -q`
   failed at collection (`experta` missing, 9.30 s / 51,404 KiB).
   These target other upstream agent paths. The real `ModularAgent` executes
   throughout the fraction experiments and adapter tests.
