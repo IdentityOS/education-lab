@@ -1,0 +1,291 @@
+{
+  "dataset_sha256": "f22e3fb7872c1784ce93b0f9ebabbe0cbcac4f896fd8b4a11667b9715d77dbdc",
+  "reused_data": true,
+  "calibration_rows": 37994,
+  "calibration_students": 665,
+  "evaluation_rows": 164571,
+  "evaluation_students": 2618,
+  "excluded_schools": 56,
+  "scored_schools": 18,
+  "generated_events": 1974852,
+  "actual": {
+    "correct": 0.6615381810890133,
+    "hints": 0.153526441475108,
+    "multiple": 0.19583644749074866,
+    "previous_correct": 0.7779493305684533,
+    "previous_incorrect": 0.48534429280397023,
+    "first_skill": 0.6103896103896104,
+    "hint_after_error": 0.26603459929486123,
+    "hint_after_correct": 0.09423385441928142,
+    "repeat_transition": 0.672917451359345,
+    "student_q10": 0.32326215356656063,
+    "time_q10": 5.229,
+    "student_q50": 0.6679390981277773,
+    "time_q50": 21.045,
+    "student_q90": 0.8802985074626866,
+    "time_q90": 93.55060000000003
+  },
+  "pooled": {
+    "v02": {
+      "mean": {
+        "correct": 0.6303783777214697,
+        "hints": 0.1723774743626358,
+        "multiple": 0.20700893028945969,
+        "previous_correct": 0.7595258596420833,
+        "previous_incorrect": 0.4478970270090876,
+        "first_skill": 0.5490551776266063,
+        "student_q10": 0.2859477124183007,
+        "student_q50": 0.678752472730508,
+        "student_q90": 0.894041990318586,
+        "time_q10": 4.944333333333334,
+        "time_q50": 19.9195,
+        "time_q90": 88.78863333333338,
+        "hint_after_error": 0.28626972871806594,
+        "hint_after_correct": 0.1043947354236462,
+        "repeat_transition": 0.6586993345806088
+      },
+      "errors": {
+        "correct": 0.031159803367543648,
+        "hints": 0.01885103288752782,
+        "multiple": 0.011172482798711025,
+        "previous_correct": 0.018423470926369978,
+        "previous_incorrect": 0.03744726579488261,
+        "first_skill": 0.0613344327630041,
+        "student_q10": 0.037314441148259936,
+        "student_q50": 0.010813374602730685,
+        "student_q90": 0.013743482855899436,
+        "time_q10": 0.054439982150825475,
+        "time_q50": 0.05348063673081503,
+        "time_q90": 0.05090257749994816,
+        "hint_after_error": 0.020235129423204712,
+        "hint_after_correct": 0.010160881004364783,
+        "repeat_transition": 0.01421811677873619
+      },
+      "passed": {
+        "correct": false,
+        "hints": true,
+        "multiple": true,
+        "previous_correct": true,
+        "previous_incorrect": true,
+        "first_skill": false,
+        "student_q10": true,
+        "student_q50": true,
+        "student_q90": true,
+        "time_q10": true,
+        "time_q50": true,
+        "time_q90": true,
+        "hint_after_error": true,
+        "hint_after_correct": true,
+        "repeat_transition": true
+      },
+      "normalized_error": 0.5273487118497502,
+      "seed_errors": [
+        0.5560557452622182,
+        0.5360740705087834,
+        0.4899163197782493
+      ]
+    },
+    "v02_warm": {
+      "mean": {
+        "correct": 0.6987034977810995,
+        "hints": 0.14499922019472852,
+        "multiple": 0.16800043750113933,
+        "previous_correct": 0.8248899829766185,
+        "previous_incorrect": 0.45041888739691377,
+        "first_skill": 0.6202707345564488,
+        "student_q10": 0.12393475572047001,
+        "student_q50": 0.6868867828123073,
+        "student_q90": 0.89965640354117,
+        "time_q10": 4.914666666666666,
+        "time_q50": 19.883166666666668,
+        "time_q90": 88.07470000000005,
+        "hint_after_error": 0.3090919826490037,
+        "hint_after_correct": 0.07287055313439929,
+        "repeat_transition": 0.7244035821092129
+      },
+      "errors": {
+        "correct": 0.037165316692086225,
+        "hints": 0.008527221280379471,
+        "multiple": 0.027836009989609334,
+        "previous_correct": 0.04694065240816525,
+        "previous_incorrect": 0.034925405407056465,
+        "first_skill": 0.009881124166838395,
+        "student_q10": 0.1993273978460906,
+        "student_q50": 0.01894768468453001,
+        "student_q90": 0.019357896078483483,
+        "time_q10": 0.06011346975202406,
+        "time_q50": 0.055207095905599135,
+        "time_q90": 0.05853409812443725,
+        "hint_after_error": 0.0430573833541425,
+        "hint_after_correct": 0.021363301284882133,
+        "repeat_transition": 0.05148613074986785
+      },
+      "passed": {
+        "correct": false,
+        "hints": true,
+        "multiple": true,
+        "previous_correct": false,
+        "previous_incorrect": true,
+        "first_skill": true,
+        "student_q10": false,
+        "student_q50": true,
+        "student_q90": true,
+        "time_q10": true,
+        "time_q50": true,
+        "time_q90": true,
+        "hint_after_error": false,
+        "hint_after_correct": true,
+        "repeat_transition": false
+      },
+      "normalized_error": 0.8314749663603346,
+      "seed_errors": [
+        0.8275969386781676,
+        0.8412282683635808,
+        0.8255996920392564
+      ]
+    },
+    "adjusted10": {
+      "mean": {
+        "correct": 0.6401553129044607,
+        "hints": 0.16076951589283653,
+        "multiple": 0.20716084040728114,
+        "previous_correct": 0.7604283090720481,
+        "previous_incorrect": 0.46853164142550563,
+        "first_skill": 0.5521335807050093,
+        "student_q10": 0.4429190966054857,
+        "student_q50": 0.6947133028367208,
+        "student_q90": 0.8751849789824687,
+        "time_q10": 5.217,
+        "time_q50": 20.489,
+        "time_q90": 91.24086666666666,
+        "hint_after_error": 0.2584323170322433,
+        "hint_after_correct": 0.10622551178330743,
+        "repeat_transition": 0.6501701110816102
+      },
+      "errors": {
+        "correct": 0.021382868184552595,
+        "hints": 0.0072430744177285344,
+        "multiple": 0.011324392916532477,
+        "previous_correct": 0.01752102149640522,
+        "previous_incorrect": 0.016812651378464605,
+        "first_skill": 0.058256029684601085,
+        "student_q10": 0.11965694303892505,
+        "student_q50": 0.02677420470894354,
+        "student_q90": 0.005113528480217844,
+        "time_q10": 0.0022948938611590084,
+        "time_q50": 0.026419577096697594,
+        "time_q90": 0.02468966883519046,
+        "hint_after_error": 0.007602282262617943,
+        "hint_after_correct": 0.011991657364026007,
+        "repeat_transition": 0.02274734027773484
+      },
+      "passed": {
+        "correct": true,
+        "hints": true,
+        "multiple": true,
+        "previous_correct": true,
+        "previous_incorrect": true,
+        "first_skill": false,
+        "student_q10": false,
+        "student_q50": true,
+        "student_q90": true,
+        "time_q10": true,
+        "time_q50": true,
+        "time_q90": true,
+        "hint_after_error": true,
+        "hint_after_correct": true,
+        "repeat_transition": true
+      },
+      "normalized_error": 0.4998478476660026,
+      "seed_errors": [
+        0.46622112218512524,
+        0.514023684339329,
+        0.5255215680705779
+      ]
+    },
+    "adjusted10_warm": {
+      "mean": {
+        "correct": 0.7150692811410678,
+        "hints": 0.13129085116251749,
+        "multiple": 0.16746166294993245,
+        "previous_correct": 0.8263564700108597,
+        "previous_incorrect": 0.4800239377628013,
+        "first_skill": 0.6418745275888132,
+        "student_q10": 0.2651792318994782,
+        "student_q50": 0.6999999999999998,
+        "student_q90": 0.8942646755585758,
+        "time_q10": 5.217,
+        "time_q50": 20.220666666666663,
+        "time_q90": 86.77393333333333,
+        "hint_after_error": 0.2766194000508948,
+        "hint_after_correct": 0.07342527910895569,
+        "repeat_transition": 0.7193486176030494
+      },
+      "errors": {
+        "correct": 0.053531100052054525,
+        "hints": 0.02223559031259051,
+        "multiple": 0.02837478454081621,
+        "previous_correct": 0.04840713944240638,
+        "previous_incorrect": 0.005320355041168956,
+        "first_skill": 0.03148491719920288,
+        "student_q10": 0.058082921667082454,
+        "student_q50": 0.03206090187222255,
+        "student_q90": 0.013966168095889242,
+        "time_q10": 0.0022948938611590084,
+        "time_q50": 0.039170032470104005,
+        "time_q90": 0.07243851633946438,
+        "hint_after_error": 0.010584800756033574,
+        "hint_after_correct": 0.020808575310325733,
+        "repeat_transition": 0.04643116624370436
+      },
+      "passed": {
+        "correct": false,
+        "hints": true,
+        "multiple": true,
+        "previous_correct": false,
+        "previous_incorrect": true,
+        "first_skill": true,
+        "student_q10": true,
+        "student_q50": true,
+        "student_q90": true,
+        "time_q10": true,
+        "time_q50": true,
+        "time_q90": true,
+        "hint_after_error": true,
+        "hint_after_correct": true,
+        "repeat_transition": false
+      },
+      "normalized_error": 0.6567993391517751,
+      "seed_errors": [
+        0.6806254129761196,
+        0.6595056199191299,
+        0.6337093253518158
+      ]
+    }
+  },
+  "school_macro": {
+    "v02": 1.9396550483515445,
+    "v02_warm": 1.6040085187218542,
+    "adjusted10": 1.718886681501425,
+    "adjusted10_warm": 1.2600751520822637
+  },
+  "school_bootstrap": {
+    "v02": {
+      "schools": 18,
+      "mean": 0.33564652962968994,
+      "ci95": [
+        -0.04103575289065659,
+        0.759054189671635
+      ]
+    },
+    "adjusted10": {
+      "schools": 18,
+      "mean": 0.4588115294191611,
+      "ci95": [
+        0.0439900282026773,
+        0.9134469501572113
+      ]
+    }
+  },
+  "elapsed_seconds": 25.743979663999994
+}
