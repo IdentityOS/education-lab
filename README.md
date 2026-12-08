@@ -1,3 +1,31 @@
 # IdentityOS Education Lab
 
-Research prototypes for longitudinal learner modeling. No student records belong in Git.
+Public research infrastructure for longitudinal learner modeling, controlled educational simulation and independent scientific validation, built around [IdentityOS](https://github.com/IdentityOS/IdentityOS).
+
+Our long-term vision is to help researchers examine educational approaches before responsible human evaluation, eventually informing locally led educational innovation in Rwanda and elsewhere. IEL is not a validated substitute for students or classroom trials.
+
+## Research entry points
+
+The default branch contains integration and project infrastructure. Research prototypes are deliberately reviewed in separate branches; they are not stable releases.
+
+- [v0.2 empirical reference and historical validation (PR #1)](https://github.com/IdentityOS/education-lab/pull/1)
+- [v0.3 cognitive-state experiments (PR #2)](https://github.com/IdentityOS/education-lab/pull/2), [v0.3.1 (PR #4)](https://github.com/IdentityOS/education-lab/pull/4), [v0.3.2 (PR #5)](https://github.com/IdentityOS/education-lab/pull/5)
+- [v0.4 modular cognition (PR #6)](https://github.com/IdentityOS/education-lab/pull/6)
+- [TimeBack sandbox integration report](integrations/timeback/SANDBOX_REPORT.md) and [event adapter research (PR #10)](https://github.com/IdentityOS/education-lab/pull/10)
+- [Empirical event projection (PR #11)](https://github.com/IdentityOS/education-lab/pull/11)
+- [v0.5 intervention protocol and native identity bridge (PR #12)](https://github.com/IdentityOS/education-lab/pull/12)
+- [Real-data native equivalence and independent validation handoff (PR #13)](https://github.com/IdentityOS/education-lab/pull/13)
+
+Current evidence: historical behavioral benchmarks have mixed generalization; native IdentityOS persistence and branching have been verified in synthetic fixtures and selected real-data-calibrated populations. TimeBack accepted one synthetic test event; downstream analytics are not established. Independent prediction of randomized educational outcomes is not yet demonstrated. Consult the individual reports for exact conditions and limits.
+
+## Collaborate
+
+We welcome learning scientists, educators, statisticians, developers and independent replication. Open an issue with a research question or reproducibility report. See [CONTRIBUTING.md](CONTRIBUTING.md) and [RESEARCH_GOVERNANCE.md](RESEARCH_GOVERNANCE.md). Negative results matter as much as positive findings.
+
+## License, credit and data
+
+Original project software: [Apache-2.0](LICENSE). Original unrestricted documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSING.md](LICENSING.md) for the precise scope and exclusions. Third-party data and restricted derivatives are **not** licensed by these grants.
+
+We acknowledge ASSISTments, Worcester Polytechnic Institute, The ASSISTments Foundation, the E-TRIALS researchers, and IdentityOS and standards contributors. Full references and source-specific credit are in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) and [CITATION.cff](CITATION.cff).
+
+ASSISTments-dependent research follows the providers' noncommercial, nonredistribution, attribution, privacy and open-results terms. Read [DATA_POLICY.md](DATA_POLICY.md) before acquiring or using data. No student records, restricted artifacts or credentials belong in Git. No cited organization is claimed to endorse IEL.
