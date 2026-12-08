@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use IdentityOS Education Lab, cite this software revision and the original datasets and research sources listed in ACKNOWLEDGMENTS.md."
+title: "IdentityOS Education Lab"
+type: software
+authors:
+  - name: "IdentityOS Education Lab contributors"
+repository-code: "https://github.com/IdentityOS/education-lab"
+url: "https://github.com/IdentityOS/education-lab"
+license: Apache-2.0
+keywords:
+  - educational research
+  - learner modeling
+  - reproducibility
+  - persistent identity
+references:
+  - type: data
+    title: "ASSISTments Skill-builder data 2009-2010"
+    authors:
+      - name: "ASSISTments"
+    url: "https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data/skill-builder-data-2009-2010"
+  - type: article
+    title: "Addressing the assessment challenge in an Intelligent Tutoring System that tutors as it assesses"
+    authors:
+      - family-names: Feng
+        given-names: Mingyu
+      - family-names: Heffernan
+        given-names: Neil T.
+      - family-names: Koedinger
+        given-names: Kenneth R.
+    year: 2009
+    journal: "User Modeling and User-Adapted Interaction"
+    volume: 19
+    start: 243
+    end: 266
+  - type: data
+    title: "Exploring Common Trends in Online Educational Experiments Data"
+    authors:
+      - name: "ASSISTments / E-TRIALS"
+    doi: "10.17605/OSF.IO/59SHV"
+    url: "https://osf.io/59shv/"
+  - type: conference-paper
+    title: "Exploring Common Trends in Online Educational Experiments"
+    authors:
+      - family-names: Prihar
+        given-names: Ethan
+      - family-names: Syed
+        given-names: Manaal
+      - family-names: Ostrow
+        given-names: Korinn
+      - family-names: Shaw
+        given-names: Stacy
+      - family-names: Sales
+        given-names: Adam
+      - family-names: Heffernan
+        given-names: Neil
+    year: 2022
+    url: "https://eric.ed.gov/?id=ED624051"

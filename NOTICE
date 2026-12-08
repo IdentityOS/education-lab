@@ -1,0 +1,13 @@
+IdentityOS Education Lab
+Copyright 2026 IdentityOS Education Lab contributors
+
+Original project-owned software is licensed under Apache License 2.0.
+Original unrestricted documentation is CC BY 4.0; see LICENSING.md.
+Third-party materials and data remain subject to their own terms.
+
+This research uses the ASSISTments 2009-2010 Skill Builder dataset.
+It also identifies the ASSISTments E-TRIALS OSF 59SHV dataset for prospective
+independent validation. Neither dataset is distributed here.
+See ACKNOWLEDGMENTS.md, DATA_POLICY.md and CITATION.cff for attribution.
+The IdentityOS SDK is a separately installed dependency.
+No cited institution or researcher is claimed to endorse or partner with IEL.
