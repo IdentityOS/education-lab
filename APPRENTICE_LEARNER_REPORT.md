@@ -169,7 +169,9 @@ and legal-action metrics.
 
 The recorded-state adapter suite passed 36 tests (237.46 s of pytest time;
 530,172 KiB peak RSS). The strengthened mixed-feedback restart case also
-passed in isolation (48.90 s of pytest time).
+passed in isolation (48.90 s of pytest time). After adding local write
+serialization, all 11 native tests passed (78.98 s of pytest time), including
+two writers attempting to commit from the same checkpoint.
 In the same-process JSON round-trip, all 480 canonical predictions matched.
 A fresh interpreter reproduced the 28 measured proposals and the checkpoint
 produced by an additional demonstration, including after training with both
