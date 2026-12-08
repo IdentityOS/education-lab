@@ -1,0 +1,27 @@
+student 173 v02 0.2379
+student 173 raw10 0.282
+student 173 adjusted2 0.1927
+student 173 adjusted10 0.4833
+student 173 adjusted20 0.5815
+student 174 v02 0.437
+student 174 raw10 0.7077
+student 174 adjusted2 0.5398
+student 174 adjusted10 0.7371
+student 174 adjusted20 0.8075
+student selected v02
+student v02 regression 0.4953367572560825
+student adjusted10 regression 0.24936061720560215
+school 173 v02 0.9803
+school 173 raw10 1.7997
+school 173 adjusted2 1.4805
+school 173 adjusted10 1.639
+school 173 adjusted20 1.726
+school 174 v02 2.9157
+school 174 raw10 4.6938
+school 174 adjusted2 3.944
+school 174 adjusted10 3.5901
+school 174 adjusted20 4.271
+school selected v02
+school v02 regression 1.232572143605973
+school adjusted10 regression 0.5322512995628158
+done 30.14144602899978
