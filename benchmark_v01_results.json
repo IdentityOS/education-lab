@@ -1,0 +1,308 @@
+{
+  "dataset_sha256": "f22e3fb7872c1784ce93b0f9ebabbe0cbcac4f896fd8b4a11667b9715d77dbdc",
+  "counts": {
+    "raw_rows": 525534,
+    "raw_students": 4217,
+    "raw_schools": 75,
+    "raw_skills": 123,
+    "eligible_rows": 433161,
+    "duplicate_skill_tags_removed": 120929,
+    "unique_eligible_interactions": 259399,
+    "multiskill_interactions_excluded": 44974,
+    "analysis_rows": 214425,
+    "analysis_students": 4003,
+    "analysis_skills": 101,
+    "nonpositive_times": 307
+  },
+  "split": {
+    "train": {
+      "students": 2401,
+      "rows": 132739,
+      "correct_rate": 0.655888623539427
+    },
+    "validation": {
+      "students": 801,
+      "rows": 41717,
+      "correct_rate": 0.6479612627945442
+    },
+    "test": {
+      "students": 801,
+      "rows": 39969,
+      "correct_rate": 0.677024694137957
+    }
+  },
+  "metrics": {
+    "global_prior": {
+      "auc": 0.5,
+      "log_loss": 0.6300916324174982,
+      "brier": 0.21910899114570884,
+      "accuracy": 0.677024694137957
+    },
+    "skill_prior": {
+      "auc": 0.626393535806991,
+      "log_loss": 0.605460973454102,
+      "brier": 0.20855655792464675,
+      "accuracy": 0.6859566163776927
+    },
+    "item_prior": {
+      "auc": 0.6616585886297035,
+      "log_loss": 0.5989379581924424,
+      "brier": 0.20527990510459634,
+      "accuracy": 0.68653206234832
+    },
+    "fixed_bkt": {
+      "auc": 0.6774799699436793,
+      "log_loss": 0.6229483508000612,
+      "brier": 0.21334677316496883,
+      "accuracy": 0.667717481047812
+    },
+    "fitted_bkt": {
+      "auc": 0.6794428773888651,
+      "log_loss": 0.5805118967802914,
+      "brier": 0.19679756079189734,
+      "accuracy": 0.7113012584753183
+    },
+    "difficulty_only": {
+      "auc": 0.673841233394693,
+      "log_loss": 0.5891436311569861,
+      "brier": 0.20136040422460413,
+      "accuracy": 0.6910105331632015
+    },
+    "recent_history": {
+      "auc": 0.7436270062476679,
+      "log_loss": 0.5431886116871286,
+      "brier": 0.1818081372083367,
+      "accuracy": 0.7335184768195352
+    },
+    "persistent_history": {
+      "auc": 0.7547426118367832,
+      "log_loss": 0.5336848349797034,
+      "brier": 0.17790843367015788,
+      "accuracy": 0.7394981110360529
+    },
+    "persistent_behavior": {
+      "auc": 0.7567486004281377,
+      "log_loss": 0.5304724733036611,
+      "brier": 0.17652977242110984,
+      "accuracy": 0.7415246816282619
+    },
+    "boosted_recent": {
+      "auc": 0.7516260133974377,
+      "log_loss": 0.536717870615274,
+      "brier": 0.17922838743526115,
+      "accuracy": 0.7362956291125622
+    },
+    "boosted_persistent": {
+      "auc": 0.7638244389331266,
+      "log_loss": 0.525117683760136,
+      "brier": 0.17453255484203234,
+      "accuracy": 0.7450524156221071
+    },
+    "boosted_behavior": {
+      "auc": 0.7664412270852474,
+      "log_loss": 0.5216490432891739,
+      "brier": 0.17319785091966933,
+      "accuracy": 0.7465785984137707
+    }
+  },
+  "validation_metrics": {
+    "difficulty_only": {
+      "auc": 0.6699946200445644,
+      "log_loss": 0.6073806388684451,
+      "brier": 0.20957580732177847,
+      "accuracy": 0.6727473212359469
+    },
+    "recent_history": {
+      "auc": 0.7523903043858436,
+      "log_loss": 0.5527452334989822,
+      "brier": 0.18559056272923274,
+      "accuracy": 0.7255794999640435
+    },
+    "persistent_history": {
+      "auc": 0.7666473525463798,
+      "log_loss": 0.5398120259822798,
+      "brier": 0.18041186666219725,
+      "accuracy": 0.7328187549440276
+    },
+    "persistent_behavior": {
+      "auc": 0.769710156399737,
+      "log_loss": 0.5341255621067506,
+      "brier": 0.1782904390516579,
+      "accuracy": 0.7369897164225615
+    },
+    "boosted_recent": {
+      "auc": 0.7602063061213182,
+      "log_loss": 0.5446933388171834,
+      "brier": 0.182253730552232,
+      "accuracy": 0.7305175348179399
+    },
+    "boosted_persistent": {
+      "auc": 0.7749003503389537,
+      "log_loss": 0.5303612995151196,
+      "brier": 0.176752438333949,
+      "accuracy": 0.7391950523767289
+    },
+    "boosted_behavior": {
+      "auc": 0.7778470253760073,
+      "log_loss": 0.5255613520387084,
+      "brier": 0.1750166939214026,
+      "accuracy": 0.741927751276458
+    }
+  },
+  "bkt": {
+    "fitted": [
+      0.736126762096884,
+      0.06163847902710504,
+      0.2669034635855382,
+      0.20615462441378346
+    ],
+    "fixed": [
+      0.3,
+      0.1,
+      0.2,
+      0.1
+    ],
+    "optimizer_success": true,
+    "parameter_order": [
+      "initial_mastery",
+      "learn",
+      "guess",
+      "slip"
+    ]
+  },
+  "comparisons": {
+    "persistent_history_vs_recent_history": {
+      "delta": -0.009503776707425143,
+      "ci95": [
+        -0.011626613652636784,
+        -0.007339410464195301
+      ]
+    },
+    "persistent_behavior_vs_persistent_history": {
+      "delta": -0.0032123616760424234,
+      "ci95": [
+        -0.00438347763166314,
+        -0.0021200200325325086
+      ]
+    },
+    "boosted_persistent_vs_boosted_recent": {
+      "delta": -0.011600186855137877,
+      "ci95": [
+        -0.013786433118082782,
+        -0.009383901893536491
+      ]
+    },
+    "boosted_behavior_vs_boosted_persistent": {
+      "delta": -0.0034686404709620574,
+      "ci95": [
+        -0.004704398108635128,
+        -0.0024008368081914542
+      ]
+    },
+    "persistent_history_vs_fitted_bkt": {
+      "delta": -0.046827061800588064,
+      "ci95": [
+        -0.05120789069409387,
+        -0.04246907968078188
+      ]
+    }
+  },
+  "validation_selected_model": "boosted_behavior",
+  "calibration": [
+    {
+      "lower": 0.0,
+      "n": 661,
+      "predicted": 0.06180845511007215,
+      "observed": 0.05143721633888049
+    },
+    {
+      "lower": 0.1,
+      "n": 1048,
+      "predicted": 0.15365994825740548,
+      "observed": 0.16793893129770993
+    },
+    {
+      "lower": 0.2,
+      "n": 1535,
+      "predicted": 0.25273806300589696,
+      "observed": 0.25667752442996744
+    },
+    {
+      "lower": 0.3,
+      "n": 2266,
+      "predicted": 0.3531078197889671,
+      "observed": 0.38172992056487204
+    },
+    {
+      "lower": 0.4,
+      "n": 3048,
+      "predicted": 0.451448407666034,
+      "observed": 0.4658792650918635
+    },
+    {
+      "lower": 0.5,
+      "n": 3787,
+      "predicted": 0.5525879559149754,
+      "observed": 0.5719566939529971
+    },
+    {
+      "lower": 0.6,
+      "n": 5359,
+      "predicted": 0.6530156812982476,
+      "observed": 0.6557193506251167
+    },
+    {
+      "lower": 0.7,
+      "n": 7840,
+      "predicted": 0.7525952978539797,
+      "observed": 0.7567602040816327
+    },
+    {
+      "lower": 0.8,
+      "n": 9606,
+      "predicted": 0.8506411217322168,
+      "observed": 0.8447845096814491
+    },
+    {
+      "lower": 0.9,
+      "n": 4819,
+      "predicted": 0.9240993464608532,
+      "observed": 0.9219755135920316
+    }
+  ],
+  "behavior_regimes": {
+    "first_recorded_skill_attempt": {
+      "n": 6127,
+      "observed": 0.6113921984658071,
+      "predicted": 0.6185431687875076
+    },
+    "previous_skill_correct": {
+      "n": 22007,
+      "observed": 0.7851138274185486,
+      "predicted": 0.7829455954862007
+    },
+    "previous_skill_incorrect": {
+      "n": 11835,
+      "observed": 0.5100126742712294,
+      "predicted": 0.4953870231309346
+    }
+  },
+  "descriptive": {
+    "positive_response_seconds_quantiles": {
+      "0.1": 5.132,
+      "0.5": 20.735,
+      "0.9": 93.01320000000007
+    },
+    "hint_share": 0.15570479188527458,
+    "multiple_attempt_share": 0.19833508219657223
+  },
+  "elapsed_seconds": 14.532207480000125,
+  "limitations": [
+    "Original single-skill events only; multi-skill and scaffolding omitted.",
+    "Order ID is sequence proxy, not elapsed time; age and mental states unobserved.",
+    "Held-out students can share schools and items with training.",
+    "Earlier actual test outcomes used in online prediction; not closed-loop simulation.",
+    "No causal effect or native IdentityOS integration; global BKT, not per-skill BKT.",
+    "Bootstrap resamples students conditional on fitted models."
+  ]
+}
