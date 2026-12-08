@@ -1,116 +1,144 @@
-# Custodian protocol — outcome-free design handoff
+# E-TRIALS: human custodian handoff
 
-Status: **procedure defined; no design manifest has been produced yet.** The
-assistant is not an independent custodian and did not read the design files.
+**Waiting for an independent human custodian. No external trial predictions are
+frozen and no randomized outcomes have been scored.**
 
-## Why this exists
+## Files to inspect
 
-The external dataset (OSF `59shv`) contains candidate design files and clearly
-outcome-bearing files in the same project. Reading the wrong file before the
-prediction protocol is frozen would destroy the scientific value of any later
-validation, because predictions could be tuned to known results.
+Obtain files yourself from https://osf.io/59shv/ (DOI
+`10.17605/OSF.IO/59SHV`); the terms prohibit redistribution.
+Use a separate account/machine inaccessible to the prediction analyst.
 
-Separate files are not blinding. A separate prompt is not blinding. Blinding
-requires a person or process that is independent of the analyst, with no path to
-outcomes leaking into the design manifest.
+1. Read `license.txt`.
+2. Inspect `experiment_descriptions.csv` and `experiment_conditions.csv`.
+3. Only if needed to resolve schema/design definitions, inspect
+   `experiment_dataset_2021-09-23_description.pdf`.
+4. Inspect `problem_type_ids.csv` only if necessary to map planned item types.
 
-## Roles
+These are **candidate sources**, not certified outcome-free files. An independent
+custodian may encounter results during screening. If so, record the exposure
+privately, extract only pre-treatment design facts, and never send the exposed
+text to the analyst. If design cannot be separated reliably, return
+`blocked: design inseparable from outcomes` without the outcome.
 
-- **Custodian (independent of the analyst).** Holds the restricted dataset.
-  Opens only the design sources. Produces an outcome-free manifest. Does not see
-  the analyst's predictions before the manifest hash is fixed.
-- **Analyst (IEL).** Receives only the manifest and its SHA-256. Generates
-  predictions from the unchanged reference engine. Never sees outcomes.
-- **Unblinder (a second, separate role).** After the frozen prediction hash is
-  committed, supplies aggregate arm summaries for scoring.
+Do not open the paper `Exploring Common Trends in Online Educational
+Experiments.pdf`, `processed_experiment_data.csv`, or
+`experiment_dataset_2021-09-23.zip` during design preparation.
 
-One person must not hold all three roles.
+## Deliver three small files
 
-## Custodian steps
+### 1. `designs.json`: scoring identities, one row per contrast/endpoint
 
-1. Work on a separate machine/account with a copy of the OSF files obtained from
-   the original source, per the ASSISTments terms (no redistribution).
-2. Open **only** the design sources (the two design CSVs and, if needed, the
-   dataset description PDF). Do **not** open the processed outcomes CSV, the
-   dataset zip, or the paper PDF.
-3. If a design source cannot be read without exposing outcomes, stop and report
-   the specific file and column. Do not guess.
-4. Export one row per prespecified contrast with **exactly** these fields:
-   `trial_id`, `control`, `treatment`, `endpoint`, `unit`, `intervention`,
-   `population`, `practical_margin`.
-   - `trial_id`: pseudonymous trial label from the design source.
-   - `control` / `treatment`: arm labels, not outcomes.
-   - `endpoint` + `unit`: one of the engine-supported pairs (see
-     `INTERVENTION_SUPPORT.md`).
-   - `intervention`: a supported intervention class, else mark the contrast for
-     an `unsupported` prediction later.
-   - `population`: a short outcome-free description.
-   - `practical_margin`: the smallest effect the study treats as meaningful, in
-     the endpoint's unit.
-5. Do not include arm sizes, means, variances, effects, p-values, intervals, or
-   any per-student rows.
-6. Validate and hash the manifest:
+```json
+[{
+  "trial_id": "source-trial-id",
+  "control": "source-control-label",
+  "treatment": "source-treatment-label",
+  "endpoint": "assessment_accuracy",
+  "unit": "proportion",
+  "intervention": "stopping_rule_consecutive_correct",
+  "population": "pre-treatment eligibility, setting, grade and skill coverage",
+  "practical_margin": 0.05
+}]
+```
 
-   ```bash
-   python custodian_design.py validate designs.json --out designs.frozen.json
-   ```
+Values above illustrate the format, not any actual trial. Preserve actual
+endpoint definitions; do not rename a delayed test to immediate assessment to
+make it fit. Retain unsupported designs and explain exclusions separately.
+The practical margin must be prespecified independently of observed effects;
+if unavailable, mark the contrast blocked in the sidecar until agreed.
 
-   The validator rejects unknown fields, outcome-like field names, duplicate
-   contrasts, identical arms, missing context, and negative margins. It emits a
-   canonical SHA-256.
+### 2. `execution_designs.json`: complete executable design sidecar
 
-7. Send the analyst `designs.frozen.json` (or just its payload + hash). Keep the
-   raw sources and any outcomes in the custodian environment.
-8. Record in the lab notebook: which files the custodian opened, at what time,
-   and the manifest hash. Describe prior public knowledge of results; do not
-   call it blind if results were already known.
+```json
+{
+  "schema": "iel-execution-design-handoff-v1",
+  "trials": [{
+    "trial_id": "source-trial-id",
+    "source_locations": ["file, row/key or PDF page; no source excerpts"],
+    "population": {
+      "eligibility": "pre-treatment criteria",
+      "grade_range": "documented range",
+      "setting": "documented setting",
+      "skills": ["source skill labels"],
+      "baseline_state_rule": "pre-treatment initialization rule",
+      "sampling_weights": "design-based weights or unavailable"
+    },
+    "assignment": {
+      "unit": "individual, class, school or other",
+      "repeated_assignment": false,
+      "blocking_and_clustering": "documented structure",
+      "carryover_and_washout": "documented rule or not applicable"
+    },
+    "arms": [{
+      "label": "source-control-label",
+      "consecutive_correct": 3,
+      "practice_cap": 40,
+      "practice_schedule": "fixed sequence or complete selection algorithm",
+      "practice_item_pool": ["source item/type IDs; no student IDs"],
+      "assessment_item_pool": ["source item/type IDs"],
+      "assessment_length": 12,
+      "assessment_selection": "fixed sequence or sampling rule",
+      "assessment_timing": "immediate or documented delay",
+      "hinted_success_counts": true,
+      "reset_and_retry_rules": "documented rule",
+      "feedback_and_other_differences": "all arm differences"
+    }],
+    "endpoints": [{
+      "endpoint": "assessment_accuracy",
+      "unit": "proportion",
+      "scoring": "numerator, denominator, item weighting",
+      "observation_window": "documented window",
+      "missingness_and_attrition_rule": "prespecified handling",
+      "analysis_population": "ITT or other prespecified population",
+      "practical_margin_source": "pre-outcome justification"
+    }],
+    "mapping": {
+      "source_to_model_skills_and_items": "explicit mapping or unavailable",
+      "mapping_basis": "outcome-free basis; no fitted external responses"
+    },
+    "missing_parameters": [],
+    "unsupported_features": []
+  }]
+}
+```
 
-## Analyst steps
+Supply **both arms** and all endpoints. Example numbers are illustrative.
+Use `null` plus a `missing_parameters` entry for unknowns, never guessed defaults.
+Do not extract realized arm sizes, response distributions, treatment effects,
+post-treatment attrition counts, student records, or any fitted donor pools.
 
-1. Run `python custodian_design.py classify designs.json` to split
-   supported from unsupported contrasts.
-2. For supported contrasts, produce predictions with the reference engine,
-   keeping the model and protocol revision fixed.
-3. For unsupported contrasts, emit `status: "unsupported"` with a reason. Do not
-   fabricate an effect.
-4. Freeze:
+This sidecar is a human-review schema, not yet an executable importer.
+The existing classifier checks labels/units only; it cannot approve a design.
+The prediction analyst must validate every parameter and mapping before
+implementing a trial runner. See `TRIAL_PREDICTION_REQUIREMENTS.md`.
 
-   ```bash
-   python trial_validation.py freeze designs.json predictions.json frozen.json
-   ```
+### 3. `custodian_attestation.json`
 
-5. Commit the protocol, model revision, `designs.frozen.json` hash, and
-   `frozen.json` hash **before** outcomes are released, where publication is
-   permitted. The hash is tamper evidence, not a trusted timestamp or proof of
-   blinding.
+Record custodian name/role, independence from prediction work, access separation,
+files inspected and dates, prior results knowledge or accidental exposure
+(yes/no; no outcome details), extraction procedure, unresolved ambiguities,
+and SHA-256 of each delivered file. Confirm no outcome-derived text or numbers
+are included. Review free-text fields as well as field names.
 
-## Unblinding and scoring
+## Freeze and release sequence
 
-1. After the freeze is committed, the unblinder supplies aggregate arm summaries
-   in the schema accepted by `trial_validation.py score`:
-   `trial_id`, `control`, `treatment`, `endpoint`, `unit`, `n_control`,
-   `n_treatment`, `mean_control`, `mean_treatment`, `var_control`,
-   `var_treatment`.
-2. Score once. Report:
-   - mean absolute effect error;
-   - sign/direction agreement outside the practical margin;
-   - no-effect baseline (absolute actual effect);
-   - simulation-interval coverage where intervals were supplied;
-   - unsupported and missing-outcome counts;
-   - coverage of supported versus unsupported experiments.
-3. Do not pool incomparable endpoints or units. The scorer groups by
-   `(endpoint, unit)` for this reason.
-4. Do not use naive individual-randomization standard errors for clustered or
-   repeated-assignment trials. The current scorer uses a simple approximation
-   and says so; a cluster-adjusted contrast schema is required before scoring
-   those trials.
-5. Do not tune against revealed outcomes and then describe the same trials as
-   independent validation.
+1. Custodian commits/hashes the design delivery before seeing predictions.
+2. Analyst runs `python custodian_design.py validate designs.json`, then manually
+   reviews the complete sidecar for applicability and missing parameters.
+   The validator does not detect outcomes hidden in free text.
+3. Analyst fixes model revision, population/item mapping, parameters, seeds,
+   endpoint definitions and unsupported reasons. Generate predictions only
+   for fully specified, representable contrasts.
+4. Run `python trial_validation.py freeze designs.json predictions.json frozen.json`.
+   Commit the protocol, model fingerprint, sidecar digest and frozen prediction
+   digest **before any outcomes are released**.
+5. Only then may a separate unblinding role provide authorized aggregate outcomes.
+   Individual-randomization summaries can use the existing scorer. Clustered or
+   repeated-assignment designs require adjusted contrasts and an extended schema
+   first; never feed them into the naive individual scorer.
 
-## Failure modes to report, not hide
-
-- A design file that cannot be separated from outcomes.
-- A trial whose endpoint the engine cannot emit.
-- A trial whose assignment structure needs clustered inference.
-- A design source that reveals results (e.g. arm labels that encode outcome).
-- Any accidental exposure of an outcome value.
+Report error, direction agreement, zero-effect baseline, descriptive interval
+coverage, exclusions and missing outcomes separately by comparable endpoint/unit.
+No tuning after release. A digest is integrity evidence, not proof of blinding.
+The analyst's possible prior knowledge must also be disclosed.
