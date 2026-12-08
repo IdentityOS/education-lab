@@ -1,0 +1,11 @@
+{
+  "sensor": "https://identityos.github.io/education-lab/caliper/sensor",
+  "app_id": "4711695f-2773-4ba3-b3db-845e65d54611",
+  "lesson": {
+    "id": "https://identityos.github.io/education-lab/lessons/iel-synthetic-proportional-reasoning",
+    "name": "IEL Synthetic Proportional Reasoning",
+    "unit_id": "https://identityos.github.io/education-lab/units/iel-synthetic",
+    "unit_name": "IEL Synthetic Unit"
+  },
+  "scenarios": ["attentive_reasoning", "disengagement", "active_confusion"]
+}
