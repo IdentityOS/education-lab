@@ -1,0 +1,12 @@
+test_checkpoint (test_engine.EngineTests.test_checkpoint) ... ok
+test_determinism (test_engine.EngineTests.test_determinism) ... ok
+test_joint_support (test_engine.EngineTests.test_joint_support) ... ok
+test_schedule_only (test_engine.EngineTests.test_schedule_only) ... ok
+test_state_isolation (test_engine.EngineTests.test_state_isolation) ... ok
+test_teacher_budget (test_engine.EngineTests.test_teacher_budget) ... ok
+test_unknown_items (test_engine.EngineTests.test_unknown_items) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

@@ -1,3 +1,30 @@
-# IdentityOS Education Lab
+# IdentityOS Education Lab v0.2
 
-Research prototypes for longitudinal learner modeling. No student records belong in Git.
+Research prototype: empirical, stochastic human learner behavior modeling. Not a model of the human brain, validated age-specific development, causal learning, or native IdentityOS runtime integration.
+
+## Run
+
+Python 3.10+ recommended. Install requirements, provide the ASSISTments 2009–2010 skill-builder CSV locally, and run:
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v test_engine.py
+python evaluate.py /path/to/skill_builder_data.csv --out results_v02.json
+python build_report.py
+```
+
+Do not commit the raw data or fitted donor buckets. No dataset or individual student identifiers are included. Dataset page: https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data/skill-builder-data-2009-2010 . The aggregate dataset hash is in the results for reproducibility.
+
+## Architecture
+
+Learner state tracks cumulative responses, per-skill response counts, last skill response and prior hint use. Training learns empirical conditional distributions of joint correctness, response time, hints and attempts. Cross-fitted training difficulty and hierarchical backoff reduce sparse bins. A learner samples jointly from training events conditioned on its own generated history. Learners have separate RNG and state; serialization preserves exact continuation. Classroom policies select items independently of held-out outcomes; they do not model causal teaching effects.
+
+## Results and release gate
+
+See PROTOCOL.md for the criteria committed before execution, results_v02.json for all five replicates, and report.html for the human-readable report. History improves normalized trajectory error relative to the item-only sampler on both splits. It passes 14/15 targets on student holdout and 9/15 on school holdout. Full fidelity gate **NOT PASSED**. No tuning against these test results was performed. These are descriptive engineering tolerances, not accepted scientific standards.
+
+The held-out schedule supplies skill/item sequence and length, which may reflect real tutor decisions based on earlier answers. It does not supply any real held-out answers, response times, hints, or attempts to the generator. A separate teacher-driven demo generates its own schedule; its correctness rates are not learning gains, since the model has no independent causal mastery ground truth. Student split reuses the v0.1 test cohort; school split uses distinct schools but this is still the same source dataset. One fixed school split and five simulation seeds do not establish population-level generalizability. No verified age, affect, attention, fatigue, forgetting by elapsed time, or neural processes are available here.
+
+## Next gate
+
+Investigate excessive feedback amplification with a separate development split, establish distinct stable learner variation and state dynamics, then evaluate on fresh schools/datasets. Test independent item selection, skill acquisition and long-term retention only once relevant observations are available. Keep deployment and educational effectiveness claims out of scope until independently validated.
