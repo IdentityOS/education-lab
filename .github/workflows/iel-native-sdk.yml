@@ -1,9 +1,11 @@
 name: IEL native IdentityOS smoke
 on:
   pull_request:
-    branches: ['research/v0.5-intervention-validation']
-  push:
     branches: ['research/v0.5-native-identity']
+  push:
+    branches:
+      - 'research/v0.5-native-identity'
+      - 'research/v0.5-native-scale'
 permissions:
   contents: read
 jobs:

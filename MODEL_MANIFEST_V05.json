@@ -1,0 +1,28 @@
+{
+  "schema": "iel-model-manifest-v1",
+  "model": "unchanged v0.2 empirical joint-event resampler",
+  "reference_code": "learner_engine.py",
+  "reference_code_sha256": "b64f3225ab7760a332d127ed4dd4892884bf8a1e637257afd3da3b2011fbf100",
+  "protocol": {
+    "file": "PROTOCOL_V05.md",
+    "sha256": "7ec2395310b11fc94d6bda7a3140a080aa742b4b21b28ac8148988466fa69cf8"
+  },
+  "dataset": {
+    "name": "ASSISTments 2009-2010 skill builder (local copy, not redistributed)",
+    "sha256": "f22e3fb7872c1784ce93b0f9ebabbe0cbcac4f896fd8b4a11667b9715d77dbdc",
+    "clean_rows": 214425,
+    "training_rows": 183356,
+    "training_students": 3063,
+    "held_out_rows": 31069
+  },
+  "model_fingerprint_sha256": "89935c624d02a1073137f23384f9268a5610ae297fbaae754f6eaf4792edcd08",
+  "native_sdk": {
+    "package": "identityos",
+    "version": "2.1.0",
+    "source_pin": "91ae328e69b3edf14491ac85c8e3b27ed5fd661f"
+  },
+  "external_outcomes_observed": false,
+  "predictions_frozen": false,
+  "predictions_frozen_reason": "No custodian-certified outcome-free design manifest has been supplied. Generating trial predictions now would risk contamination.",
+  "blinding_note": "A hash is integrity evidence, not proof of blinding or of a trusted timestamp. Do not describe later scoring as independent validation if outcomes were already known."
+}
