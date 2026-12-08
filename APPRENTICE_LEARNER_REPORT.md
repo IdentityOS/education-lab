@@ -109,6 +109,11 @@ Cold startup can be substantially slower than the reported runs: a fresh
 checkout and environment installed successfully, but a 180-second pilot
 budget expired before fitting. An import traceback showed CRE/Numba compiling
 on that path even though the experiment uses `fo_planner`.
+After those compilation attempts and applying the final dependency pins, the
+same fresh checkout and environment reproduced every aggregate metric of the
+12-problem feedback pilot, excluding timing and memory fields. The successful
+retry took 31.25 s and peaked at 511,724 KiB RSS; this is warm retry time, not
+the total cold-start cost.
 
 The graph has 976 states for 100 problems (36 different-denominator addition,
 28 same-denominator addition, 36 multiplication). Each problem is split as a
