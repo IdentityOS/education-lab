@@ -105,6 +105,10 @@ constraints, fixed prior operators, decision-tree when learning,
 `FastMostSpecific` where learning, and upstream utility ranking. It fixes
 decision-tree tie randomness and tuple iteration order for restartability;
 these are explicit adapter choices and can change top-ranked tied responses.
+Cold startup can be substantially slower than the reported runs: a fresh
+checkout and environment installed successfully, but a 180-second pilot
+budget expired before fitting. An import traceback showed CRE/Numba compiling
+on that path even though the experiment uses `fo_planner`.
 
 The graph has 976 states for 100 problems (36 different-denominator addition,
 28 same-denominator addition, 36 multiplication). Each problem is split as a
