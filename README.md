@@ -6,6 +6,12 @@ Public research infrastructure for longitudinal learner modeling, controlled edu
 
 Our long-term vision is to help researchers examine educational approaches before responsible human evaluation, eventually informing locally led educational innovation in Rwanda and elsewhere. IEL is not a validated substitute for students or classroom trials.
 
+## Research reasoning and review
+
+- [Research decision ledger: v0.1 through IEL-008](docs/RESEARCH_DECISION_LEDGER.md): recorded evidence, why each experiment mattered, trade-offs, alternative explanations, decisions and concrete reviewer questions. Includes dated corrections and independent-validation limits.
+- [Evidence-first research cycle](RESEARCH_CYCLE.md) and [prospective decision record template](docs/RESEARCH_DECISION_TEMPLATE.md): required before and after every substantive run.
+- [Annual roadmap](ROADMAP_2027.md) and [collaborator success framework](COLLABORATOR_SUCCESS.md).
+
 ## Research entry points
 
 The default branch contains integration and project infrastructure. Research prototypes are deliberately reviewed in separate branches; they are not stable releases.
@@ -18,7 +24,7 @@ The default branch contains integration and project infrastructure. Research pro
 - [v0.5 intervention protocol and native identity bridge (PR #12)](https://github.com/IdentityOS/education-lab/pull/12)
 - [Real-data native equivalence and independent validation handoff (PR #13)](https://github.com/IdentityOS/education-lab/pull/13)
 
-Current evidence: historical behavioral benchmarks have mixed generalization; native IdentityOS persistence and branching have been verified in synthetic fixtures and selected real-data-calibrated populations. TimeBack accepted one synthetic test event; downstream analytics are not established. Independent prediction of randomized educational outcomes is not yet demonstrated. Consult the individual reports for exact conditions and limits.
+Current evidence: historical behavioral benchmarks have mixed generalization; native IdentityOS persistence and branching have been verified in synthetic fixtures and real-data-calibrated populations including the completed 1,024-profile native tier ([exact equivalence report](https://github.com/IdentityOS/education-lab/blob/621ecf3b50811be4a569fd244d6514db93234d2b/NATIVE_EQUIVALENCE.md)). TimeBack accepted one synthetic test event; downstream analytics are not established. Independent prediction of randomized educational outcomes is not yet demonstrated. Consult the individual reports for exact conditions and limits.
 
 ## Collaborate
 
