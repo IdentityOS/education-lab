@@ -22,7 +22,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ hashFiles('apprentice_learner/requirements-ci.txt') != '' && '3.11' || '3.12' }}
 
       - name: Install dependencies
         run: |
@@ -33,6 +33,10 @@ jobs:
             echo "No requirements.txt on this ref; skipping dependency install."
           fi
 
+      - name: Install Apprentice Learner adapter test dependencies
+        if: ${{ hashFiles('apprentice_learner/requirements-ci.txt') != '' }}
+        run: python -m pip install -r apprentice_learner/requirements-ci.txt
+
       - name: Run unit tests
         run: |
           if git ls-files -- '*.py' | grep -qE '(^|/)test[^/]*\.py$'; then
@@ -40,3 +44,11 @@ jobs:
           else
             echo "No Python tests present on this ref; skipping."
           fi
+
+      # This is the dependency-light adapter gate, not the complete upstream
+      # learning experiment. No external research data is downloaded in CI.
+      - name: Run Apprentice Learner adapter tests
+        if: ${{ hashFiles('apprentice_learner/requirements-ci.txt') != '' }}
+        env:
+          PYTHONHASHSEED: "0"
+        run: python -m pytest apprentice_learner/tests -q -ra

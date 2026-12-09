@@ -36,3 +36,19 @@ We do not redistribute source datasets. A citation does not imply that any of th
 Recognize actual contributions with consent: authorship for substantial scholarly contributions and accountability, acknowledgments for other contributions, and CRediT roles where appropriate (https://credit.niso.org/). Cite the source of every dataset, method, benchmark, code dependency and borrowed figure. Do not imply authorship, funding, affiliation or endorsement merely from a citation or outreach email.
 
 When publishing work using ASSISTments, include the exact source URL/DOI and requested references, and notify the E-TRIALS team at etrials@assistments.org with the publication citation/link, as requested on the provider's data pages. Track that notification in the release record; do not claim a publication has been sent until verified.
+## Apprentice Learner fraction research
+
+- Christopher J. MacLellan, Erik Harpstead, Rony Patel, and Kenneth R.
+  Koedinger, [The Apprentice Learner architecture: Closing the loop between
+  learning theory and educational data](https://files.eric.ed.gov/fulltext/ED592732.pdf),
+  EDM 2016, pp. 151–158. Research reference for the two historical fraction
+  studies; the new protocol is a conceptual replication.
+- Christopher J. MacLellan, Erik Harpstead, and Daniel Weitekamp,
+  [AL_Core](https://github.com/apprenticelearner/AL_Core/tree/2fab6e57835b6eb3dfa8ced7b0e60379466bb90c)
+  (MIT), and Daniel Weitekamp,
+  [AL_Train](https://github.com/apprenticelearner/AL_Train/tree/63e9a4d1a7c3b5a6add3c690b58117be7549832e)
+  (MIT). The research adapter invokes the genuine upstream learner via a
+  dependency and independently implements checkpointing. See
+  [upstream notices](apprentice_learner/UPSTREAM_NOTICES.md) and the
+  [research report](APPRENTICE_LEARNER_REPORT.md) for dependencies, exact
+  revisions and data-use boundaries. No endorsement is implied.
