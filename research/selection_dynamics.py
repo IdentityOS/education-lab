@@ -57,10 +57,14 @@ def constrained(arr):
     u,k,z,y=arr;zero=np.zeros(len(y))
     def expand(w):return np.array([w[0],w[0],w[1],w[1],w[2],w[3],w[4]])
     def fun(w):
-        p,_=bkt_pass(u,k,z,y,zero,expand(w),False);return log_loss(y,p,labels=[0,1])
-    fits=[minimize(fun,x,bounds=EMISSION_BOUNDS,method='L-BFGS-B',options={'ftol':1e-10,'maxiter':150}) for x in ([.25,.15,.2,.1,.7],[.65,.05,.15,.15,.5])]
-    r=min(fits,key=lambda x:x.fun)
-    if not r.success:raise RuntimeError(str(r.message))
+        p,_=bkt_pass(u,k,z,y,zero,expand(w),False);return -np.mean(y*np.log(p)+(1-y)*np.log1p(-p))
+    fits=[minimize(fun,x,bounds=EMISSION_BOUNDS,method='L-BFGS-B',options={'ftol':1e-8,'eps':1e-6,'maxiter':150}) for x in ([.25,.15,.2,.1,.7],[.65,.05,.15,.15,.5])]
+    valid=[r for r in fits if r.success and np.isfinite(r.fun)]
+    if not valid:
+        r=minimize(fun,min(fits,key=lambda x:x.fun).x,bounds=EMISSION_BOUNDS,method="Powell",options={"maxiter":150,"ftol":1e-8})
+        if not r.success:raise RuntimeError(str(r.message))
+        valid=[r]
+    r=min(valid,key=lambda x:x.fun)
     return expand(r.x)
 
 def fit_skill(d,arr,base):
@@ -72,9 +76,11 @@ def fit_skill(d,arr,base):
             p,t=expit(w);return np.array([p,p,t,t,*base[4:]])
         def obj(w):
             p,_=bkt_pass(uu,kk,zz,yy,zero,expand(w),False)
-            return log_loss(yy,p,labels=[0,1])+SHRINK/(2*len(ii))*np.sum((w-anchor)**2)
-        r=minimize(obj,anchor,bounds=[(-6.9,6.9)]*2,method='L-BFGS-B',options={'maxiter':100,'ftol':1e-10})
-        if not r.success:raise RuntimeError('skill optimizer failed')
+            return -np.mean(yy*np.log(p)+(1-yy)*np.log1p(-p))+SHRINK/(2*len(ii))*np.sum((w-anchor)**2)
+        r=minimize(obj,anchor,bounds=[(-6.9,6.9)]*2,method='L-BFGS-B',options={'maxiter':100,'ftol':1e-8,'eps':1e-6})
+        if not r.success:
+            r=minimize(obj,r.x,bounds=[(-6.9,6.9)]*2,method='Powell',options={'maxiter':100,'ftol':1e-8})
+            if not r.success:raise RuntimeError('skill optimizer failed')
         theta[skill]=expand(r.x)
     return theta,fallback
 
