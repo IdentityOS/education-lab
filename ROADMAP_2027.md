@@ -13,7 +13,8 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 - [ ] Obtain independent authorized external cohort; candidate source and freeze protocol in #24. No external data acquired or scored.
 - [x] Execute mastery-stopping sensitivity, bounded cross-skill and skill-specific acquisition (IEL-006, #26); selection can distort gain, no mechanism promoted.
 - [x] Implement response-driven policy simulation and audit historical observation windows (IEL-007, #28); twice reproduced, mastery-only historical diagnostic fails.
-- [ ] Resolve episode boundaries, model pause/resume, competing terminal causes and observation censoring (IEL-008); independent external-cohort gate remains outstanding.
+- [x] Separate synthetic pause/resume, terminal causes and observation censoring; evaluate observable historical transitions (IEL-008, #30). Actual episode boundaries and causes remain unverified; rare-return argmax recall is zero.
+- [ ] Evaluate rare-return ranking and probability calibration with group-disjoint validation; secure authorized timestamped external cohort and independent outcome access (IEL-009).
 - [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
 - [ ] Begin collaborator success conversations; no partner named or assigned publicly without consent.
 
