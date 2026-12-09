@@ -52,3 +52,7 @@ When publishing work using ASSISTments, include the exact source URL/DOI and req
   [upstream notices](apprentice_learner/UPSTREAM_NOTICES.md) and the
   [research report](APPRENTICE_LEARNER_REPORT.md) for dependencies, exact
   revisions and data-use boundaries. No endorsement is implied.
+
+## TutorGym
+
+We acknowledge Daniel Weitekamp, Momin Siddiqui and Christopher MacLellan for *TutorGym: A Testbed for Evaluating AI Agents as Tutors and Students* (AIED 2025), https://arxiv.org/abs/2505.01563, and the MIT-licensed [TutorGym source](https://github.com/Teachable-AI-Lab/tutor_gym), pinned to `772f5cdca5dd9b583696af10043de7ee8cdcd23e` in our new synthetic-only integration. Upstream is a separate dependency. We do not claim their endorsement, replicate their published results, or redistribute educational datasets. The [closed-loop benchmark](integrations/tutorgym/README.md) describes the exact scope.
