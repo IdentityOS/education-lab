@@ -1,0 +1,9 @@
+# Narrow dependencies for the selected upstream symbolic fraction environment.
+numpy==1.26.4
+gym==0.26.2
+scikit-learn==1.9.1
+colorama
+rstr==3.2.2
+lxml
+PyYAML
+sympy==1.12
