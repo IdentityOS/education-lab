@@ -1,0 +1,7 @@
+# Dependency-light adapter gate, not the upstream reproduction environment.
+# Pins match the observed local reproduction environment.
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.1
+pytest==9.2.0
+identityos @ git+https://github.com/IdentityOS/IdentityOS.git@91ae328e69b3edf14491ac85c8e3b27ed5fd661f
