@@ -1,0 +1,45 @@
+name: IEL historical research audit
+on:
+  push:
+    branches: [docs/iel-annual-roadmap]
+    paths: ['.github/workflows/iel-historical-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: 1
+            ref: 991c9d2c8b24a9196007ee2dc7b8f39a7d21dea4
+          - pr: 2
+            ref: 727c98aca8b3f5c80d18178f1b9629773e60ff69
+          - pr: 4
+            ref: 654806a2f444e842a5148db8441f3836ef9d2512
+          - pr: 5
+            ref: 44effe46149f3abe6ff2fe92581f6b4dcfd3ef1e
+          - pr: 6
+            ref: 0da34f796429083669ac30a3179631aebe7260c4
+          - pr: 11
+            ref: b23ee7ad397312d5344dcdd41d1bc3528115563d
+    name: Historical PR ${{ matrix.pr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install isolated test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run archived synthetic unit tests
+        env:
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python -m unittest discover -v
