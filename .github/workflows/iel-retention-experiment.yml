@@ -1,0 +1,51 @@
+name: IEL-001 retained versus reset
+on:
+  push:
+    branches:
+      - research/experiment-001-retained-state
+    paths:
+      - '.github/workflows/iel-retention-experiment.yml'
+      - 'integrations/tutorgym/**'
+      - 'apprentice_learner/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Obtain pinned TutorGym source without tutor datasets
+        run: bash integrations/tutorgym/checkout-source.sh "$RUNNER_TEMP/tutorgym-source"
+      - name: Install isolated pinned AL and IdentityOS environment
+        run: |
+          python -m pip install uv
+          # Use the audited reproduction installer, excluding AL_Train,
+          # whose repository contains educational research artifacts.
+          sed '/^clone https:\/\/github.com\/apprenticelearner\/AL_Train.git AL_Train /d' apprentice_learner/setup-reproduction.sh > "$RUNNER_TEMP/native-setup.sh"
+          if grep -q 'AL_Train' "$RUNNER_TEMP/native-setup.sh"; then
+            echo "Unexpected AL_Train acquisition instruction"; exit 1
+          fi
+          bash "$RUNNER_TEMP/native-setup.sh" "$RUNNER_TEMP/al-native"
+          "$RUNNER_TEMP/al-native/venv/bin/python" -m pip --version || true
+          uv pip install --python "$RUNNER_TEMP/al-native/venv/bin/python" -r integrations/tutorgym/requirements.txt
+      - name: Run matched retained/reset experiment
+        env:
+          PYTHONHASHSEED: "0"
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          export PYTHONPATH="$RUNNER_TEMP/tutorgym-source"
+          "$RUNNER_TEMP/al-native/venv/bin/python" integrations/tutorgym/retention_experiment.py | tee "$RUNNER_TEMP/iel-001.json"
+      - name: Upload aggregate evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: iel-001-aggregate
+          path: ${{ runner.temp }}/iel-001.json
+          if-no-files-found: error
