@@ -9,7 +9,9 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 - [x] Verify paired intervention pilot (#20); both arms at floor, no human-effect claim. [Execution](https://github.com/IdentityOS/education-lab/actions/runs/48361472229).
 - [x] Audit six historical branch heads via synthetic-only CI: 182 test executions passed (7, 16, 24, 38, 46, 51 for PRs #1, #2, #4, #5, #6, #11 respectively). [Audit run](https://github.com/IdentityOS/education-lab/actions/runs/48361876185). Tests overlap across stacked revisions; this does not establish empirical reproduction or human validity.
 - [x] Execute and repeat individual learning dynamics comparison (#22); broader history overdisperses learners and is not promoted.
-- [ ] Prespecify feature ablations, shrinkage and heterogeneous learning mechanisms; evaluate on new authorized or untouched data.
+- [x] Execute feature ablations and explicit knowledge-acquisition mechanisms (#24); global accuracy history drives school overdispersion in this model. Native synthetic BKT verification passed; no scientific promotion.
+- [ ] Obtain independent authorized external cohort; candidate source and freeze protocol in #24. No external data acquired or scored.
+- [ ] Prespecify mastery-stopping/selection sensitivity, skill-specific acquisition and bounded cross-skill mechanisms (IEL-006).
 - [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
 - [ ] Begin collaborator success conversations; no partner named or assigned publicly without consent.
 
@@ -41,4 +43,5 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 10 documented reproducible experiments; 5 active mutually agreed collaborations; 2 manuscripts prepared/submitted; 1 independently reviewed institutional pilot plan (execution conditional); 1 external funding source pursued toward sustainability; 1 independent researcher able to run our tooling. These targets are not scientific success thresholds and must not incentivize selective reporting. Count a reproduced run separately from a distinct experiment.
 
 ## Definition of done
+Follow [RESEARCH_CYCLE.md](RESEARCH_CYCLE.md): diagnose the prior failure, investigate published evidence before implementation, test explicit hypotheses, and report the main remaining issue with sources for the next run.
 An experiment is complete only when protocol, source revision, environment, actual result, provenance and limitations are recorded; required data review is done; no restricted records are published; tests and relevant artifacts are linked; public journal is updated with a reviewed finding or explicit reason not to publish. A passed infrastructure test is not scientific validation. Assign each open action an owner only by agreement. Keep personal contact records and private objectives out of this repository.
