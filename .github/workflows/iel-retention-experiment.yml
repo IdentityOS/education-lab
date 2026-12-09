@@ -41,8 +41,10 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           OMP_NUM_THREADS: "1"
         run: |
+          set -o pipefail
           export PYTHONPATH="$RUNNER_TEMP/tutorgym-source"
           "$RUNNER_TEMP/al-native/venv/bin/python" integrations/tutorgym/retention_experiment.py | tee "$RUNNER_TEMP/iel-001.json"
+          test -s "$RUNNER_TEMP/iel-001.json"
       - name: Upload aggregate evidence
         uses: actions/upload-artifact@v4
         with:
