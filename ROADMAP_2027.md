@@ -6,8 +6,8 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 - [x] Execute matched state-ablation experiment twice, report null primary endpoint (#18).
 - [x] Publish research journal and commitments (#19).
 - [x] Execute exploratory human-learning fidelity baseline (#20; mixed outcomes).
-- [ ] Verify paired intervention pilot (#20), freeze scope, document failures.
-- [ ] Audit six historical branch heads via synthetic-only CI; record status and test scope.
+- [x] Verify paired intervention pilot (#20); both arms at floor, no human-effect claim. [Execution](https://github.com/IdentityOS/education-lab/actions/runs/48361472229).
+- [x] Audit six historical branch heads via synthetic-only CI: 182 test executions passed (7, 16, 24, 38, 46, 51 for PRs #1, #2, #4, #5, #6, #11 respectively). [Audit run](https://github.com/IdentityOS/education-lab/actions/runs/48361876185). Tests overlap across stacked revisions; this does not establish empirical reproduction or human validity.
 - [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
 - [ ] Begin collaborator success conversations; no partner named or assigned publicly without consent.
 
