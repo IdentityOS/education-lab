@@ -1,0 +1,42 @@
+# IEL annual roadmap: 2026-12-09 to 2027-12-09
+Owner: IEL maintainer. Targets are proposed, not promises from partners. Track evidence, not activity. Review weekly and quarterly. Publish permitted results, including failures.
+
+## December 2026: research foundation
+- [x] Integrate genuine Apprentice Learner and TutorGym (draft PRs #16–17).
+- [x] Execute matched state-ablation experiment twice, report null primary endpoint (#18).
+- [x] Publish research journal and commitments (#19).
+- [x] Execute exploratory human-learning fidelity baseline (#20; mixed outcomes).
+- [x] Verify paired intervention pilot (#20); both arms at floor, no human-effect claim. [Execution](https://github.com/IdentityOS/education-lab/actions/runs/48361472229).
+- [x] Audit six historical branch heads via synthetic-only CI: 182 test executions passed (7, 16, 24, 38, 46, 51 for PRs #1, #2, #4, #5, #6, #11 respectively). [Audit run](https://github.com/IdentityOS/education-lab/actions/runs/48361876185). Tests overlap across stacked revisions; this does not establish empirical reproduction or human validity.
+- [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
+- [ ] Begin collaborator success conversations; no partner named or assigned publicly without consent.
+
+## January–March 2027: scientific validation
+- [ ] Reproduce one established cognitive-model experiment using exact authorized artifacts and published protocol, or record missing prerequisites.
+- [ ] Establish prespecified knowledge-component learning fidelity evaluation on independently held data with simple baselines and uncertainty.
+- [ ] Design outcome-free intervention mapping, independent custodian and freeze procedure; score only supported contrasts.
+- [ ] Release first technical report; include negative results.
+
+## April–June: reusable platform
+- [ ] External researcher reproduces at least one experiment without founder assistance.
+- [ ] Publish documented interchangeable learner and environment interfaces and contribution pathway.
+- [ ] Prepare first research manuscript for submission with consenting contributors and appropriate credit.
+- [ ] Review collaborator outcomes and funding opportunities.
+
+## July–September: locally led institutional collaboration
+- [ ] Co-design a Rwanda-relevant research question with willing local researchers and educators.
+- [ ] Prepare teacher-supervised pilot only with resources, applicable ethics, legal and institutional approvals.
+- [ ] Pursue grant support or other compliant funding independent of restricted data commercialization.
+- [ ] Develop offline-first prototype if locally identified as useful.
+
+## October–December 9: accountability
+- [ ] Publish annual research and collaborator impact report, including limitations and unmet targets.
+- [ ] Prepare second manuscript for submission if scientifically warranted.
+- [ ] Evaluate institutional pilot only if authorized and actually executed.
+- [ ] Agree year-two priorities with active collaborators.
+
+## Proposed annual quantitative targets
+10 documented reproducible experiments; 5 active mutually agreed collaborations; 2 manuscripts prepared/submitted; 1 independently reviewed institutional pilot plan (execution conditional); 1 external funding source pursued toward sustainability; 1 independent researcher able to run our tooling. These targets are not scientific success thresholds and must not incentivize selective reporting. Count a reproduced run separately from a distinct experiment.
+
+## Definition of done
+An experiment is complete only when protocol, source revision, environment, actual result, provenance and limitations are recorded; required data review is done; no restricted records are published; tests and relevant artifacts are linked; public journal is updated with a reviewed finding or explicit reason not to publish. A passed infrastructure test is not scientific validation. Assign each open action an owner only by agreement. Keep personal contact records and private objectives out of this repository.
