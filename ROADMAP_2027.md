@@ -14,6 +14,7 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 - [x] Execute mastery-stopping sensitivity, bounded cross-skill and skill-specific acquisition (IEL-006, #26); selection can distort gain, no mechanism promoted.
 - [x] Implement response-driven policy simulation and audit historical observation windows (IEL-007, #28); twice reproduced, mastery-only historical diagnostic fails.
 - [x] Separate synthetic pause/resume, terminal causes and observation censoring; evaluate observable historical transitions (IEL-008, #30). Actual episode boundaries and causes remain unverified; rare-return argmax recall is zero.
+- [x] Reconstruct and publish research decision ledger from v0.1 through IEL-008; record trade-offs and corrections, establish prospective decision record requirement.
 - [ ] Evaluate rare-return ranking and probability calibration with group-disjoint validation; secure authorized timestamped external cohort and independent outcome access (IEL-009).
 - [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
 - [ ] Begin collaborator success conversations; no partner named or assigned publicly without consent.
