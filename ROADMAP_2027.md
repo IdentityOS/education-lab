@@ -11,7 +11,8 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 - [x] Execute and repeat individual learning dynamics comparison (#22); broader history overdisperses learners and is not promoted.
 - [x] Execute feature ablations and explicit knowledge-acquisition mechanisms (#24); global accuracy history drives school overdispersion in this model. Native synthetic BKT verification passed; no scientific promotion.
 - [ ] Obtain independent authorized external cohort; candidate source and freeze protocol in #24. No external data acquired or scored.
-- [ ] Prespecify mastery-stopping/selection sensitivity, skill-specific acquisition and bounded cross-skill mechanisms (IEL-006).
+- [x] Execute mastery-stopping sensitivity, bounded cross-skill and skill-specific acquisition (IEL-006, #26); selection can distort gain, no mechanism promoted.
+- [ ] Reconstruct instructional episode boundaries and validate policy-aware simulation (IEL-007); independent external-cohort gate remains outstanding.
 - [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
 - [ ] Begin collaborator success conversations; no partner named or assigned publicly without consent.
 
