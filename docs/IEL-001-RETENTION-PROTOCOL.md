@@ -19,7 +19,22 @@ Run the pinned synthetic-only GitHub Actions workflow IEL-001 retained versus re
 ```sh
 PYTHONHASHSEED=0 python integrations/tutorgym/retention_experiment.py
 ```
-Set PYTHONPATH to the pinned TutorGym source. No human records, fitted checkpoints, paid inference or external tutor services. Workflow uploads aggregate JSON. Results are pending execution; a green workflow means protocol assertions passed, not that learning improved.
+Set PYTHONPATH to the pinned TutorGym source. No human records, fitted checkpoints, paid inference or external tutor services. Workflow uploads aggregate JSON. A green workflow means protocol assertions passed, not that learning improved.
 
 ## Next gates
 Independently review the protocol and limitations; expand held-out problems, learning configurations and seeds only in a separate protocol; acquire authorized human comparison data and historical presets with research partners. No claims of educational effectiveness without independent validation.
+
+## Observed result (2026-12-09)
+Verified aggregate JSON from [GitHub Actions run 48352040027](https://github.com/IdentityOS/education-lab/actions/runs/48352040027), code revision e189d20f6ccaf66c8cdc3c31bb3522c59fe4fe1e. Job completed successfully; the log contains the full aggregate JSON and the artifact upload passed.
+
+| Condition | Strict problems solved (9) | Correct math steps before first failure | Assisted-state correct math steps (33) |
+|---|---:|---:|---:|
+| Retained trained checkpoint | 0 | 3 | 5 |
+| Reset after matched training | 0 | 0 | 0 |
+| Never trained | 0 | 0 | 0 |
+
+Each seed (2026, 2027, 2028) had 0/3 strict solves in every arm, and retained versus reset accepted-math-prefix counts of 1 versus 0. The retained learner failed on its first action in six of nine assessment attempts and after one correct action in the remaining three. Reset and never-trained produced no proposal at the first action in all nine attempts. Assisted-state math scores for the retained arm were 2/11, 1/11 and 2/11. Training exposure traces and learned checkpoints matched within every pair before the reset; reset matched the exact initial checkpoint and the never-trained control. Assessments did not change saved checkpoints.
+
+**Primary result: no observed improvement in independent problem completion.** The trained retained checkpoint supported a limited partial mathematical capability absent after full-state reset. This is evidence of checkpoint-dependent behavior, not mathematical mastery, uniquely valuable IdentityOS persistence, human learning or intervention effectiveness. The same three invented assessment tasks were repeated across seeds; the nine attempts are not nine independent tasks. Full reset includes RNG, making this an entire-checkpoint ablation, not isolation of one cognitive mechanism. No learning-time, generalization beyond this small task set, or delayed retention conclusion is supported.
+
+The workflow was subsequently hardened to fail on pipeline errors and empty output at revision 3ddeeebe9014f35976b37d94405c288b8bb350e8; the experiment Python source is unchanged. [Hardened rerun](https://github.com/IdentityOS/education-lab/actions/runs/48352204902) was in progress when this result was written.
