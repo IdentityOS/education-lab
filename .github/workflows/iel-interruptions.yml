@@ -1,0 +1,24 @@
+name: IEL-008 interruption tests
+on:
+  push:
+    branches: [research/iel-008-interruptions]
+    paths: ['research/interruptions.py', 'research/test_interruptions.py', '.github/workflows/iel-interruptions.yml']
+  pull_request:
+    paths: ['research/interruptions.py', 'research/test_interruptions.py', '.github/workflows/iel-interruptions.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0
+      - name: Run synthetic-only observation and interruption tests
+        working-directory: research
+        run: python -m unittest -v test_interruptions
