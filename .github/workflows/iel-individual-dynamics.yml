@@ -1,0 +1,27 @@
+name: IEL-004 individual dynamics synthetic tests
+on:
+  push:
+    branches: [research/iel-004-individual-dynamics]
+    paths: ['research/**', '.github/workflows/iel-individual-dynamics.yml']
+  pull_request:
+    paths: ['research/individual_dynamics.py', 'research/test_individual_dynamics.py', '.github/workflows/iel-individual-dynamics.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0
+      - name: Run invented-data-only regression tests
+        working-directory: research
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python -m unittest -v test_individual_dynamics
