@@ -39,6 +39,7 @@ def metrics(d, y):
     u = q.groupby('user_id').y.agg(['mean','size']); u = u[u['size']>=10]['mean']
     early = q[q.groupby('user_id').cumcount()<5].groupby('user_id').y.agg(['mean','size']); early = early[early['size']==5]['mean']
     e = q[q.length.ge(6)&q.n.le(6)].copy(); e['late'] = e.n.gt(3)
+    if e.user_id.nunique()<30: raise ValueError('insufficient aggregate coverage')
     gain = e.groupby(['user_id','skill_id','late']).y.mean().unstack(); gain = (gain[True]-gain[False]).groupby('user_id').mean()
     if min(len(u),len(early),len(gain))<30: raise ValueError('insufficient aggregate coverage')
     mask = q.prev.eq(0)&q.prev2.eq(0)
