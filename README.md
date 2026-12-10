@@ -8,7 +8,7 @@ Our long-term vision is to help researchers examine educational approaches befor
 
 ## Research reasoning and review
 
-- [Research decision ledger: v0.1 through IEL-009](docs/RESEARCH_DECISION_LEDGER.md): recorded evidence, why each experiment mattered, trade-offs, alternative explanations, decisions and concrete reviewer questions. Includes dated corrections and independent-validation limits.
+- [Research decision ledger: v0.1 through IEL-010](docs/RESEARCH_DECISION_LEDGER.md): recorded evidence, why each experiment mattered, trade-offs, alternative explanations, decisions and concrete reviewer questions. Includes dated corrections and independent-validation limits.
 - [Evidence-first research cycle](RESEARCH_CYCLE.md) and [prospective decision record template](docs/RESEARCH_DECISION_TEMPLATE.md): required before and after every substantive run.
 - [Annual roadmap](ROADMAP_2027.md) and [collaborator success framework](COLLABORATOR_SUCCESS.md).
 
@@ -28,6 +28,8 @@ The default branch contains integration and project infrastructure. Research pro
 - [IEL-001 retained state (#18)](https://github.com/IdentityOS/education-lab/pull/18), [IEL-002/003 fidelity and intervention contract (#20)](https://github.com/IdentityOS/education-lab/pull/20), [IEL-004 learner dynamics (#22)](https://github.com/IdentityOS/education-lab/pull/22)
 - [IEL-005 acquisition mechanisms (#24)](https://github.com/IdentityOS/education-lab/pull/24), [IEL-006 selection effects (#26)](https://github.com/IdentityOS/education-lab/pull/26), [IEL-007 response-driven environments (#28)](https://github.com/IdentityOS/education-lab/pull/28), [IEL-008 interruption and censoring (#30)](https://github.com/IdentityOS/education-lab/pull/30)
 - [IEL-009 prospective synthetic policy-effect recovery and transport challenge (#33)](https://github.com/IdentityOS/education-lab/pull/33): known-truth synthetic gate passed; reversed target mechanism caused wrong-sign prediction. No human validation or promotion. Numbered experiments are not learner version releases; learner versions remain through v0.5.
+
+- [IEL-010 educational experiment discovery and fresh-bank confirmation (#35)](https://github.com/IdentityOS/education-lab/pull/35): exact immediate-assessment nonidentification examples, conditional synthetic design efficiency, failed prespecified efficiency and misspecification gates; no human validation.
 
 Current evidence: historical behavioral benchmarks have mixed generalization; native IdentityOS persistence and branching have been verified in synthetic fixtures and real-data-calibrated populations including the completed 1,024-profile native tier ([exact equivalence report](https://github.com/IdentityOS/education-lab/blob/621ecf3b50811be4a569fd244d6514db93234d2b/NATIVE_EQUIVALENCE.md)). TimeBack accepted one synthetic test event; downstream analytics are not established. Independent prediction of randomized educational outcomes is not yet demonstrated. Consult the individual reports for exact conditions and limits.
 
