@@ -1,0 +1,62 @@
+name: IEL-010 experiment discovery
+on:
+  push:
+    branches: [research/iel-010-experiment-discovery]
+    paths: ['research/iel010/**', '.github/workflows/iel010.yml']
+  pull_request:
+    paths: ['research/iel010/**', '.github/workflows/iel010.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Check mechanism and statistical invariants
+        working-directory: research/iel010
+        run: python -m unittest -v test_discovery.py
+      - name: Reproduce synthetic discovery and confirmation twice
+        working-directory: research/iel010
+        run: |
+          set -eu
+          python discovery.py > discovery.log
+          python confirm.py > confirmation.log
+          cp results.json results-first.json
+          cp confirmation.json confirmation-first.json
+          python discovery.py > discovery-repeat.log
+          python confirm.py > confirmation-repeat.log
+          cmp results.json results-first.json
+          cmp confirmation.json confirmation-first.json
+          sha256sum results.json confirmation.json
+      - name: Check reported scientific verdicts, including failed gates
+        working-directory: research/iel010
+        run: |
+          python - <<'PY'
+          import json
+          a=json.load(open('results.json'))
+          b=json.load(open('confirmation.json'))
+          assert a['gates']==dict(accuracy=True,efficiency=False,certificate=True)
+          assert a['best_qualifying']=='sign_mi'
+          assert abs(a['groups']['eligible']['sign_mi']['correct']-.995)<.01
+          assert len(a['certificates'])==4
+          assert b['H']['gates']==dict(accuracy=True,efficiency=False,wrong_sign=True,ood_wrong_sign=True)
+          assert b['L']['gates']==dict(accuracy=True,efficiency=True,wrong_sign=True,ood_wrong_sign=False)
+          assert abs(b['L']['groups']['stress']['sign_mi']['wrong']-.30)<.02
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iel010-synthetic-results
+          path: |
+            research/iel010/results.json
+            research/iel010/confirmation.json
+            research/iel010/*.log
