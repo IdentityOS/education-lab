@@ -16,6 +16,8 @@ Owner: IEL maintainer. Targets are proposed, not promises from partners. Track e
 - [x] Separate synthetic pause/resume, terminal causes and observation censoring; evaluate observable historical transitions (IEL-008, #30). Actual episode boundaries and causes remain unverified; rare-return argmax recall is zero.
 - [x] Reconstruct and publish research decision ledger from v0.1 through IEL-008; record trade-offs and corrections, establish prospective decision record requirement.
 - [x] Execute IEL-009 prospective known-truth intervention-effect recovery and target mechanism reversal (#33, draft). Synthetic gate passed; structural transport fails; no promotion or human validation.
+- [x] Execute IEL-010 decision-focused experiment discovery and fresh-bank confirmation (#35); exact immediate-only counterexamples, participant savings conditional on synthetic bank, efficiency and transport gates fail.
+- [ ] Seek decision-relevant measurement and locally co-designed experiment specifications from willing educational partners; prioritize robust model checking and direct evidence before using model-based recommendations.
 - [ ] Prioritize independent authorized timestamped cohort, outcome-free design, source-to-model mapping and independent custodian. No cohort acquisition or human scoring established.
 - [ ] Separate unresolved calibration track: proper marginal-likelihood trait refit and refitted ablations with original unchanged 15-target gate. Rare-return ranking/calibration deferred pending appropriate evidence.
 - [ ] Obtain independent review of matched human learning-curve protocol and suitable data.
