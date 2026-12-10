@@ -1,0 +1,68 @@
+# IEL-010: decision-focused instructional experiment discovery
+2026-12-10. **Mixed synthetic result; neither primary efficiency gate nor full confirmation gate passed. No human validation or novelty claim.**
+
+## Research question and prior work
+D20 showed that a model can predict the wrong sign when transported across acquisition mechanisms. Can we select the experiment that resolves the instructional decision rather than identifying every model parameter? [D21 prospective decision](https://github.com/IdentityOS/education-lab/blob/28761e7650343c0a7144e64ff6d83cc3509d7611/docs/IEL-010-DECISION.md) precedes execution. [D21-B confirmation protocol](https://github.com/IdentityOS/education-lab/blob/f9a076b17347b6f4cfe2b21d77a704344d8fcb00/docs/IEL-010-CONFIRMATION-PROTOCOL.md) follows the first result but precedes the independent-seed new-bank runs. Prior work: Rollinson & Brunskill, https://www.josephrollinson.com/research/2015/edm/from-predictive-models-to-instructional-policies/; MacLellan, https://arxiv.org/abs/2502.02456; optimal model discrimination https://pmc.ncbi.nlm.nih.gov/articles/PMC2743521/; robust EIG https://proceedings.mlr.press/v180/go22a.html; goal-driven Bayesian design https://arxiv.org/abs/2605.26093; model-discrepancy design https://arxiv.org/abs/2304.07949. The algorithms and elementary nonidentification argument are established statistical ideas, not IEL inventions. A narrow candidate contribution is the educational benchmark and its design/abstention comparisons. Literature search is not a systematic novelty review.
+
+## Actual execution and reproducibility
+Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1. First D21 execution failed on a broadcasting error in the decision-sign MI calculation before completing the first truth. Added the required singleton design dimension; no protocol, thresholds, seeds, bank or estimands changed. Completed discovery in 1.42 seconds and confirmation in 9.63 seconds (single machine wall time). Each full run repeated locally with byte-identical aggregate JSON. Five tests passed, including independent latent-state Monte Carlo vs exact enumeration, analytical fixed-policy formula, identical-anchor/certificate, probability/utility invariants and audit union bound. Exact source blobs verified: discovery b8d2206e11d7e64dcdb241b71c883dcc3cedac53; confirm 2e50278b2f0a5e15b797d29abc975842547c2a3b; tests 38f71eece262adeee9dd4fd62707ca16eb78f63d. Local results SHA-256 fa83319cbb9d4a7f1ea2683840bcb8d62f6847a8bbce617a1a677269197fec2c; confirmation 32dcb3300327d77e57c5563f58fcdeba389453ec9ebf7aea76d182af914bcc50. Full outputs reproducible from code and generated in dedicated CI as artifacts; not manually transcribed JSON. Cross-platform floating-point differences, including exact ties and stochastic library behavior, may change numerical paths; CI checks within-run equality and stated outcomes, not cross-platform digest equality.
+```sh
+cd research/iel010
+python -m pip install numpy==2.3.5 scipy==1.17.0
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m unittest -v test_discovery.py
+python discovery.py
+python confirm.py
+sha256sum results.json confirmation.json
+```
+22,200 synthetic study replications per strategy across 62 truth settings (18+4 discovery at 100 each; 18+2 in each of two confirmation banks at 500 each), 133,200 Bayesian strategy-study runs plus 22,200 independent direct-audit runs (matched count streams, not independent across strategies). In each bank 12 eligible truths |effect|>=5 pp, six near-ties. Each batch independently initialized learners; shared per-design binomial count streams across methods (rather than explicit uniforms described prospectively, equivalent sampling/coupling at count level). Practice schedules internally response-driven, no human replay. Bank models agree exactly on all B observations, not fitted to empirical data; B is known in-bank, a favorable assumption. Direct balanced Bayesian trial shares the model bank and posterior stop; it is not an assumption-free randomized trial. Separate audit uses only direct target-arm counts. One binary outcome per learner; expectation exact from latent-state enumeration. No paid inference, real students, data access, native integration, old-gate replacement or promoted model.
+
+## Original D21 primary comparison
+Entries: correct / wrong / abstain percentages (unconditional, rounding); average learners / total practice opportunities / delayed observations per synthetic study, including cap. Six strategies share posterior sign >=.95 rule, equal participant cost, cap 1,024. Audit always runs to cap. Mean across equal-weight worlds, not human frequencies.
+| Method | Correct % | Wrong % | Abstain % | Learners | Practice | Delayed |
+|---|---:|---:|---:|---:|---:|---:|
+| Balanced all |90.42|.50|9.08|338.43|1520.99|168.84|
+| Balanced direct |98.58|.25|1.17|161.04|1288.32|161.04|
+| Full-model EIG |99.42|.50|.08|127.04|1016.32|86.97|
+| Sign MI |99.50|.42|.08|91.40|729.23|89.91|
+| EVSI |97.33|.25|2.42|116.88|723.87|104.51|
+| Target EVSI |97.75|.25|2.00|106.64|853.12|106.64|
+| Model-agnostic audit |18.50|0|81.50|1024|8192|1024|
+
+EVSI accuracy passes >=95%; efficiency fails: relative saving vs strongest qualifying sign MI -27.88%, paired world-stratified bootstrap interval [-34.46,-20.65]%; EVSI accuracy difference [-3.00,-1.42] pp. EVSI needs fewer learners than direct by 27.42% but not the strongest comparator; do not claim primary success. EVSI saves slightly more practice opportunities than sign MI (723.87 vs 729.23), illustrating dependence on cost definition. Full-model EIG has fewer delayed observations than sign MI. Exploratory sign MI savings 43.24% vs direct, 28.05% vs EIG. Note one-batch expected regret reduction and posterior sign stopping optimize different objectives; EVSI can be zero when no batch outcome changes optimal posterior expected-utility action, even when further evidence would be informative. Numerical argmax ties use array order for exact ties; near-roundoff ties may select different designs. No optimal multi-step design comparison; no universal claim.
+
+## Exact nonidentification certificate (D21)
+Four pairs satisfy identical predicted binary-outcome laws across all 12 immediate designs within 1e-12 and opposite target effects of magnitude >=5pp: (zero-based model IDs) 6/10, 7/11, 12/16, 13/17. For 6/10, A acquisition .22 and practice offset -.4 in both, A delayed retention .50 vs .95. The two models agree on all immediate designs (retention never enters immediate emission) and all B designs. B delayed target is 60.39954% in both; A delayed target 46.93584% vs 71.17809%; effect -13.46370 vs +10.77855 pp. With equal probability over two models, any adaptive immediate-only sequence of independent binary observations has the same law under either truth by induction, hence forced selection cannot exceed 50% average accuracy irrespective of participant count. No restriction on computational sophistication changes this. A delayed assessment of A can distinguish them because the distributions differ; not guaranteed by one sample. This is a deliberately constructed counterexample, not discovery that any real school has these exact properties, not a new general identifiability theorem. Useful research question: can real learner hypotheses exhibit a corresponding equivalence under the measures schools already collect?
+
+## Prospective confirmation D21-B
+Fresh banks H/L each 500 replicates per truth (6,000 eligible study replicates per strategy). Both retain the same two-skill structural family; priors, acquisition/retention grids and practice offsets changed before running. All eligible results:
+| Method | H correct/wrong/abstain % | H learners | H practice | H delayed | L correct/wrong/abstain % | L learners | L practice | L delayed |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| Balanced all |96.62/.33/3.05|226.73|996.59|112.83|87.52/.78/11.70|390.43|1765.30|194.62|
+| Direct |99.38/.17/.45|126.24|1009.90|126.24|98.67/.05/1.28|182.69|1461.53|182.69|
+| EIG |99.37/.63/0|87.42|699.35|66.82|99.35/.55/.10|138.42|1107.37|94.02|
+| Sign MI |99.82/.18/0|71.26|554.82|71.15|99.55/.38/.07|102.57|820.57|96.69|
+| EVSI |86.42/.28/13.30|216.39|1496.96|92.05|90.85/.03/9.12|214.87|1228.79|132.26|
+| Target EVSI |71.10/.17/28.73|332.58|2660.67|332.58|90.78/.05/9.17|199.21|1593.64|199.21|
+| Audit |29.77/0/70.23|1024|8192|1024|15.65/0/84.35|1024|8192|1024|
+
+Against strongest qualifying comparator EIG, sign MI savings H 18.49% (conditional paired bootstrap 17.01–19.91%), L 25.90% (24.74–27.00%). Accuracy differences H +.45 pp (interval .30–.63), L +.20 pp (.07–.34). Wrong-sign difference H -.45 pp (-.63 to -.30), L -.17 pp (-.30 to -.05). These intervals quantify finite simulation variation across replications conditional on selected worlds, not uncertainty about real-world populations or the choice of bank. H efficiency fails, L point gate passes, both accuracy and wrong-sign gates pass. Required BOTH-bank criterion fails. Savings vs direct H 43.55%, L 43.86%; these are secondary comparisons, not the predeclared primary comparator. Smaller effects: sign MI correct/wrong/abstain % D21 70.17/8.67/21.17; H 67.63/6.73/25.63; L 90.37/8.77/.87; EIG 69.67/6.00/24.33, 88.20/6.90/4.90, 91.67/7.43/.90. Do not omit close-to-zero worlds or treat sign differences as educationally important. Other near-tie results and every per-world metric are in reproducible full JSON. Group conditional_correct averages per-world conditional proportions, with no-decision worlds recorded as 0; do not interpret as pooled conditional accuracy.
+
+## Stress and abstention
+All four D21 stress worlds, both H and both L stresses, including small effects; posterior 95% stop is not frequentist guarantee outside bank.
+| Method | D21 correct/wrong/abstain % | H correct/wrong/abstain % | L correct/wrong/abstain % |
+|---|---|---|---|
+| Balanced all |35.75/18.25/46|33.5/20.6/45.9|15.2/36.3/48.5|
+| Direct |66.75/3.25/30|82/1/17|35.4/3.9/60.7|
+| EIG |71.25/9/19.75|81.6/8.3/10.1|65.4/31.7/2.9|
+| Sign MI |76.25/4.75/19|95/1.1/3.9|66.7/30/3.3|
+| EVSI |63.75/4.5/31.75|58.3/1.8/39.9|41.5/8.7/49.8|
+| Target EVSI |68.25/3.25/28.5|46.3/1/52.7|27.5/3.7/68.8|
+| Audit |20.75/0/79.25|47.5/0/52.5|2.5/0/97.5|
+
+Sign MI L stress 43.6% wrong in interpolated T/r/support world (+1.932pp true effect), 16.4% wrong in shifted-prior world (-11.793pp), versus direct 5.6%/2.2%; the failure is not exclusively tiny effects. L OOD gate fails. H passes OOD wrong-sign criterion, not general safety. Model-agnostic audit: radius sqrt(log(128/.05)/(2n)) for each arm at 32 predeclared sample sizes. Hoeffding and union bound give <=.05 probability of any incorrect interval across both arms and all looks under independent fixed-mean Bernoulli observations. A wrong sign requires an incorrect interval. Zero observed wrong in all audit simulations; coverage low, cost full 1024. Guarantee does not apply to arbitrary human clustering/attrition, model-based extrapolation or uncontrolled arm assignment. It is a comparator, not proposed integrated hybrid. Do not claim combined fast-and-certified strategy tested.
+
+## Verdict, next research and connections
+No breakthrough established: both original and confirmation efficiency conjunction fail; dangerous misspecification persists. Useful qualified observation: decision-sign design was more participant-efficient than full-model information gain across all three specified banks, but benefits vary and wrong-sign risk under mismatch can be substantial. Exact certificate demonstrates an assessment-design failure mode. Main issue now: model-dependent experiment efficiency vs model-agnostic verification and transport. A new prospective test could compare a hybrid strategy that reserves some direct target observations, model checking, robust decision sets and time/cost-sensitive design; benchmark against exact decision/sign information and direct confidence sequences; no post-result promotion. Go & Isaac (2022), https://proceedings.mlr.press/v180/go22a.html, motivates ambiguity-set sensitivity; robust Bayesian design https://arxiv.org/abs/2603.14094 and model discrepancy https://arxiv.org/abs/2304.07949 are relevant comparators, not claims that our method implements them. External authorized cohort and custodian-certified outcome-free trial design still outstanding; original 15-target historical gate failed.
+
+Potential collaborator-facing questions (not commitments): Koedinger: when models of learning-rate regularity agree on practice accuracy, what retention or transfer measurement distinguishes their recommendations? MacLellan/TutorGym: use competing Model Human Learner predictions to propose a decision-relevant task and score outcome-free forecasts; exact benchmark currently abstract, not a TutorGym adapter. Weitekamp: identify memory/feedback manipulations with matched immediate but differing later predictions, avoid assuming full-state reset equals one-back. Alpha School/TimeBack: discuss whether authorized, outcome-free policy metadata and common delayed assessment can support a meaningful study; no production write, learner records, endorsement or school experiment. Rwanda: let local educators and researchers define decision, constraints, languages/curriculum, acceptable cost and common outcomes; do not transfer US-calibrated effects or assume connectivity. No outreach sent by this run. Human study requires consent, institutional/ethics approval and data terms. Share this bounded research question and negative results, not an inflated accomplishment.
