@@ -81,15 +81,16 @@ intervention validation.
 
 **Who.** Dr. Theoneste Ntalindwa, University of Rwanda, College of Science and
 Technology. Verified research on ICT-supported numeracy for children with
-autism spectrum disorder, participatory design, and the digital divide in
-Rwandan education, including:
+autism spectrum disorder and participatory design:
 
 - doi:10.2196/21471, doi:10.2196/12176, doi:10.2196/28276 (JMIR family/child
   numeracy and digital support studies)
 - doi:10.1007/s44217-025-00860-5 (Discover Education, 2025)
-- doi:10.1007/s10993-010-9170-7 (language and education policy)
-- doi:10.1016/j.ijedudev.2022.102642 (digital divide)
-- doi:10.58197/9sasp385 (2026)
+
+Related Rwandan education research, **not** by Ntalindwa and cited only as
+context: Samuelson & Freedman (2010, doi:10.1007/s10993-010-9170-7), Bayley
+(2022, doi:10.1016/j.ijedudev.2022.102642) and Sibomana et al. (2026,
+doi:10.58197/9sasp385).
 
 **What it could establish.** A locally led, context-valid research question, and
 eventually a co-designed pilot with real learners — the only route to the

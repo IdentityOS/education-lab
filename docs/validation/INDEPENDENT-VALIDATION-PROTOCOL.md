@@ -39,7 +39,8 @@ predictor does not control, scored by a third party.
    outcomes before predictions are collected. Does not reveal outcomes until
    step 6.
 2. **Validator** — receives only `task.json`, the schemas, `score.py` and this
-   protocol. Submits `predictions.json` with a hash.
+   protocol. Submits `predictions.json` with a hash, plus a written exposure
+   attestation (see §6.1).
 3. **Scorer** — runs `validation_package/score.py` on the three files and
    publishes the report. May be the custodian or an uninvolved third party.
 4. **Auditor** (optional) — checks that the hashes, dates and role separation are
@@ -90,10 +91,12 @@ pooled into sign accuracy.
 ## 5. Materiality threshold
 
 The threshold is fixed by the custodian **before** predictions and is recorded in
-`outcomes.json` as `materiality_threshold_pp`. A default of **2 percentage
-points** is defensible for posttest accuracy; any other value must be justified
-by the custodian in terms of practical significance, not by the observed
-distribution of effects.
+`outcomes.json` as `materiality_threshold_pp`. It must be a finite, strictly
+positive number; a zero threshold is refused by `score.py` because it makes
+every non-zero effect material. A default of **2 percentage points** is
+defensible for posttest accuracy; any other value must be justified by the
+custodian in terms of practical significance, not by the observed distribution
+of effects.
 
 The threshold is not tuned after seeing predictions. If a different threshold is
 wanted, it must be prespecified as a secondary analysis with a stated rationale.
@@ -115,6 +118,37 @@ custodian must state, in writing, who had access to outcomes before step 5.
 A Git commit timestamp is provenance; it is not a trusted timestamp authority.
 If a stronger guarantee is needed, use a third-party timestamping service and
 say so.
+
+### 6.1 Exposure attestation and evidence classification
+
+Every validator, whether human or model, must submit a written attestation
+before receiving `task.json` stating:
+
+- the model name/version, owner and training cutoff, or the human validator's
+  relevant publications and prior analyses;
+- whether the source archive, the named experiments, or the outcomes appeared
+  in training data, were analysed previously, or are otherwise known to the
+  validator;
+- a commitment not to search for, look up or retrieve outcomes during
+  prediction;
+- the date and signature.
+
+If a model or human has seen the archive or the task outcomes, the exercise is
+**retrospective human benchmarking (A)**, not blinded historical evaluation (B),
+regardless of the custodian. Each report must label itself **A**, **B** or
+**C**:
+
+- **A** — retrospective benchmarking; outcomes were known or could have been
+  seen by the validator.
+- **B** — blinded historical-intervention evaluation; outcomes were held by a
+  custodian and released only after predictions were frozen, and the validator
+  attests it was unexposed.
+- **C** — prospective independent validation; the outcome did not exist when
+  predictions were made.
+
+See `docs/validation/OUTCOME-LEAKAGE-AUDIT.md` for the full leakage analysis.
+Task manifests must use opaque IDs and omit author names, experiment titles,
+URLs and unique outcome labels; re-identifiable tasks are excluded.
 
 ---
 
@@ -218,6 +252,7 @@ Stop and report a blocker if:
 - The only available data is already public and the validator has seen it.
 - Terms forbid the required use.
 - Any role separation is impossible.
+- No validator can provide a credible exposure attestation (§6.1).
 
 A documented blocker is an acceptable outcome and must not be converted into a
 pass.

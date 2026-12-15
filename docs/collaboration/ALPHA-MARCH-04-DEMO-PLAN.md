@@ -140,9 +140,10 @@ second conversation."
   needs their approvals and a written agreement, and we would minimise data.
 - **"Is this a sales pitch?"** No. We are asking which questions matter; we may
   leave with no collaboration, and that is fine.
-- **"Why did your experiment fail?"** Because a guard built on the same outcome
-  it was checking could not detect that the outcome was mismeasured. We report
-  it rather than hide it.
+- **"Why did your experiment fail?"** In one constructed world, 25% of delayed
+  outcomes were missing and scored as failures, so the model and the guard
+  shared the same bias and the guard still made confident wrong-sign decisions.
+  We report that mechanism rather than hide it.
 
 ## 11. Contingencies
 

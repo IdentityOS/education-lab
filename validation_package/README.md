@@ -33,7 +33,11 @@ a custodian does.
 
 The custodian may be an external researcher, a data steward, or a partner
 institution. The validator may be a teacher, a learning scientist, a graduate
-student, or a model — the package does not care, but the write-up must say which.
+student, or a model — the package does not care, but the write-up must say which
+and must include a written training-data / prior-exposure and no-lookup
+attestation. If the validator has seen the source archive or outcomes, the
+exercise is retrospective benchmarking (A), not blinded historical evaluation
+(B). See `docs/validation/INDEPENDENT-VALIDATION-PROTOCOL.md` §6.1.
 
 ---
 
@@ -44,7 +48,7 @@ student, or a model — the package does not care, but the write-up must say whi
 | `input.schema.json` | JSON Schema for the outcome-free task manifest |
 | `predictions.schema.json` | JSON Schema for predictions |
 | `score.py` | standalone scorer, standard library only |
-| `test_score.py` | 13 tests, including invalid-input refusal |
+| `test_score.py` | 15 tests, including invalid-input refusal |
 | `example_synthetic/` | fabricated end-to-end example, clearly labelled |
 
 `score.py` imports nothing from `research/iel011`. An external validator can
@@ -65,7 +69,8 @@ otherwise              -> no_material_difference
 
 This prevents label-shopping and lets the same tasks be re-scored under a
 different, prespecified threshold without editing labels. The threshold must be
-fixed in the protocol before predictions are collected.
+a finite, strictly positive number fixed in the protocol before predictions are
+collected; zero is refused.
 
 ---
 

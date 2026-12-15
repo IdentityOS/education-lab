@@ -14,10 +14,14 @@ claim, and the first concrete step.
 
 **Verified basis.** University of Rwanda, College of Science and Technology.
 Published work on ICT-supported numeracy for children with autism spectrum
-disorder, participatory design, and the digital divide in Rwandan education
-(doi:10.2196/21471, doi:10.2196/12176, doi:10.2196/28276,
-doi:10.1007/s44217-025-00860-5, doi:10.1007/s10993-010-9170-7,
-doi:10.1016/j.ijedudev.2022.102642, doi:10.58197/9sasp385).
+disorder and participatory design:
+doi:10.2196/21471, doi:10.2196/12176, doi:10.2196/28276,
+doi:10.1007/s44217-025-00860-5.
+
+Related Rwandan education research, **not** by Ntalindwa and cited only as
+context: Samuelson & Freedman (2010, doi:10.1007/s10993-010-9170-7), Bayley
+(2022, doi:10.1016/j.ijedudev.2022.102642) and Sibomana et al. (2026,
+doi:10.58197/9sasp385).
 
 **Ask.** A 30-minute conversation about whether a locally led, co-designed
 numeracy study is worth pursuing, and if so, what question the local team would

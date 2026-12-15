@@ -45,7 +45,7 @@ benchmark, not claim novelty.
   `robust_eig` comparator is a crude ambiguity-set analogue (extreme parameter
   corners with 20% prior mass), not a faithful REIG implementation.
 
-### 1.2 Abdulsamad, Iqbal, Naesseth & Matsubara (2026) — maximin robust BOED
+### 1.2 Abdulsamad, Iqbal, Naesseth, Matsubara & Corenflos (2026) — maximin robust BOED
 - **Source:** arXiv:2603.14094. https://arxiv.org/abs/2603.14094
 - **Access:** abstract/metadata.
 - **Method:** maximin robust Bayesian optimal experimental design.
@@ -250,7 +250,7 @@ because its interval was wide, not because abstention was optimal.
 - **Relation:** **contradicts** a strong reading of 6.1 and is highly relevant to
   IEL-011's structural-misspecification scenarios.
 
-### 6.4 Beauchesne et al. (2027/2026) — personalised AI practice at scale
+### 6.4 Beauchesne et al. (2026) — personalised AI practice at scale
 - **Source:** AIED 2026, LNCS 16581:63–77.
   doi:10.1007/978-3-032-29744-0_5.
 - **Access:** abstract, author affiliations, data availability statement.
@@ -379,8 +379,10 @@ because its interval was wide, not because abstention was optimal.
 
 **Conclusion.** No existing method was found that solves *decision-safe design
 under structural nonidentification with immediate-only data*. That is not a
-novelty opportunity; it is a proof that the problem is not solvable without
-additional measurement. The defensible IEL contribution is a **benchmark and an
+novelty opportunity, but it is not a general impossibility theorem either: the
+exact certificate establishes only that the specific immediate-only design pairs
+analysed in IEL-010 cannot resolve the retention mechanism without additional or
+different measurement. The defensible IEL contribution is a **benchmark and an
 explicit accounting of the safety/efficiency trade-off**, not a new estimator.
 
 ---
@@ -408,7 +410,7 @@ claim that the guard is anytime-valid, no claim that 320 is optimal.
 ## 11. Reference list (verified 2026-12-15)
 
 1. Go, J. & Isaac, T. (2022). Robust expected information gain … ambiguity sets. PMLR 180:728–737. https://proceedings.mlr.press/v180/go22a.html
-2. Abdulsamad, H., Iqbal, S., Naesseth, C. A. & Matsubara, T. (2026). Maximin Robust Bayesian Experimental Design. arXiv:2603.14094. https://arxiv.org/abs/2603.14094
+2. Abdulsamad, H., Iqbal, S., Naesseth, C. A., Matsubara, T. & Corenflos, A. (2026). Maximin Robust Bayesian Experimental Design. arXiv:2603.14094. https://arxiv.org/abs/2603.14094
 3. Catanach, T. A. & Das, N. (2023). Metrics for Bayesian Optimal Experiment Design under Model Misspecification. arXiv:2304.07949. https://arxiv.org/abs/2304.07949
 4. Go, J., Qian, X. & Yoon, B.-J. (2026). Goal-driven Bayesian Optimal Experimental Design for Robust Decision-Making Under Model Uncertainty. arXiv:2605.26093. https://arxiv.org/abs/2605.26093
 5. Myung, J. I. & Pitt, M. A. (2009). Optimal Experimental Design for Model Discrimination. *Psychological Review* 116(3):499–518. doi:10.1037/a0016104
@@ -422,7 +424,7 @@ claim that the guard is anytime-valid, no claim that 320 is optimal.
 13. Koedinger, K. R., Carvalho, P. F., Liu, R. & McLaughlin, E. A. (2023). An astonishing regularity in student learning rate. *PNAS* 120(13):e2221311120. doi:10.1073/pnas.2221311120
 14. Simpson, M. A., Norberg, K. A. & Fancsali, S. E. (2024). Replicating an "Astonishing Regularity in Student Learning Rate". EDM 2024:420–425. doi:10.5281/zenodo.12729850
 15. Lee, H., Lichand, G., Barnard, C., Klotz, L., Thille, C., Kim, Y. & Domingue, B. W. (2026). Revisiting the Regularity of Student Learning Rate: Sensitivity to Which Observations Are Included. ACM L@S 2026. doi:10.1145/3774398.3811619
-16. Beauchesne, J., Maroti, C., Bratman, J., Pesenti, J., Holt, L., Tambellini, A., McGrath, A., Guo, M. & Peterson, S. (2027). Personalized AI Practice Replicates Learning Rate Regularity at Scale. AIED 2026, LNCS 16581:63–77. doi:10.1007/978-3-032-29744-0_5
+16. Beauchesne, J., Maroti, C., Bratman, J., Pesenti, J., Holt, L., Tambellini, A., McGrath, A., Guo, M. & Peterson, S. (2026). Personalized AI Practice Replicates Learning Rate Regularity at Scale. AIED 2026, LNCS 16581:63–77. doi:10.1007/978-3-032-29744-0_5
 17. Corbett, A. T. & Anderson, J. R. (1994). Knowledge tracing: Modeling the acquisition of procedural knowledge. *UMUAI* 4:253–278. doi:10.1007/BF01099821
 18. Abdelrahman, G., Wang, Q. & Nunes, B. P. (2023). Knowledge Tracing: A Survey. *ACM Computing Surveys* 55(11):224. doi:10.1145/3569576
 19. Khajah, M., Lindsey, R. V. & Mozer, M. C. (2016). How deep is knowledge tracing? arXiv:1604.02416. https://arxiv.org/abs/1604.02416

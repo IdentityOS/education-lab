@@ -1,4 +1,4 @@
-# IEL-011 findings: the contradiction guard fails on outcome-measure misspecification
+# IEL-011 findings: the contradiction guard fails when missing outcomes are scored as failures
 
 Status: **executed, prespecified gates mostly failed.**
 Date: 2026-12-15.
@@ -21,10 +21,11 @@ but **failed the prespecified safety gate**: over seven structurally
 misspecified worlds it issued a confident *wrong-sign* recommendation in 11.76%
 of studies, against a 5% threshold and a model-free `direct` rate of 0.05%. The
 failure is entirely attributable to one mechanism — **25% missing delayed
-outcomes that the fitted bank ignores**. In that world the guard was wrong in
-82.3% of studies, because missingness attenuates the model's evidence and the
-guard's own direct evidence by the same factor, so the contradiction check
-cannot fire. The guard did eliminate wrong confident decisions in the other six
+outcomes that the fitted bank scores as failures rather than dropping**. In that
+world the guard was wrong in 82.3% of studies, because the missing outcomes are
+coded as incorrect in both the model's likelihood and the guard's direct
+estimate, so the two share the same downward bias and the contradiction check
+does not fire. The guard did eliminate wrong confident decisions in the other six
 misspecified mechanisms (0.0% wrong versus up to 17.4% for full-model EIG), but
 it cost 6.1× more learners than EIG and 7.4× more than decision-sign MI. The
 efficiency-under-safety gate is undefined because **no comparator passed both
@@ -69,9 +70,14 @@ worlds. The pooled 11.76% is `0.823 / 7`; it is not a spread-out 12% error.
 
 ### 3.2 Why the guard could not fire
 
-S5 has `missing_delayed = 0.25`: delayed outcomes are missing completely at
-random, and the fitted bank does not model missingness. The analyst therefore
-observes a delayed probability attenuated by 0.75. Two consequences:
+S5 has `missing_delayed = 0.25`: 25% of delayed outcomes are missing. The
+implementation does not drop them; it multiplies the delayed probability by 0.75
+and draws a binomial count out of the full batch of 16. A missing outcome is
+therefore scored as an incorrect outcome, not excluded. The analyst observes a
+delayed probability attenuated by 0.75. This is an implementation assumption
+about missingness, not listwise MCAR.
+
+Two consequences:
 
 1. The bank interprets the attenuated delayed data as a lower-retention world
    inside its hypothesis class and becomes confidently wrong (sign MI and EIG
@@ -96,23 +102,53 @@ underpowered exactly when the contradiction is real but modest:
 | 512 | 3.06 pp | 5.04 pp |
 
 Only at the full 1024-learner cap (512 per arm) would the veto begin to fire.
-The model decides long before that (mean 722 learners). The guard *did* veto at
-least once in 72.7% of S5 replicates — early, by chance, when the interval was
-wide — but those vetoes merely delayed a decision that was later allowed.
+The model decides long before that (mean 722 learners). The guard vetoed at
+least once in 72.7% of S5 replicates, but the method still decided wrongly in
+82.3%, so those vetoes did not prevent the eventual wrong decision.
 
 ### 3.3 The design flaw this exposes
 
 The guard is a **non-contradiction** test, not a **confirmation** test. Passing
 the guard means only that the direct evidence is not significantly *opposed* to
 the model's sign. It does not mean the direct evidence *supports* that sign.
-Under attenuation the direct evidence is weak in both directions, so "not
-opposed" is satisfied while the model is confidently wrong.
+Under the shared attenuation, the direct evidence is weak in both directions, so
+"not opposed" is satisfied while the model is confidently wrong.
 
 A safety rule of the form "decide only if the direct evidence *agrees*" would
 have prevented this, but at 5–6 pp effects it would also abstain in most
 misspecified worlds, which is the efficiency/safety trade-off IEL-010 already
 exposed. That rule is a candidate for a future cycle; it is **not** a
 post-hoc change to this protocol.
+
+### 3.4 Erratum: S5 mechanism (post-execution correction, no gate change)
+
+The frozen protocol labels S5 "MCAR, ignored by the bank." The implementation
+does not drop missing outcomes. `data_probability` multiplies the delayed
+probability by 0.75, and `simulate` draws a binomial count out of the full batch
+of 16 (`core.py`, `data_probability` and `simulate`). A missing delayed outcome
+is therefore scored as an incorrect outcome, not excluded. The model's
+likelihood and the guard's direct estimate both use the same `k/16`, so both
+inherit the same downward bias.
+
+This distinction matters for interpretation:
+
+- The 82.33% S5 wrong-sign rate is a real property of the implemented world, and
+  the prespecified G2 verdict (FAIL) is unchanged.
+- The claim that "missingness attenuates the model's and the guard's evidence by
+  the same factor" is true for the *scored* outcome, because both use `k/16`.
+  It is not a general property of MCAR.
+- Under listwise deletion, the direct estimate would be unbiased but noisier,
+  and the model's posterior update would need a variable-`n` likelihood. That
+  sensitivity was not run, so the benchmark cannot say whether the guard would
+  still fail.
+- The broader claim that a contradiction guard "cannot detect attenuation or
+  bias in the outcome" is **not supported**. The supported claim is narrower: a
+  guard that shares a biased scoring rule with the model inherits the bias, and
+  a non-contradiction rule can fail to veto it.
+
+This correction changes interpretation, not the frozen experiment, gate,
+estimate or verdict. A future cycle should test listwise deletion, MNAR and a
+positive-agreement guard before generalizing.
 
 ---
 
@@ -135,11 +171,12 @@ method satisfies both:
 
 So G3 could not be evaluated. Reporting it as "failed" is correct but
 unsatisfying: the benchmark contains **no method that is both accurate and
-safe** at these sample sizes. This is a stronger negative result than a simple
-efficiency failure. It says the 24-design, 1024-learner, immediate-and-delayed
-synthetic problem does not admit a method that satisfies the stated joint
-criteria — model-based methods are unsafe off-bank, and model-free methods are
-underpowered in-bank.
+safe** under these tested conditions at these sample sizes. This is a stronger
+negative result than a simple efficiency failure. It says the 24-design,
+1024-learner, immediate-and-delayed synthetic problem does not admit an
+evaluated method that satisfies the stated joint criteria — model-based methods
+are unsafe off-bank, and model-free methods are underpowered in-bank. This is a
+result about the tested synthetic benchmark, not a general impossibility claim.
 
 An exploratory, **non-gating** contrast: guarded used 645.3 learners versus
 direct's 1024.0 (37.0% fewer), but direct is the more accurate-and-safe of the
@@ -224,7 +261,10 @@ Artifacts and digests:
 - `scenarios.py` `cf03bc5f886122273f04165085ce13d3ea629d001649ac104a52d1d445e25285`
 - `runner.py` `3906173627da77baa153f030ccfdb5077f803cd0183beaeeb6e98e9bc67a7e44`
 - `confirm.py` `5bc6714f594239771793671743f5f5585c2329f92e84eb5f4455baf6050a1296`
-- `results.json` `2240461e02b4c7eaa980603f65561d92c2984f0f2e4affee07f7b19c35817dc3`
+- `results.json` full-file hash `2240461e02b4c7eaa980603f65561d92c2984f0f2e4affee07f7b19c35817dc3`
+  (includes the wall-clock `elapsed` field, so it changes on every run)
+- canonical results content, excluding `elapsed`,
+  `b5cd0c1687a68d1e637416a2ee032af1ca66b827ce21997534081cbc8b25389d`
 - wall time 74.5 s in the committed run (143.9 s on a loaded machine).
 
 ### Reporting correction (post-execution, no gate change)
@@ -268,14 +308,16 @@ S3–S7 and E1–E3 were ever executed.
 
 ## 10. Main remaining issue and next question
 
-The prioritized failure is **outcome-measure misspecification**: a contradiction
-guard built on the same outcome it is meant to check cannot detect attenuation
-or bias in that outcome. The next study should ask whether a guard based on an
-*independently measured* outcome, or a guard requiring positive agreement rather
-than non-contradiction, restores safety without making abstention universal.
+The prioritized failure is a specific form of **outcome-measure
+misspecification**: when missing delayed outcomes are scored as failures, a
+contradiction guard built on the same scored outcome inherits the bias. The next
+study should ask whether listwise deletion, MNAR handling, an *independently
+measured* outcome, or a guard requiring positive agreement rather than
+non-contradiction restores safety without making abstention universal. The S5
+result does not establish that every guard on a shared outcome must fail.
 
 Before that, the decisive open problem is no longer algorithmic. It is that the
-benchmark has no method that is both accurate and safe, and that no real
-randomized educational data has been used. The next cycle should prioritize an
-independent, human, randomized evaluation with an outcome the analyst does not
-control, rather than another synthetic sweep.
+benchmark has no method that is both accurate and safe under these conditions,
+and that no real randomized educational data has been used. The next cycle
+should prioritize an independent, human, randomized evaluation with an outcome
+the analyst does not control, rather than another synthetic sweep.

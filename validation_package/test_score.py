@@ -113,6 +113,20 @@ class InvalidTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             score.score(load("task.json"), outcomes, load("predictions.json"))
 
+    def test_zero_threshold_refused(self):
+        with self.assertRaises(SystemExit):
+            score.derive_truth(0.0, 0.0)
+        outcomes = load("outcomes.json")
+        outcomes["materiality_threshold_pp"] = 0.0
+        with self.assertRaises(SystemExit):
+            score.score(load("task.json"), outcomes, load("predictions.json"))
+
+    def test_nonfinite_threshold_refused(self):
+        with self.assertRaises(SystemExit):
+            score.derive_truth(1.0, float("nan"))
+        with self.assertRaises(SystemExit):
+            score.derive_truth(1.0, float("inf"))
+
 
 if __name__ == "__main__":
     unittest.main()

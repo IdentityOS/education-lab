@@ -19,7 +19,8 @@ We have built a synthetic research programme on instructional decision-making.
 It has produced mostly negative results: model-based experiment selection looks
 efficient in constructed worlds, becomes confidently wrong under structural
 misspecification, and a safety guard that fixes some of that failure costs 6–7×
-more learners and still fails when the outcome itself is mismeasured
+more learners and still fails in one constructed world where missing delayed
+outcomes are scored as failures, so the model and guard share the same bias
 (`docs/research/IEL-011-FINDINGS.md`).
 
 We do not have human validation. We are not asking Alpha to supply it on the

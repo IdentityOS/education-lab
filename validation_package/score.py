@@ -49,8 +49,9 @@ def _fail(msg):
 def derive_truth(effect, threshold):
     if not isinstance(effect, (int, float)) or not math.isfinite(effect):
         _fail("effect must be a finite number")
-    if threshold < 0:
-        _fail("materiality threshold must be non-negative")
+    if (not isinstance(threshold, (int, float)) or not math.isfinite(threshold)
+            or threshold <= 0):
+        _fail("materiality threshold must be a finite positive number")
     if effect >= threshold:
         return "positive"
     if effect <= -threshold:
@@ -100,8 +101,9 @@ def score(tasks, outcomes, predictions, allow_missing_as_abstain=False):
         by_id[tid] = p
 
     threshold = outcomes.get("materiality_threshold_pp")
-    if not isinstance(threshold, (int, float)) or threshold < 0:
-        _fail("outcomes must contain a non-negative materiality_threshold_pp")
+    if (not isinstance(threshold, (int, float))
+            or not math.isfinite(threshold) or threshold <= 0):
+        _fail("outcomes must contain a finite positive materiality_threshold_pp")
     effects = outcomes.get("effects")
     if not isinstance(effects, dict):
         _fail("outcomes must contain an effects object keyed by task_id")
