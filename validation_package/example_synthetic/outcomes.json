@@ -1,0 +1,10 @@
+{
+  "_note": "CUSTODIAN FILE — synthetic example. Do not release to the validator until predictions are frozen. All effects are invented.",
+  "materiality_threshold_pp": 2.0,
+  "effects": {
+    "syn-001": 6.0,
+    "syn-002": -4.5,
+    "syn-003": 0.8,
+    "syn-004": 3.0
+  }
+}

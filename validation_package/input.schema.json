@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IEL independent-validation task manifest",
+  "description": "Outcome-free description of instructional decisions. Contains no outcome values.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["task_id", "contrast"],
+    "properties": {
+      "task_id": {"type": "string", "minLength": 1},
+      "title": {"type": "string"},
+      "context": {"type": "string"},
+      "population": {"type": "string"},
+      "arm_a": {"type": "string"},
+      "arm_b": {"type": "string"},
+      "contrast": {
+        "type": "string",
+        "description": "The decision to be made, stated as the sign of A minus B."
+      },
+      "primary_outcome": {"type": "string"},
+      "outcome_timing": {"type": "string"},
+      "known_constraints": {"type": "array", "items": {"type": "string"}},
+      "source": {"type": "string"},
+      "synthetic_example": {"type": "boolean", "default": false}
+    }
+  }
+}

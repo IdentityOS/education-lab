@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "syn-001",
+    "prediction": "positive",
+    "probabilities": {"positive": 0.8, "negative": 0.1, "no_material_difference": 0.1},
+    "rationale": "Invented example: more practice assumed to help."
+  },
+  {
+    "task_id": "syn-002",
+    "prediction": "abstain",
+    "probabilities": {"positive": 0.45, "negative": 0.45, "no_material_difference": 0.1},
+    "rationale": "Invented example: deliberately abstaining to exercise that branch."
+  },
+  {
+    "task_id": "syn-003",
+    "prediction": "no_material_difference",
+    "probabilities": {"positive": 0.2, "negative": 0.2, "no_material_difference": 0.6},
+    "rationale": "Invented example: deliberately predicting a null."
+  },
+  {
+    "task_id": "syn-004",
+    "prediction": "negative",
+    "probabilities": {"positive": 0.2, "negative": 0.7, "no_material_difference": 0.1},
+    "rationale": "Invented example: deliberately wrong to exercise the failure branch."
+  }
+]
