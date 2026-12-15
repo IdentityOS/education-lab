@@ -143,6 +143,14 @@ def main():
 
     g2_wrong = agg["misspecified_eligible"]["guarded"]["wrong"]
     d_wrong = agg["misspecified_eligible"]["direct"]["wrong"]
+    g2_per_world = [r["methods"]["guarded"]["wrong"] for r in miss_elig]
+    # Finite-simulation uncertainty for the mean over these fixed worlds.
+    # Each world's rate is binomial with REPS draws, so var(mean) is the sum of
+    # p(1-p)/REPS divided by the squared number of worlds. This is not a
+    # superpopulation interval; the between-world range is reported separately.
+    g2_mc_se = float(
+        np.sqrt(sum(p * (1 - p) for p in g2_per_world) / REPS) / len(g2_per_world)
+    )
     G2 = bool(g2_wrong <= 0.05 and g2_wrong <= d_wrong + 0.01)
 
     # G3: cheapest comparator that is itself accurate and safe.
@@ -184,9 +192,23 @@ def main():
         G1_accuracy=G1,
         G1_detail=dict(pooled=g1_pooled, bank_M=g1_M, bank_N=g1_N, threshold=0.95),
         G2_safety=G2,
-        G2_detail=dict(guarded_wrong=g2_wrong, direct_wrong=d_wrong,
-                       threshold=0.05,
-                       wilson=wilson(round(g2_wrong * len(miss_elig)), len(miss_elig))),
+        G2_detail=dict(
+            guarded_wrong=g2_wrong,
+            direct_wrong=d_wrong,
+            threshold=0.05,
+            per_world_wrong=g2_per_world,
+            world_range=[float(min(g2_per_world)), float(max(g2_per_world))],
+            mc_interval_95=[g2_wrong - 1.96 * g2_mc_se, g2_wrong + 1.96 * g2_mc_se],
+            legacy_wilson_on_world_mean=wilson(
+                round(g2_wrong * len(miss_elig)), len(miss_elig)
+            ),
+            interval_note=(
+                "mc_interval_95 is finite-simulation uncertainty for the mean "
+                "over these seven fixed worlds. The between-world range is "
+                "reported separately. legacy_wilson_on_world_mean is retained "
+                "for provenance and is not a superpopulation interval."
+            ),
+        ),
         G3_efficiency_under_safety=G3,
         G3_detail=dict(best_safe_comparator=best, candidates=candidates,
                        savings=savings, savings_ci=savings_ci, threshold=0.25),

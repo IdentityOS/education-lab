@@ -471,7 +471,7 @@
       }
     }
   },
-  "elapsed": 143.86680985998828,
+  "elapsed": 74.51670432899846,
   "gates": {
     "G1_accuracy": true,
     "G1_detail": {
@@ -483,10 +483,28 @@
     "G2_detail": {
       "direct_wrong": 0.00047619047619047624,
       "guarded_wrong": 0.11761904761904762,
-      "threshold": 0.05,
-      "wilson": [
+      "interval_note": "mc_interval_95 is finite-simulation uncertainty for the mean over these seven fixed worlds. The between-world range is reported separately. legacy_wilson_on_world_mean is retained for provenance and is not a superpopulation interval.",
+      "legacy_wilson_on_world_mean": [
         0.02567895594897479,
         0.51313450331903
+      ],
+      "mc_interval_95": [
+        0.1114536291267484,
+        0.12378446611134684
+      ],
+      "per_world_wrong": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.8233333333333334,
+        0.0,
+        0.0
+      ],
+      "threshold": 0.05,
+      "world_range": [
+        0.0,
+        0.8233333333333334
       ]
     },
     "G2_safety": false,
@@ -6795,7 +6813,7 @@
   "protocol_digest": "56e764311457dcdd1316a2a7bf5ef5560434f7cc8a1497f50bd9c605b72892b1",
   "reps": 300,
   "source_sha256": {
-    "confirm": "8748dc3d56eaadc6382298b6082713163df065d364f7f92ecb5aeb9e5e8ebfc2",
+    "confirm": "5bc6714f594239771793671743f5f5585c2329f92e84eb5f4455baf6050a1296",
     "core": "c2ffdd4a23690f77faedf7456e347dd29556246986c1e723a62c029a09d32a21",
     "runner": "3906173627da77baa153f030ccfdb5077f803cd0183beaeeb6e98e9bc67a7e44",
     "scenarios": "cf03bc5f886122273f04165085ce13d3ea629d001649ac104a52d1d445e25285"

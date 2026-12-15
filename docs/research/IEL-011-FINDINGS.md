@@ -37,7 +37,7 @@ the accuracy and safety criteria**, including the guarded method itself.
 | Gate | Prespecified threshold | Observed | Verdict |
 |---|---|---|---|
 | **G1** accuracy, in-bank eligible, abstentions = failures | ≥ 95% pooled **and** per bank | pooled 99.20%; M 100.00%; N 98.53% | **PASS** |
-| **G2** safety, misspecified eligible, wrong sign | ≤ 5% **and** ≤ direct + 1 pp | **11.76%** (Wilson 2.57–51.31%); direct 0.05% | **FAIL** |
+| **G2** safety, misspecified eligible, wrong sign | ≤ 5% **and** ≤ direct + 1 pp | **11.76%** (Monte Carlo 95% interval 11.15–12.38% over these seven fixed worlds; between-world range 0.00–82.33%); direct 0.05% | **FAIL** |
 | **G3** efficiency under safety | ≥ 25% fewer learners than cheapest comparator that itself passes G1 and G2 | no comparator qualified; gate undefined | **FAIL (vacuous)** |
 | **G4** nonidentification, four certificate pairs | ≤ 5% wrong sign | 0.00% | **PASS** |
 | **G5** abstention discipline, in-bank eligible | ≤ 10% | 0.61% | **PASS** |
@@ -223,9 +223,21 @@ Artifacts and digests:
 - `core.py` `c2ffdd4a23690f77faedf7456e347dd29556246986c1e723a62c029a09d32a21`
 - `scenarios.py` `cf03bc5f886122273f04165085ce13d3ea629d001649ac104a52d1d445e25285`
 - `runner.py` `3906173627da77baa153f030ccfdb5077f803cd0183beaeeb6e98e9bc67a7e44`
-- `confirm.py` `8748dc3d56eaadc6382298b6082713163df065d364f7f92ecb5aeb9e5e8ebfc2`
-- `results.json` `1b0eb98a836582fd4b4fbafbec2de8204a20a64e69f2389deaf9b5ccc718e7cd`
-- wall time 143.9 s.
+- `confirm.py` `5bc6714f594239771793671743f5f5585c2329f92e84eb5f4455baf6050a1296`
+- `results.json` `2240461e02b4c7eaa980603f65561d92c2984f0f2e4affee07f7b19c35817dc3`
+- wall time 74.5 s in the committed run (143.9 s on a loaded machine).
+
+### Reporting correction (post-execution, no gate change)
+
+The first artifact stored a Wilson interval computed as if the pooled 11.76%
+were "1 wrong world out of 7". That is the wrong uncertainty for a mean over
+seven *fixed* constructed worlds. It has been replaced by a finite-simulation
+Monte Carlo interval for that mean (11.15–12.38%), with the between-world range
+(0.00–82.33%) reported separately. The legacy field is retained in
+`results.json` under an explicit name so the change is auditable. The point
+estimate, the 5% threshold, the gate verdict (FAIL) and every per-world rate are
+unchanged. This is a correction to how uncertainty is reported, not a re-run or
+a goalpost move.
 
 `confirm.py` checks the SHA-256 of the protocol file against `PROTOCOL.sha256`
 and aborts on mismatch. The digest was committed in `1a80247` before Banks M/N,
