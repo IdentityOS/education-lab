@@ -10,7 +10,7 @@ Use Python 3.12 in an isolated environment. Run from the education-lab root. Kee
 git clone https://github.com/IdentityOS/IdentityOS.git ../iel-sdk
 git -C ../iel-sdk checkout --detach 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
 export PYTHONPATH="$PWD/../iel-sdk"
-python -m pip install 'jsonschema>=4.18,<5'
+python -m pip install 'jsonschema>=4.18,<5' numpy scipy
 d=validation_package/example_synthetic
 tmp=$(mktemp -d)
 receipt=$(python -m workbench.study freeze --store "$tmp/study" \
@@ -43,3 +43,9 @@ Expect four tasks and a candidate minus uniform baseline mean Brier difference n
 ## Release decision
 
 Suitable for a supervised synthetic rehearsal and methodological review. Independent human validation, transport to a new setting, organizational access controls, and a shared institutional deployment remain unverified. A separate replication team should record its own environment, hashes, disagreements and interpretation before any change in readiness.
+
+## Paired accuracy and optional inference
+
+The primary descriptive statistic is candidate minus baseline three-class accuracy over all tasks. Abstentions count as errors. Wrong sign means an explicit opposite prediction on a material effect. Null predictions count as decisions. Empty denominators return null. Brier is secondary.
+
+Only add `--independent-experiments` at freeze when a custodian has established one independently sampled task per experiment and the analysis plan justifies independent, identically distributed pairs. This declaration is stored in the receipt. It enables two-sided exact McNemar inference conditional on discordant counts, a 20,000-draw percentile bootstrap over paired differences and exact binomial intervals for wrong signs among material tasks. No discordance yields p=1. Constant paired differences yield no bootstrap interval. Small or unrepresentative samples can make intervals misleading. These are marginal intervals with no multiplicity correction. Do not enable this for repeated contrasts, clustered experiments or the synthetic rehearsal. No result automatically authorizes use.

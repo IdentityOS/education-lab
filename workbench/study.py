@@ -38,7 +38,7 @@ def methods():
              ROOT / "predictions.schema.json")}
 
 
-def freeze(store, tasks, candidate, baseline, threshold, protocol):
+def freeze(store, tasks, candidate, baseline, threshold, protocol, independent=False):
     if type(threshold) not in (int, float) or not math.isfinite(threshold) or threshold <= 0:
         raise ValueError("positive finite threshold required")
     if not protocol.strip():
@@ -59,7 +59,7 @@ def freeze(store, tasks, candidate, baseline, threshold, protocol):
             if "probabilities" not in row:
                 raise ValueError("explicit probabilities required, including abstentions")
             score.normalise_probabilities(row["probabilities"])
-    data = dict(version=1, tasks=tasks, candidate=candidate, baseline=baseline,
+    data = dict(version=1, independent_experiments=independent, tasks=tasks, candidate=candidate, baseline=baseline,
                 threshold=threshold, protocol=protocol, methods=methods())
     Path(store).mkdir(mode=0o700, parents=True, exist_ok=False)
     db = JSONFileBackend(root_dir=str(store))
@@ -84,6 +84,48 @@ def restore(store, receipt):
     return data
 
 
+def paired(candidate, baseline, independent):
+    """One equally weighted accuracy difference per task, including abstentions."""
+    diffs = [int(a["correct"]) - int(b["correct"])
+             for a, b in zip(candidate, baseline, strict=True)]
+    n = len(diffs)
+    wins, losses = diffs.count(1), diffs.count(-1)
+    result = dict(candidate_only_correct=wins, baseline_only_correct=losses,
+                  ties=n-wins-losses, accuracy_difference=(wins-losses)/n,
+                  independent_experiments_asserted=independent)
+    for key, rows in (("candidate", candidate), ("baseline", baseline)):
+        material = [r for r in rows if r["material"]]
+        wrong = sum((r["truth"], r["prediction"]) in
+                    (("positive", "negative"), ("negative", "positive")) for r in material)
+        decided = sum(not r["abstain"] for r in material)
+        result[key] = dict(wrong_sign=wrong, material=len(material), decided_material=decided,
+                           wrong_per_material=wrong/len(material) if material else None,
+                           wrong_per_decided_material=wrong/decided if decided else None)
+    if independent:
+        import numpy as np
+        import scipy
+        from scipy.stats import binomtest
+        from scipy.stats import beta
+
+        # Counts resampled from the empirical distribution of paired differences.
+        seed, draws = 20261216, 20000
+        counts = np.random.default_rng(seed).multinomial(
+            n, [wins/n, losses/n, (n-wins-losses)/n], size=draws)
+        boot = (counts[:, 0] - counts[:, 1]) / n
+        result.update(numpy=np.__version__, scipy=scipy.__version__, seed=seed, draws=draws,
+                      exact_mcnemar_two_sided=binomtest(wins, wins+losses).pvalue if wins+losses else 1.,
+                      paired_percentile_95=np.quantile(boot, [.025, .975]).tolist()
+                      if len(set(diffs)) > 1 else None)
+        for key in ("candidate", "baseline"):
+            stats = result[key]
+            k, m = stats["wrong_sign"], stats["material"]
+            stats["wrong_per_material_clopper_pearson_95"] = [
+                float(beta.ppf(.025, k, m-k+1)) if k else 0.,
+                float(beta.ppf(.975, k+1, m-k)) if k < m else 1.
+            ] if m else None
+    return result
+
+
 def evaluate(store, receipt, outcomes):
     study = restore(store, receipt)
     truth = read(outcomes)
@@ -96,7 +138,9 @@ def evaluate(store, receipt, outcomes):
     differences = [a["brier"] - b["brier"] for a, b in
                    zip(reports["candidate"]["rows"], reports["baseline"]["rows"], strict=True)]
     return dict(receipt=receipt, outcomes_sha256=digest(truth),
-                evidence="descriptive only, custody unverified",
+                evidence="custody and sampling assumptions unverified",
+                paired_accuracy=paired(reports["candidate"]["rows"], reports["baseline"]["rows"],
+                                       study["independent_experiments"]),
                 synthetic_declared=any(t.get("synthetic_example") for t in study["tasks"]),
                 mean_paired_brier_candidate_minus_baseline=math.fsum(differences)/len(differences),
                 **reports)
@@ -109,6 +153,8 @@ def main():
     for name in ("store", "tasks", "candidate", "baseline", "protocol"):
         make.add_argument("--" + name, required=True, type=Path)
     make.add_argument("--threshold", type=float, required=True)
+    make.add_argument("--independent-experiments", action="store_true",
+                      help="assert independent sampling and one task per experiment before outcomes")
     check = sub.add_parser("score")
     for name in ("store", "receipt", "outcomes"):
         check.add_argument("--" + name, required=True)
@@ -116,7 +162,7 @@ def main():
     try:
         if args.action == "freeze":
             print(freeze(args.store, read(args.tasks), read(args.candidate), read(args.baseline),
-                         args.threshold, args.protocol.read_text(encoding="utf8")))
+                         args.threshold, args.protocol.read_text(encoding="utf8"), args.independent_experiments))
         else:
             print(json.dumps(evaluate(args.store, args.receipt, args.outcomes), indent=2, allow_nan=False))
     except (ValueError, KeyError, TypeError, AttributeError, OSError, jsonschema.ValidationError) as exc:
