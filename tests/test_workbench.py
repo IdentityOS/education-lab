@@ -9,7 +9,7 @@ from unittest import mock
 
 from workbench import config as configlib
 from workbench import registry
-from workbench.runner import run_experiment
+from workbench.runner import _scientific_content_sha256, run_experiment
 from workbench.util import read_json, sha256_file
 
 
@@ -58,6 +58,19 @@ class ConfigTests(unittest.TestCase):
             path.write_text(path.read_text().replace('"IEL-009"', '"IEL-010"'))
             with self.assertRaises(ValueError):
                 configlib.verify_frozen(out)
+
+
+class ContentHashTests(unittest.TestCase):
+    def test_environment_and_elapsed_are_not_scientific_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.json", Path(tmp) / "b.json"
+            base = {"gates": {"G1": True}, "per_world": [1.0], "versions": {"numpy": "2.3.5"}, "elapsed": 1.0}
+            other = {"gates": {"G1": True}, "per_world": [1.0], "versions": {"numpy": "9.9.9"}, "elapsed": 99.0}
+            a.write_text(json.dumps(base))
+            b.write_text(json.dumps(other))
+            self.assertEqual(_scientific_content_sha256(a), _scientific_content_sha256(b))
+            b.write_text(json.dumps({**other, "gates": {"G1": False}}))
+            self.assertNotEqual(_scientific_content_sha256(a), _scientific_content_sha256(b))
 
 
 class RunnerTests(unittest.TestCase):

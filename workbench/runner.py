@@ -37,9 +37,16 @@ def _stage(src: Path, dst: Path, names: list[str]) -> None:
             shutil.copy2(path, dst / name)
 
 
-def _canonical_without_elapsed(path: Path) -> str:
+def _scientific_content_sha256(path: Path) -> str:
+    """Hash the scientific content, not the wall-clock time or library versions.
+
+    Environment versions are recorded in the manifest and in the artifact. They
+    legitimately differ across machines, so they are excluded from the content
+    comparison; every estimated quantity and gate remains included.
+    """
     data = read_json(path)
     data.pop("elapsed", None)
+    data.pop("versions", None)
     return __import__("hashlib").sha256(canonical_json(data).encode()).hexdigest()
 
 
@@ -119,15 +126,17 @@ def _run_011(run_dir: Path, work: Path, log: list) -> dict:
         return {"status": "failed", "stage": "confirmation", "detail": run["stderr"][-2000:]}
     produced = stage / "results.json"
     shutil.copy2(produced, run_dir / "results.json")
-    canonical = _canonical_without_elapsed(produced)
+    canonical = _scientific_content_sha256(produced)
     committed = REPO / "research" / "iel011" / "results.json"
-    committed_canonical = _canonical_without_elapsed(committed)
+    committed_canonical = _scientific_content_sha256(committed)
     data = read_json(produced)
     return {
         "status": "completed" if canonical == committed_canonical else "canonical_disagreement",
         "gates": data["gates"],
-        "canonical_sha256": canonical,
-        "committed_canonical_sha256": committed_canonical,
+        "scientific_content_sha256_without_environment": canonical,
+        "committed_scientific_content_sha256_without_environment": committed_canonical,
+        "environment": data.get("versions"),
+        "note": "Content hash excludes elapsed time and library versions; those are recorded separately and may differ across machines.",
     }
 
 
