@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -94,7 +95,8 @@ class RunnerTests(unittest.TestCase):
             self.assertIn("restricted", json.dumps(result["manifest"]["outcome"]).lower())
 
     def test_human_benchmark_without_data_is_blocked(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("ETRIALS_DATA_DIR", None)
             result = run_experiment("ETRIALS-RETRO-1", out_dir=Path(tmp) / "run", data_dir=None)
             self.assertEqual(result["manifest"]["status"], "blocked")
             self.assertIn("ETRIALS_DATA_DIR", result["manifest"]["outcome"]["reason"])
