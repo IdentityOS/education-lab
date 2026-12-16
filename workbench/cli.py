@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import config as configlib
 from . import registry
+from .integrity import verify
 from .runner import REPO, RUNS, run_experiment
 from .util import canonical_json, package_versions, read_json, sha256_file, write_json
 
@@ -54,6 +55,7 @@ def cmd_doctor(args):
 
 def _print_run(result):
     print(f"run: {result['run_dir']}")
+    print("manifest_sha256:", sha256_file(Path(result["run_dir"]) / "manifest.json"))
     print(f"status: {result['manifest']['status']}")
     print(f"config_sha256: {result['manifest']['config_sha256']}")
     print(f"report: {Path(result['run_dir']) / 'report.md'}")
@@ -68,6 +70,9 @@ def cmd_run(args):
             execute=not getattr(args, "no_execute", False),
             data_dir=getattr(args, "data_dir", None),
         )
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except FileExistsError as exc:
         print(str(exc), file=sys.stderr)
         print("use a new --out directory; existing runs are never overwritten", file=sys.stderr)
@@ -93,6 +98,15 @@ def cmd_human(args):
     for name, m in results["methods"].items():
         print(f"{name:20} material_sign={m['sign_accuracy_material']:.3f} mae={m['mae_effect']:.3f} "
               f"coverage={m['interval_coverage_95']:.3f} abstain={m['abstention_rate']:.3f}")
+    return 0
+
+
+def cmd_verify(args):
+    try:
+        print("verified manifest:", verify(args.run, args.sha256))
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        print("verification failed:", exc, file=sys.stderr)
+        return 2
     return 0
 
 
@@ -126,11 +140,17 @@ def cmd_export(args):
         return 2
     out = Path(args.out) if args.out else run_dir / "export"
     if out.exists():
-        shutil.rmtree(out)
+        print("refusing to overwrite existing export", file=sys.stderr)
+        return 2
+    try:
+        verify(run_dir)
+    except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+        print("cannot export unverified run:", exc, file=sys.stderr)
+        return 2
     out.mkdir(parents=True)
     for name in ("config.json", "config.frozen.json", "config.sha256", "manifest.json", "report.md", "results.json", "per_contrast.csv"):
         src = run_dir / name
-        if src.exists():
+        if name in read_json(run_dir / "manifest.json")["outputs"] or name == "manifest.json":
             shutil.copy2(src, out / name)
     exp_id = read_json(run_dir / "manifest.json")["experiment_id"]
     exp = registry.get(exp_id)
@@ -253,6 +273,10 @@ def build_parser():
 
     q = sub.add_parser("acceptance", help="run tests and a reference experiment")
     q.set_defaults(func=cmd_acceptance)
+    check = sub.add_parser("verify", help="verify original run against a saved manifest digest")
+    check.add_argument("--run", required=True)
+    check.add_argument("--sha256", required=True)
+    check.set_defaults(func=cmd_verify)
     return p
 
 

@@ -1,0 +1,1 @@
+Public synthetic rehearsal. Use all four A minus B accuracy differences in percentage points. Give each task equal weight. Compare mean three-class Brier loss against uniform abstention, including abstained forecasts. Lower is better. No inferential claim.
