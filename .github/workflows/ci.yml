@@ -16,9 +16,19 @@ jobs:
     name: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PYTHONPATH: ${{ github.workspace }}/native-sdk
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Check out pinned native IdentityOS persistence layer
+        uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
