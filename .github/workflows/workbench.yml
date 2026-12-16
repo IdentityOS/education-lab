@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PYTHONPATH: native-sdk
+      PYTHONPATH: ${{ github.workspace }}/native-sdk
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -67,13 +67,9 @@ jobs:
           python -m pip install -r workbench/requirements-optional.txt
 
       - name: Unit tests (including native persistence platform tests)
-        env:
-          PYTHONPATH: native-sdk
         run: python -m unittest discover -s tests -v
 
       - name: Extensions and platform CLI checks
-        env:
-          PYTHONPATH: native-sdk
         run: |
           python -m workbench extensions
           python -m workbench extensions --json
