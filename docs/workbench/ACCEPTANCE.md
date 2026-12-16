@@ -1,7 +1,7 @@
 # Workbench v1 clean-room acceptance test
 
 **Date:** 2026-12-15
-**Revision:** `2cd9b17` on `integration/research-workbench-v1`
+**Revision:** `c8d1ce1` on `integration/research-workbench-v1`
 **Purpose:** verify that a fresh clone plus a fresh virtual environment can run
 the workbench without the author's local state, and that the recorded artifacts
 agree.
@@ -20,16 +20,21 @@ agree.
 
 | Check | Command | Observed |
 |---|---|---|
-| Test suite | `python -m unittest discover -s tests` | 25 tests, OK |
+| Acceptance script | `ETRIALS_DATA_DIR=… scripts/workbench_acceptance.sh <new-dir>` | exit 0 end to end |
+| Test suite | `python -m unittest discover -s tests` | 25 tests, OK with and without `ETRIALS_DATA_DIR` set |
 | Registry | `python -m workbench registry` | 12 entries (IEL-001–011 + ETRIALS-RETRO-1) |
 | IEL-009 reproduction | `reproduce --experiment IEL-009` | `completed`; all six gates agree with archived `scored.json` |
 | IEL-010 reproduction | `reproduce --experiment IEL-010` | `completed`; discovery accuracy/certificate pass, efficiency fails; H/L confirmation gates reproduce |
 | IEL-011 reproduction | `reproduce --experiment IEL-011` | `completed`; every gate and per-world value identical; content hash `37b7233c…` matches after excluding environment versions |
-| Human benchmark | `human --data-dir …` | 73 contrasts / 44 experiments; metrics identical to committed artifacts when `environment` is excluded; ridge 0.810 material sign accuracy |
+| Human benchmark | `human --data-dir …` | 73 contrasts / 44 experiments; JSON identical to committed artifacts when `environment` is excluded; ridge 0.810 material sign accuracy |
 | External learner | `learner-demo --learner pybkt` | 120 held-out predictions, accuracy 0.858, Brier 0.122 |
 | Restricted data | `reproduce --experiment IEL-002` | exit 2, manifest status `blocked`; no synthetic substitute |
 | Export | `export --run …/IEL-009` | package written with config, manifest, report, registry entry, README |
 | Compare | `compare …/IEL-010 …/etrials` | prints real gate/metric artifacts |
+
+The complete sequence was rerun from a new clone at `c8d1ce1` with a fresh
+virtual environment and `ETRIALS_DATA_DIR` set; `scripts/workbench_acceptance.sh`
+exited 0. The script refuses to overwrite an existing output directory.
 
 ## Reproduced IEL-011 issue and correction
 
