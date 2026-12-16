@@ -14,7 +14,7 @@ Our long-term vision is to help researchers examine educational approaches befor
 
 ## Research entry points
 
-The default branch contains integration and project infrastructure. Research prototypes are deliberately reviewed in separate branches; they are not stable releases.
+The default branch contains integrated research infrastructure. Historical research prototypes remain separately recoverable; they are not validated learner releases. See the [version catalog](docs/VERSIONS.md), [release policy](docs/RELEASE_POLICY.md), and [research workbench quick start](docs/workbench/HANDOFF.md).
 
 - [v0.2 empirical reference and historical validation (PR #1)](https://github.com/IdentityOS/education-lab/pull/1)
 - [v0.3 cognitive-state experiments (PR #2)](https://github.com/IdentityOS/education-lab/pull/2), [v0.3.1 (PR #4)](https://github.com/IdentityOS/education-lab/pull/4), [v0.3.2 (PR #5)](https://github.com/IdentityOS/education-lab/pull/5)
@@ -31,6 +31,8 @@ The default branch contains integration and project infrastructure. Research pro
 
 - [IEL-010 educational experiment discovery and fresh-bank confirmation (#35)](https://github.com/IdentityOS/education-lab/pull/35): exact immediate-assessment nonidentification examples, conditional synthetic design efficiency, failed prespecified efficiency and misspecification gates; no human validation.
 - [IEL-011 guarded decision-sign confirmation and validation package](docs/research/IEL-011-FINDINGS.md): accuracy, nonidentification and abstention gates pass; safety gate fails at 11.76% wrong confident decisions when missing delayed outcomes are scored as failures, biasing both model and guard; no method in this benchmark is both accurate and safe. Adds a verified [literature review](docs/research/IEL-011-LITERATURE-REVIEW.md) and a standalone [independent-validation package](validation_package/README.md). No human validation.
+
+- [Research Workbench v1](docs/workbench/HANDOFF.md): one-command synthetic reproduction, external learner adapter, retrospective E-TRIALS benchmark and [post-hoc audit](docs/workbench/BENCHMARK-AUDIT-2026-12-16.md). No prospective validation.
 
 Current evidence: historical behavioral benchmarks have mixed generalization; native IdentityOS persistence and branching have been verified in synthetic fixtures and real-data-calibrated populations including the completed 1,024-profile native tier ([exact equivalence report](https://github.com/IdentityOS/education-lab/blob/621ecf3b50811be4a569fd244d6514db93234d2b/NATIVE_EQUIVALENCE.md)). TimeBack accepted one synthetic test event; downstream analytics are not established. Independent prediction of randomized educational outcomes is not yet demonstrated. Consult the individual reports for exact conditions and limits.
 

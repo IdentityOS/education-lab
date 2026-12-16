@@ -1,0 +1,1362 @@
+{
+  "global_mean": [
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA25TA",
+      "pair": "No Emotion vs. Emotion",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.03847
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA2KMQ",
+      "pair": "Non-Adaptive vs. Adaptive",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.058355
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA2KNP",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.071396
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA2KNR",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.011502
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA55VC",
+      "pair": "Multiple Choice vs. Fill-In",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.102243
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 4 PTM",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.021026
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 5 PTM",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.013368
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA59TP",
+      "pair": "4 PTM vs. 5 PTM",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.034394
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSA59TP",
+      "pair": "No Choice vs. Choice",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.047013
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAGF4",
+      "pair": "No Feedback vs. Common Wrong Answer Feedback",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.008534
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAH9CV",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.016153
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.224786
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.589868
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.006065
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.319824
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSATNB2",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.325889
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.307094
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.115916
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.289241
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.393571
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.283161
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU88D",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.110411
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.124908
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.104675
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Video Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.249871
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUK57",
+      "pair": "Example vs. Video Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.124963
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUTWU",
+      "pair": "No Choice vs. Choice",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.015494
+    }
+  ],
+  "majority_sign": [
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA25TA",
+      "pair": "No Emotion vs. Emotion",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.03847
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA2KMQ",
+      "pair": "Non-Adaptive vs. Adaptive",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.058355
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA2KNP",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.071396
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA2KNR",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.011502
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA55VC",
+      "pair": "Multiple Choice vs. Fill-In",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.102243
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 4 PTM",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.021026
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 5 PTM",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.013368
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA59TP",
+      "pair": "4 PTM vs. 5 PTM",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.034394
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSA59TP",
+      "pair": "No Choice vs. Choice",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.047013
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAGF4",
+      "pair": "No Feedback vs. Common Wrong Answer Feedback",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.008534
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAH9CV",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.016153
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.224786
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.589868
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.006065
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.319824
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSATNB2",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.325889
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Example",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.307094
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.115916
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.289241
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.393571
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.283161
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAU88D",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.110411
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Example",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.124908
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.104675
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Video Example",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.249871
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAUK57",
+      "pair": "Example vs. Video Example",
+      "prediction": -0.127332,
+      "sign_correct": false,
+      "truth": 0.124963
+    },
+    {
+      "abstain": false,
+      "ci_high": null,
+      "ci_low": null,
+      "experiment_id": "PSAUTWU",
+      "pair": "No Choice vs. Choice",
+      "prediction": -0.127332,
+      "sign_correct": true,
+      "truth": -0.015494
+    }
+  ],
+  "pair_label_mean": [
+    {
+      "abstain": false,
+      "ci_high": 0.050676,
+      "ci_low": 0.050676,
+      "experiment_id": "PSA25TA",
+      "pair": "No Emotion vs. Emotion",
+      "prediction": 0.050676,
+      "sign_correct": false,
+      "truth": -0.03847
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.220021,
+      "ci_low": -0.194426,
+      "experiment_id": "PSA2KMQ",
+      "pair": "Non-Adaptive vs. Adaptive",
+      "prediction": -0.01003,
+      "sign_correct": true,
+      "truth": -0.058355
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.062898,
+      "ci_low": -0.260915,
+      "experiment_id": "PSA2KNP",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.079649,
+      "sign_correct": true,
+      "truth": -0.071396
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.062898,
+      "ci_low": -0.260915,
+      "experiment_id": "PSA2KNR",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.079649,
+      "sign_correct": false,
+      "truth": 0.011502
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.072903,
+      "ci_low": 0.072903,
+      "experiment_id": "PSA55VC",
+      "pair": "Multiple Choice vs. Fill-In",
+      "prediction": 0.072903,
+      "sign_correct": true,
+      "truth": 0.102243
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.158839,
+      "ci_low": -0.073005,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 4 PTM",
+      "prediction": 0.010283,
+      "sign_correct": true,
+      "truth": 0.021026
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.101542,
+      "ci_low": -0.147028,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 5 PTM",
+      "prediction": -0.124285,
+      "sign_correct": true,
+      "truth": -0.013368
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.056003,
+      "ci_low": -0.064575,
+      "experiment_id": "PSA59TP",
+      "pair": "4 PTM vs. 5 PTM",
+      "prediction": -0.060289,
+      "sign_correct": true,
+      "truth": -0.034394
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.091833,
+      "ci_low": -0.005073,
+      "experiment_id": "PSA59TP",
+      "pair": "No Choice vs. Choice",
+      "prediction": 0.040419,
+      "sign_correct": true,
+      "truth": 0.047013
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.060099,
+      "ci_low": -0.060099,
+      "experiment_id": "PSAGF4",
+      "pair": "No Feedback vs. Common Wrong Answer Feedback",
+      "prediction": -0.060099,
+      "sign_correct": true,
+      "truth": -0.008534
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.062898,
+      "ci_low": -0.260915,
+      "experiment_id": "PSAH9CV",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.079649,
+      "sign_correct": true,
+      "truth": -0.016153
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.044122,
+      "ci_low": -0.044122,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.044122,
+      "sign_correct": false,
+      "truth": 0.224786
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.252931,
+      "ci_low": -0.037371,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": 0.065657,
+      "sign_correct": true,
+      "truth": 0.589868
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.252931,
+      "ci_low": -0.037371,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": 0.065657,
+      "sign_correct": false,
+      "truth": -0.006065
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.319824
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSATNB2",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.325889
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.335689,
+      "ci_low": 0.335689,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Example",
+      "prediction": 0.335689,
+      "sign_correct": true,
+      "truth": 0.307094
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.044122,
+      "ci_low": -0.044122,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.044122,
+      "sign_correct": false,
+      "truth": 0.115916
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.044122,
+      "ci_low": -0.044122,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.044122,
+      "sign_correct": false,
+      "truth": 0.289241
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.252931,
+      "ci_low": -0.037371,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": 0.065657,
+      "sign_correct": true,
+      "truth": 0.393571
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.283161
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAU88D",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.110411
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.335689,
+      "ci_low": 0.335689,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Example",
+      "prediction": 0.335689,
+      "sign_correct": true,
+      "truth": 0.124908
+    },
+    {
+      "abstain": false,
+      "ci_high": -0.044122,
+      "ci_low": -0.044122,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.044122,
+      "sign_correct": false,
+      "truth": 0.104675
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Video Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.249871
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.030535,
+      "ci_low": -0.073497,
+      "experiment_id": "PSAUK57",
+      "pair": "Example vs. Video Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.124963
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.091833,
+      "ci_low": -0.005073,
+      "experiment_id": "PSAUTWU",
+      "pair": "No Choice vs. Choice",
+      "prediction": 0.040419,
+      "sign_correct": false,
+      "truth": -0.015494
+    }
+  ],
+  "pair_label_shrink": [
+    {
+      "abstain": true,
+      "ci_high": 0.306242,
+      "ci_low": -0.334029,
+      "experiment_id": "PSA25TA",
+      "pair": "No Emotion vs. Emotion",
+      "prediction": -0.013894,
+      "sign_correct": true,
+      "truth": -0.03847
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.30096,
+      "ci_low": -0.339311,
+      "experiment_id": "PSA2KMQ",
+      "pair": "Non-Adaptive vs. Adaptive",
+      "prediction": -0.019176,
+      "sign_correct": true,
+      "truth": -0.058355
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.280394,
+      "ci_low": -0.359877,
+      "experiment_id": "PSA2KNP",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.039742,
+      "sign_correct": true,
+      "truth": -0.071396
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.280394,
+      "ci_low": -0.359877,
+      "experiment_id": "PSA2KNR",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.039742,
+      "sign_correct": false,
+      "truth": 0.011502
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.350855,
+      "ci_low": -0.289416,
+      "experiment_id": "PSA55VC",
+      "pair": "Multiple Choice vs. Fill-In",
+      "prediction": 0.03072,
+      "sign_correct": true,
+      "truth": 0.102243
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.301606,
+      "ci_low": -0.338665,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 4 PTM",
+      "prediction": -0.01853,
+      "sign_correct": false,
+      "truth": 0.021026
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.285784,
+      "ci_low": -0.354487,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 5 PTM",
+      "prediction": -0.034351,
+      "sign_correct": true,
+      "truth": -0.013368
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.293065,
+      "ci_low": -0.347206,
+      "experiment_id": "PSA59TP",
+      "pair": "4 PTM vs. 5 PTM",
+      "prediction": -0.02707,
+      "sign_correct": true,
+      "truth": -0.034394
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.318425,
+      "ci_low": -0.321846,
+      "experiment_id": "PSA59TP",
+      "pair": "No Choice vs. Choice",
+      "prediction": -0.001711,
+      "sign_correct": false,
+      "truth": 0.047013
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.269769,
+      "ci_low": -0.370502,
+      "experiment_id": "PSAGF4",
+      "pair": "No Feedback vs. Common Wrong Answer Feedback",
+      "prediction": -0.050366,
+      "sign_correct": true,
+      "truth": -0.008534
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.280394,
+      "ci_low": -0.359877,
+      "experiment_id": "PSAH9CV",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.039742,
+      "sign_correct": true,
+      "truth": -0.016153
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.296146,
+      "ci_low": -0.344125,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.02399,
+      "sign_correct": false,
+      "truth": 0.224786
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.305518,
+      "ci_low": -0.334753,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.014617,
+      "sign_correct": false,
+      "truth": 0.589868
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.305518,
+      "ci_low": -0.334753,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.014617,
+      "sign_correct": true,
+      "truth": -0.006065
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.297623,
+      "ci_low": -0.342648,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.319824
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.297623,
+      "ci_low": -0.342648,
+      "experiment_id": "PSATNB2",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.325889
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.339132,
+      "ci_low": -0.301139,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Example",
+      "prediction": 0.018996,
+      "sign_correct": true,
+      "truth": 0.307094
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.296146,
+      "ci_low": -0.344125,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.02399,
+      "sign_correct": false,
+      "truth": 0.115916
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.296146,
+      "ci_low": -0.344125,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.02399,
+      "sign_correct": false,
+      "truth": 0.289241
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.305518,
+      "ci_low": -0.334753,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": -0.014617,
+      "sign_correct": false,
+      "truth": 0.393571
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.297623,
+      "ci_low": -0.342648,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.283161
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.297623,
+      "ci_low": -0.342648,
+      "experiment_id": "PSAU88D",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": -0.022512,
+      "sign_correct": true,
+      "truth": -0.110411
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.339132,
+      "ci_low": -0.301139,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Example",
+      "prediction": 0.018996,
+      "sign_correct": true,
+      "truth": 0.124908
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.296146,
+      "ci_low": -0.344125,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Hint",
+      "prediction": -0.02399,
+      "sign_correct": false,
+      "truth": 0.104675
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.297623,
+      "ci_low": -0.342648,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Video Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.249871
+    },
+    {
+      "abstain": false,
+      "ci_high": 0.297623,
+      "ci_low": -0.342648,
+      "experiment_id": "PSAUK57",
+      "pair": "Example vs. Video Example",
+      "prediction": -0.022512,
+      "sign_correct": false,
+      "truth": 0.124963
+    },
+    {
+      "abstain": true,
+      "ci_high": 0.318425,
+      "ci_low": -0.321846,
+      "experiment_id": "PSAUTWU",
+      "pair": "No Choice vs. Choice",
+      "prediction": -0.001711,
+      "sign_correct": true,
+      "truth": -0.015494
+    }
+  ],
+  "ridge_metadata": [
+    {
+      "abstain": 0.0,
+      "ci_high": 0.356891,
+      "ci_low": -0.28338,
+      "experiment_id": "PSA25TA",
+      "pair": "No Emotion vs. Emotion",
+      "prediction": 0.036756,
+      "sign_correct": 0.0,
+      "truth": -0.03847
+    },
+    {
+      "abstain": 1.0,
+      "ci_high": 0.317919,
+      "ci_low": -0.322352,
+      "experiment_id": "PSA2KMQ",
+      "pair": "Non-Adaptive vs. Adaptive",
+      "prediction": -0.002217,
+      "sign_correct": true,
+      "truth": -0.058355
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.253201,
+      "ci_low": -0.38707,
+      "experiment_id": "PSA2KNP",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.066935,
+      "sign_correct": true,
+      "truth": -0.071396
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.238131,
+      "ci_low": -0.40214,
+      "experiment_id": "PSA2KNR",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.082004,
+      "sign_correct": false,
+      "truth": 0.011502
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.385525,
+      "ci_low": -0.254746,
+      "experiment_id": "PSA55VC",
+      "pair": "Multiple Choice vs. Fill-In",
+      "prediction": 0.06539,
+      "sign_correct": true,
+      "truth": 0.102243
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.27489,
+      "ci_low": -0.365381,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 4 PTM",
+      "prediction": -0.045245,
+      "sign_correct": false,
+      "truth": 0.021026
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.202705,
+      "ci_low": -0.437566,
+      "experiment_id": "PSA59TP",
+      "pair": "3 PTM vs. 5 PTM",
+      "prediction": -0.11743,
+      "sign_correct": true,
+      "truth": -0.013368
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.229301,
+      "ci_low": -0.41097,
+      "experiment_id": "PSA59TP",
+      "pair": "4 PTM vs. 5 PTM",
+      "prediction": -0.090834,
+      "sign_correct": true,
+      "truth": -0.034394
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.351382,
+      "ci_low": -0.288889,
+      "experiment_id": "PSA59TP",
+      "pair": "No Choice vs. Choice",
+      "prediction": 0.031246,
+      "sign_correct": true,
+      "truth": 0.047013
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.283144,
+      "ci_low": -0.357127,
+      "experiment_id": "PSAGF4",
+      "pair": "No Feedback vs. Common Wrong Answer Feedback",
+      "prediction": -0.036992,
+      "sign_correct": true,
+      "truth": -0.008534
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.26,
+      "ci_low": -0.380271,
+      "experiment_id": "PSAH9CV",
+      "pair": "Non-Motivational vs. Motivational",
+      "prediction": -0.060136,
+      "sign_correct": true,
+      "truth": -0.016153
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.380161,
+      "ci_low": -0.26011,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Hint",
+      "prediction": 0.060026,
+      "sign_correct": true,
+      "truth": 0.224786
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.419077,
+      "ci_low": -0.221194,
+      "experiment_id": "PSASRKH",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": 0.098942,
+      "sign_correct": true,
+      "truth": 0.589868
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.409478,
+      "ci_low": -0.230793,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": 0.089342,
+      "sign_correct": 0.0,
+      "truth": -0.006065
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.48098,
+      "ci_low": -0.159291,
+      "experiment_id": "PSATNB2",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": 0.160845,
+      "sign_correct": true,
+      "truth": 0.319824
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.472829,
+      "ci_low": -0.167442,
+      "experiment_id": "PSATNB2",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": 0.152694,
+      "sign_correct": true,
+      "truth": 0.325889
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.53915,
+      "ci_low": -0.101121,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Example",
+      "prediction": 0.219014,
+      "sign_correct": true,
+      "truth": 0.307094
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.381852,
+      "ci_low": -0.258419,
+      "experiment_id": "PSAU6Y4",
+      "pair": "Answer Only vs. Hint",
+      "prediction": 0.061716,
+      "sign_correct": true,
+      "truth": 0.115916
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.379114,
+      "ci_low": -0.261157,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Hint",
+      "prediction": 0.058979,
+      "sign_correct": true,
+      "truth": 0.289241
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.417568,
+      "ci_low": -0.222703,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Scaffolding",
+      "prediction": 0.097433,
+      "sign_correct": true,
+      "truth": 0.393571
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.489986,
+      "ci_low": -0.150285,
+      "experiment_id": "PSAU88D",
+      "pair": "Answer Only vs. Video Scaffolding",
+      "prediction": 0.16985,
+      "sign_correct": true,
+      "truth": 0.283161
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.480826,
+      "ci_low": -0.159445,
+      "experiment_id": "PSAU88D",
+      "pair": "Scaffolding vs. Video Scaffolding",
+      "prediction": 0.160691,
+      "sign_correct": 0.0,
+      "truth": -0.110411
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.532347,
+      "ci_low": -0.107924,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Example",
+      "prediction": 0.212211,
+      "sign_correct": true,
+      "truth": 0.124908
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.375795,
+      "ci_low": -0.264476,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Hint",
+      "prediction": 0.05566,
+      "sign_correct": true,
+      "truth": 0.104675
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.604123,
+      "ci_low": -0.036148,
+      "experiment_id": "PSAUK57",
+      "pair": "Answer Only vs. Video Example",
+      "prediction": 0.283988,
+      "sign_correct": true,
+      "truth": 0.249871
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.59632,
+      "ci_low": -0.043951,
+      "experiment_id": "PSAUK57",
+      "pair": "Example vs. Video Example",
+      "prediction": 0.276185,
+      "sign_correct": true,
+      "truth": 0.124963
+    },
+    {
+      "abstain": 0.0,
+      "ci_high": 0.359992,
+      "ci_low": -0.280279,
+      "experiment_id": "PSAUTWU",
+      "pair": "No Choice vs. Choice",
+      "prediction": 0.039856,
+      "sign_correct": 0.0,
+      "truth": -0.015494
+    }
+  ]
+}

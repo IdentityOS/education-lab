@@ -1,0 +1,6 @@
+# Optional dependencies for the workbench's external integrations.
+# The workbench core and IEL-009/010/011 use only numpy and scipy.
+numpy>=2.0
+scipy>=1.11
+pandas>=2.0
+pyBKT>=1.5.0

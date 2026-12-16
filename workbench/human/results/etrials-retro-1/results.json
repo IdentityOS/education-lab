@@ -1,0 +1,252 @@
+{
+  "benchmark_id": "etrials-retrospective-v1",
+  "claim_scope": "Retrospective benchmarking on public historical randomized experiments. Not prospective validation, not classroom effectiveness, not causal identification beyond the original experiments, and not evidence that any IEL decision procedure works for children.",
+  "data_hashes": {
+    "experiment_conditions.csv": {
+      "bytes": 7685,
+      "sha256": "53b61f1373e2084aa66ae9e8c605e51c1ec6793915b84cf41664a3b688e5cd47"
+    },
+    "experiment_descriptions.csv": {
+      "bytes": 7135,
+      "sha256": "9812707113e07e15e2a7b5a72aa7977a6558fe770166be27eb68a74ac71c5c07"
+    },
+    "license.txt": {
+      "bytes": 1925,
+      "sha256": "a96e80989329c5fa4045541ffea68df4b3279e39235fac491d553289b49902b4"
+    },
+    "processed_experiment_data.csv": {
+      "bytes": 20286372,
+      "sha256": "1b56be212c48d3345d231ac1e7f70ffa86d8dedca68883728618119a3c1169be"
+    }
+  },
+  "dataset": {
+    "doi": "10.17605/OSF.IO/59SHV",
+    "license_terms": "ASSISTments Data Terms of Use, effective 2020-10-30: cite; no commercial use; publish all outcomes; no re-identification; no redistribution. Raw records are not committed.",
+    "name": "E-TRIALS / ASSISTments public OSF node",
+    "osf": "https://osf.io/59shv/"
+  },
+  "decision": {
+    "best_baseline": "pair_label_mean",
+    "best_baseline_point": 0.42857142857142855,
+    "methods_clearing_rule": [
+      "ridge_metadata"
+    ],
+    "note": "Post-hoc reading of a prespecified rule on one small test set. It is not external validation and does not establish transportability.",
+    "rule": "No method is declared successful unless its material sign accuracy lower bound exceeds the best baseline's point estimate. A negative or inconclusive result is a valid outcome."
+  },
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "pyBKT": "unknown",
+    "python": "3.12.3",
+    "scipy": "1.17.0",
+    "sklearn": null
+  },
+  "evidence_class": "A",
+  "fit_info": {
+    "global_ci": [
+      -0.07349749620298775,
+      0.03053535532339322
+    ],
+    "global_mean": -0.022512030951738964,
+    "majority_sign": -1,
+    "n_tokens": 22,
+    "ridge_sd": 0.1633344306320662,
+    "tau2": 0.0021641279277715055
+  },
+  "limitations": [
+    "Retrospective public archive; outcomes have been public since 2021.",
+    "The analyst inspected aggregate effects during feasibility before freezing the protocol.",
+    "Statistical baselines do not memorize records, but the design is class A, not prospective.",
+    "Some experiments contribute multiple contrasts; the split is by experiment, but contrasts within an experiment are not independent.",
+    "Normalized student learning is used as distributed; the analysis does not re-derive or validate it.",
+    "No causal identification beyond the original randomized experiments; no classroom or transportability claim."
+  ],
+  "methods": {
+    "global_mean": {
+      "abstention_rate": 0.0,
+      "calibration_slope": null,
+      "clears_prespecified_rule": false,
+      "interval_coverage_95": 0.4074074074074074,
+      "mae_cluster_bootstrap_95": [
+        0.08191583275937982,
+        0.22407511376536712
+      ],
+      "mae_effect": 0.15820986904103704,
+      "n_material": 21,
+      "n_test": 27,
+      "rmse_effect": 0.2224470112770253,
+      "sign_accuracy_all": 0.37037037037037035,
+      "sign_accuracy_decided": 0.37037037037037035,
+      "sign_accuracy_material": 0.23809523809523808,
+      "sign_accuracy_material_wilson": [
+        0.10627856389112261,
+        0.45091581972345923
+      ]
+    },
+    "majority_sign": {
+      "abstention_rate": 0.0,
+      "calibration_slope": null,
+      "clears_prespecified_rule": false,
+      "interval_coverage_95": 0.0,
+      "mae_cluster_bootstrap_95": [
+        0.16610073189062458,
+        0.31400028556017906
+      ],
+      "mae_effect": 0.24818076972098188,
+      "n_material": 21,
+      "n_test": 27,
+      "rmse_effect": 0.30087225852451416,
+      "sign_accuracy_all": 0.37037037037037035,
+      "sign_accuracy_decided": 0.37037037037037035,
+      "sign_accuracy_material": 0.23809523809523808,
+      "sign_accuracy_material_wilson": [
+        0.10627856389112261,
+        0.45091581972345923
+      ]
+    },
+    "pair_label_mean": {
+      "abstention_rate": 0.07407407407407407,
+      "calibration_slope": 0.448367358439217,
+      "clears_prespecified_rule": false,
+      "interval_coverage_95": 0.25925925925925924,
+      "mae_cluster_bootstrap_95": [
+        0.0817745750747753,
+        0.21883589074369392
+      ],
+      "mae_effect": 0.15443818089163416,
+      "n_material": 21,
+      "n_test": 27,
+      "rmse_effect": 0.20566587096340463,
+      "sign_accuracy_all": 0.4444444444444444,
+      "sign_accuracy_decided": 0.48,
+      "sign_accuracy_material": 0.42857142857142855,
+      "sign_accuracy_material_wilson": [
+        0.24469699486521043,
+        0.6345378370296754
+      ]
+    },
+    "pair_label_shrink": {
+      "abstention_rate": 0.37037037037037035,
+      "calibration_slope": 2.0638390965465425,
+      "clears_prespecified_rule": false,
+      "interval_coverage_95": 0.8518518518518519,
+      "mae_cluster_bootstrap_95": [
+        0.07927903044299603,
+        0.22439255697964458
+      ],
+      "mae_effect": 0.15422020130727243,
+      "n_material": 21,
+      "n_test": 27,
+      "rmse_effect": 0.21738632206747632,
+      "sign_accuracy_all": 0.25925925925925924,
+      "sign_accuracy_decided": 0.4117647058823529,
+      "sign_accuracy_material": 0.19047619047619047,
+      "sign_accuracy_material_wilson": [
+        0.07667440615177301,
+        0.40000986539273287
+      ]
+    },
+    "ridge_metadata": {
+      "abstention_rate": 0.03703703703703709,
+      "calibration_slope": 0.8278091708468299,
+      "clears_prespecified_rule": true,
+      "interval_coverage_95": 0.9629629629629629,
+      "mae_cluster_bootstrap_95": [
+        0.0627106071544903,
+        0.16699232852424548
+      ],
+      "mae_effect": 0.11461222598624073,
+      "n_material": 21,
+      "n_test": 27,
+      "rmse_effect": 0.1548868024389677,
+      "sign_accuracy_all": 0.7407407407407407,
+      "sign_accuracy_decided": 0.7692307692307693,
+      "sign_accuracy_material": 0.8095238095238095,
+      "sign_accuracy_material_wilson": [
+        0.599990134607267,
+        0.9233255938482269
+      ]
+    }
+  },
+  "n_contrasts": 73,
+  "n_experiments": 44,
+  "n_test_contrasts": 27,
+  "n_train_contrasts": 46,
+  "protocol_sha256": "9f1debf54f479ed55c068373ab5a0a8ada551b1a24f5418eecec6ae34ad24909",
+  "split": {
+    "seed": "iel-workbench-v1",
+    "test_experiments": [
+      "PSA25TA",
+      "PSA2KMQ",
+      "PSA2KNP",
+      "PSA2KNR",
+      "PSA55VC",
+      "PSA59TP",
+      "PSAGF4",
+      "PSAH9CV",
+      "PSASRKH",
+      "PSATNB2",
+      "PSAU6Y4",
+      "PSAU88D",
+      "PSAUK57",
+      "PSAUTWU"
+    ],
+    "train_experiments": [
+      "PSA29FC",
+      "PSA2KMP",
+      "PSA2KNM",
+      "PSA2KPV",
+      "PSA2KQB",
+      "PSA52JK",
+      "PSA59TQ",
+      "PSA59VC",
+      "PSA7GUA",
+      "PSA98J7",
+      "PSA9XWV",
+      "PSAHQV",
+      "PSAKUSU",
+      "PSAR5JG",
+      "PSAR9Y9",
+      "PSARZX2",
+      "PSASA4B",
+      "PSASDZY",
+      "PSATNCQ",
+      "PSATZEJ",
+      "PSAU4JD",
+      "PSAU85Y",
+      "PSAUKPM",
+      "PSAUTWT",
+      "PSAUUKY",
+      "PSAV89B",
+      "PSAVTMK",
+      "PSAWHF4",
+      "PSAWU6Z",
+      "PSAZGQM"
+    ]
+  },
+  "threshold_sensitivity": {
+    "0.01": {
+      "global_mean": 0.32,
+      "majority_sign": 0.32,
+      "pair_label_mean": 0.44,
+      "pair_label_shrink": 0.24,
+      "ridge_metadata": 0.76
+    },
+    "0.02": {
+      "global_mean": 0.23809523809523808,
+      "majority_sign": 0.23809523809523808,
+      "pair_label_mean": 0.42857142857142855,
+      "pair_label_shrink": 0.19047619047619047,
+      "ridge_metadata": 0.8095238095238095
+    },
+    "0.05": {
+      "global_mean": 0.17647058823529413,
+      "majority_sign": 0.17647058823529413,
+      "pair_label_mean": 0.4117647058823529,
+      "pair_label_shrink": 0.17647058823529413,
+      "ridge_metadata": 0.8823529411764706
+    }
+  }
+}

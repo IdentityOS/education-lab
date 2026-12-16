@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "research/**"
+      - "integration/**"
   pull_request:
 
 permissions:
@@ -27,16 +28,34 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then
+          if [ -f workbench/requirements-optional.txt ]; then
+            python -m pip install -r workbench/requirements-optional.txt
+          elif [ -f requirements.txt ]; then
             python -m pip install -r requirements.txt
           else
-            echo "No requirements.txt on this ref; skipping dependency install."
+            echo "No dependency file on this ref; skipping dependency install."
           fi
 
-      - name: Run unit tests
+      - name: Run workbench tests
         run: |
-          if git ls-files -- '*.py' | grep -qE '(^|/)test[^/]*\.py$'; then
-            python -m unittest discover -v
+          if [ -d tests ]; then
+            python -m unittest discover -s tests -v
           else
-            echo "No Python tests present on this ref; skipping."
+            echo "No tests/ directory on this ref; skipping."
+          fi
+
+      - name: Run nested experiment tests
+        run: |
+          # `unittest discover` from the repository root does not recurse into
+          # non-package directories, so each experiment is listed explicitly.
+          found=0
+          for d in research/*/; do
+            if compgen -G "${d}test_*.py" > /dev/null; then
+              echo "== ${d}"
+              ( cd "$d" && python -m unittest discover -v )
+              found=1
+            fi
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No nested tests present on this ref."
           fi
