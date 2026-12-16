@@ -283,3 +283,7 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 ## SB02 | 2026-12-16
 
 [External evidence and profile replication](../research/sb02/README.md). Learner-matched prior performance improved recall estimates modestly in two disjoint panels on one platform. Spacing forecasts remained sensitive to clock choice. Generation versus reading is unsupported. Retain the research freeze.
+
+## SB03 | 2026-12-16
+
+[Action measurement and specialist memory comparison](../research/sb03/README.md). All 45 prior gaps have comparison contracts, three with matched observations including one proxy. FSRS improved over the frozen mapping but lost to empirical baselines. No general provider portability or human cognitive simulation claim.
