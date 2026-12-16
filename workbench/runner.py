@@ -1,0 +1,271 @@
+"""Execute a frozen workbench configuration and record provenance."""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import config as configlib
+from . import registry
+from .util import (
+    canonical_json,
+    git_commit,
+    git_dirty,
+    package_versions,
+    read_json,
+    run_command,
+    sha256_file,
+    write_json,
+)
+
+REPO = Path(__file__).resolve().parents[1]
+RUNS = REPO / "runs"
+
+
+def _utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
+def _stage(src: Path, dst: Path, names: list[str]) -> None:
+    dst.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        path = src / name
+        if path.exists():
+            shutil.copy2(path, dst / name)
+
+
+def _canonical_without_elapsed(path: Path) -> str:
+    data = read_json(path)
+    data.pop("elapsed", None)
+    return __import__("hashlib").sha256(canonical_json(data).encode()).hexdigest()
+
+
+def _run_009(run_dir: Path, work: Path, log: list) -> dict:
+    _stage(REPO / "research" / "iel009", work, ["policy_recovery.py", "test_policy_recovery.py"])
+    tests = run_command([sys.executable, "-m", "unittest", "-v", "test_policy_recovery.py"], work, timeout=120)
+    log.append(tests)
+    if tests["returncode"] != 0:
+        return {"status": "failed", "stage": "tests", "detail": tests["stderr"][-2000:]}
+    frozen = work / "frozen.new.json"
+    scored = work / "scored.new.json"
+    pred = run_command([sys.executable, "policy_recovery.py", "predict", str(frozen)], work, timeout=300,
+                       env={"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})
+    log.append(pred)
+    if pred["returncode"] != 0:
+        return {"status": "failed", "stage": "predict", "detail": pred["stderr"][-2000:]}
+    digest = sha256_file(frozen)
+    score = run_command(
+        [sys.executable, "policy_recovery.py", "score", str(frozen), "--expected-sha", digest, "--out", str(scored)],
+        work, timeout=120, env={"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
+    )
+    log.append(score)
+    if score["returncode"] != 0:
+        return {"status": "failed", "stage": "score", "detail": score["stderr"][-2000:]}
+    new = read_json(scored)
+    archived = read_json(REPO / "research" / "iel009" / "scored.json")
+    agreement = {k: bool(new["gates"].get(k) == archived["gates"].get(k)) for k in archived["gates"]}
+    out = run_dir / "results.json"
+    write_json(out, {"frozen_sha256": digest, "scored": new, "archived_gates": archived["gates"],
+                     "gate_agreement": agreement, "all_gates_agree": all(agreement.values())})
+    return {"status": "completed" if all(agreement.values()) else "disagreement", "gates": new["gates"],
+            "frozen_sha256": digest, "gate_agreement": agreement}
+
+
+def _run_010(run_dir: Path, work: Path, log: list) -> dict:
+    _stage(REPO / "research" / "iel010", work, ["discovery.py", "confirm.py", "test_discovery.py"])
+    env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+    tests = run_command([sys.executable, "-m", "unittest", "-v", "test_discovery.py"], work, env=env, timeout=120)
+    log.append(tests)
+    disc = run_command([sys.executable, "discovery.py"], work, env=env, timeout=300)
+    log.append(disc)
+    if disc["returncode"] != 0:
+        return {"status": "failed", "stage": "discovery", "detail": disc["stderr"][-2000:]}
+    conf = run_command([sys.executable, "confirm.py"], work, env=env, timeout=300)
+    log.append(conf)
+    if conf["returncode"] != 0:
+        return {"status": "failed", "stage": "confirmation", "detail": conf["stderr"][-2000:]}
+    discovery = read_json(work / "results.json")
+    confirmation = read_json(work / "confirmation.json")
+    summary = {
+        "discovery_gates": discovery["gates"],
+        "confirmation": {bank: {"gates": confirmation[bank]["gates"], "best": confirmation[bank]["best_qualifying"],
+                                "savings": confirmation[bank]["savings"]} for bank in ("H", "L")},
+    }
+    (run_dir / "results.json").write_text(canonical_json(summary), encoding="utf-8")
+    for name in ("results.json", "confirmation.json"):
+        shutil.copy2(work / name, run_dir / ("discovery-" + name if name == "results.json" else name))
+    return {"status": "completed", **summary}
+
+
+def _run_011(run_dir: Path, work: Path, log: list) -> dict:
+    stage = work / "repo" / "research" / "iel011"
+    docs = work / "repo" / "docs" / "research"
+    stage.mkdir(parents=True)
+    docs.mkdir(parents=True)
+    _stage(REPO / "research" / "iel011", stage,
+           ["core.py", "scenarios.py", "runner.py", "confirm.py", "test_core.py", "PROTOCOL.sha256"])
+    shutil.copy2(REPO / "docs" / "research" / "IEL-011-PROTOCOL.md", docs / "IEL-011-PROTOCOL.md")
+    env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+    tests = run_command([sys.executable, "-m", "unittest", "-v", "test_core.py"], stage, env=env, timeout=120)
+    log.append(tests)
+    if tests["returncode"] != 0:
+        return {"status": "failed", "stage": "tests", "detail": tests["stderr"][-2000:]}
+    run = run_command([sys.executable, "confirm.py"], stage, env=env, timeout=600)
+    log.append(run)
+    if run["returncode"] != 0:
+        return {"status": "failed", "stage": "confirmation", "detail": run["stderr"][-2000:]}
+    produced = stage / "results.json"
+    shutil.copy2(produced, run_dir / "results.json")
+    canonical = _canonical_without_elapsed(produced)
+    committed = REPO / "research" / "iel011" / "results.json"
+    committed_canonical = _canonical_without_elapsed(committed)
+    data = read_json(produced)
+    return {
+        "status": "completed" if canonical == committed_canonical else "canonical_disagreement",
+        "gates": data["gates"],
+        "canonical_sha256": canonical,
+        "committed_canonical_sha256": committed_canonical,
+    }
+
+
+def _run_human(run_dir: Path, cfg: dict, log: list) -> dict:
+    from .human.etrials import run_benchmark
+
+    data_dir = cfg.get("parameters", {}).get("data_dir") or os.environ.get("ETRIALS_DATA_DIR")
+    if not data_dir:
+        return {"status": "blocked", "reason": "set parameters.data_dir or ETRIALS_DATA_DIR to the E-TRIALS download directory"}
+    results = run_benchmark(Path(data_dir), run_dir)
+    return {"status": "completed", "benchmark": results["benchmark_id"], "evidence_class": results["evidence_class"],
+            "methods": {k: v["sign_accuracy_material"] for k, v in results["methods"].items()}}
+
+
+def _run_external(experiment_id: str, run_dir: Path, log: list) -> dict:
+    script = REPO / "scripts" / "reproduce_historical.sh"
+    if not script.exists():
+        return {"status": "blocked", "reason": "historical reproduction script not present"}
+    result = run_command(["bash", str(script), experiment_id], REPO, timeout=1800)
+    log.append(result)
+    if result["returncode"] != 0:
+        return {"status": "blocked_or_failed", "returncode": result["returncode"],
+                "detail": (result["stderr"] or result["stdout"])[-3000:]}
+    (run_dir / "historical.log").write_text(result["stdout"] + "\n" + result["stderr"], encoding="utf-8")
+    return {"status": "completed", "returncode": 0, "detail": result["stdout"][-3000:]}
+
+
+def run_experiment(
+    experiment_id: str,
+    config_path: Path | str | None = None,
+    out_dir: Path | str | None = None,
+    execute: bool = True,
+    data_dir: Path | str | None = None,
+) -> dict:
+    exp = registry.get(experiment_id)
+    cfg = configlib.load(config_path) if config_path else configlib.default_config(
+        experiment_id, "human" if experiment_id.startswith("ETRIALS") else "synthetic"
+    )
+    if data_dir:
+        cfg.setdefault("parameters", {})["data_dir"] = str(data_dir)
+    run_dir = Path(out_dir) if out_dir else RUNS / f"{_utc()}-{experiment_id}"
+    if run_dir.exists():
+        raise FileExistsError(f"run directory exists: {run_dir}")
+    run_dir.mkdir(parents=True)
+    frozen, digest = configlib.freeze(cfg, run_dir)
+    work = run_dir / "work"
+    work.mkdir()
+    log = []
+    started = datetime.now(timezone.utc).isoformat()
+    if execute:
+        try:
+            if experiment_id == "IEL-009":
+                outcome = _run_009(run_dir, work, log)
+            elif experiment_id == "IEL-010":
+                outcome = _run_010(run_dir, work, log)
+            elif experiment_id == "IEL-011":
+                outcome = _run_011(run_dir, work, log)
+            elif experiment_id == "ETRIALS-RETRO-1":
+                outcome = _run_human(run_dir, frozen, log)
+            elif exp["reproducibility"]["tier"].startswith("R1"):
+                outcome = _run_external(experiment_id, run_dir, log)
+            else:
+                outcome = {"status": "blocked", "reason": exp["results"]["limitations"]}
+        except KeyboardInterrupt:
+            outcome = {"status": "interrupted", "reason": "execution was interrupted; partial outputs are hashed but are not a completed run"}
+    else:
+        outcome = {"status": "frozen_only", "reason": "--no-execute requested"}
+    finished = datetime.now(timezone.utc).isoformat()
+    manifest = {
+        "run_id": run_dir.name,
+        "experiment_id": experiment_id,
+        "status": outcome.get("status"),
+        "started_at": started,
+        "finished_at": finished,
+        "config_sha256": digest,
+        "evidence_class": exp["evidence_class"],
+        "protocol": exp["protocol"],
+        "registry_entry_sha256": __import__("hashlib").sha256(canonical_json(exp).encode()).hexdigest(),
+        "git_commit": git_commit(REPO),
+        "git_dirty": git_dirty(REPO),
+        "environment": package_versions(),
+        "execution": exp["execution"],
+        "outcome": outcome,
+        "command_log": log,
+        "outputs": {},
+        "limitations": exp["results"]["limitations"],
+    }
+    # Hash every artifact except the manifest itself.
+    for path in sorted(run_dir.rglob("*")):
+        if path.is_file() and path.name != "manifest.json":
+            manifest["outputs"][str(path.relative_to(run_dir))] = sha256_file(path)
+    write_json(run_dir / "manifest.json", manifest)
+    (run_dir / "report.md").write_text(_report(exp, frozen, manifest), encoding="utf-8")
+    return {"run_dir": str(run_dir), "manifest": manifest, "config": frozen}
+
+
+def _report(exp, cfg, manifest) -> str:
+    lines = [
+        f"# Workbench run: {exp['id']} — {exp['title']}",
+        "",
+        f"- Status: **{manifest['status']}**",
+        f"- Evidence class: {manifest['evidence_class']}",
+        f"- Config SHA-256: `{manifest['config_sha256']}`",
+        f"- Git commit: `{manifest['git_commit']}`" + (" (dirty)" if manifest["git_dirty"] else ""),
+        f"- Run directory: `{manifest['run_id']}`",
+        "",
+        "## Question",
+        "",
+        exp["question"],
+        "",
+        "## Hypothesis",
+        "",
+        exp["hypothesis"],
+        "",
+        "## Execution",
+        "",
+        f"```sh\n{exp['execution']['command']}\n```",
+        "",
+        f"Expected runtime (registry): {exp['execution']['expected_runtime_sec']} s",
+        "",
+        "## Outcome",
+        "",
+        "```json",
+        json.dumps(manifest["outcome"], indent=2, sort_keys=True)[:8000],
+        "```",
+        "",
+        "## Limitations",
+        "",
+    ]
+    lines += [f"- {x}" for x in exp["results"]["limitations"].split("; ")]
+    lines += [
+        "",
+        "## Reproduction",
+        "",
+        "```sh",
+        f"python -m workbench reproduce --experiment {exp['id']} --out <new-directory>",
+        "```",
+        "",
+        "A completed run is evidence of execution and agreement with the recorded artifacts; it is not external independent reproduction or human validation.",
+    ]
+    return "\n".join(lines) + "\n"

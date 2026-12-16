@@ -1,0 +1,541 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-15",
+  "repository": "https://github.com/IdentityOS/education-lab",
+  "notes": "Unified registry. 'verified_reproducible' means this repository has code, committed or regenerated artifacts, and a documented command that an independent person can run without restricted data. It is not external independent reproduction.",
+  "experiments": [
+    {
+      "id": "IEL-001",
+      "title": "Retained versus reset learner state",
+      "question": "Does retaining a trained synthetic learner checkpoint improve strict independent problem completion compared with a full reset?",
+      "hypothesis": "A retained checkpoint preserves a small partial capability that a full reset removes.",
+      "dataset": {
+        "name": "Synthetic TutorGym fraction tasks",
+        "license": "Repository code licenses; no human data",
+        "provenance": "Generated in-repo; pinned TutorGym source",
+        "restricted": false
+      },
+      "dependencies": [
+        "Python 3.11",
+        "pinned TutorGym 772f5cd",
+        "Apprentice Learner AL_Core/AL_Train",
+        "IdentityOS 91ae328",
+        "numpy 1.26.4",
+        "scipy 1.17.1",
+        "scikit-learn 1.9.1"
+      ],
+      "evidence_class": "synthetic ablation",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/blob/research/experiment-001-retained-state/docs/IEL-001-RETENTION-PROTOCOL.md",
+        "revision": "protocol committed before execution"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-001",
+        "cwd": ".",
+        "expected_runtime_sec": 900,
+        "artifacts": [
+          "aggregate JSON"
+        ]
+      },
+      "acceptance": "Matched checkpoint equality, reset equals initial state, retained versus reset strict solve counts, no positive threshold required.",
+      "results": {
+        "status": "not reproduced in workbench v1",
+        "headline": "Retained 0/9 strict solves, 3 correct math steps; reset 0/9, 0 steps; never-trained 0/9, 0 steps.",
+        "limitations": "External pinned TutorGym/AL setup was not executed in this cycle; results are from archived CI and are not independently reproduced here."
+      },
+      "reproducibility": {
+        "tier": "R1-candidate",
+        "verified_reproducible": false,
+        "source_branch": "research/experiment-001-retained-state",
+        "source_commit": "a293b39",
+        "notes": "Requires pinned external repositories and a Python 3.11 native environment."
+      }
+    },
+    {
+      "id": "IEL-002",
+      "title": "Population learning-curve fidelity",
+      "question": "Can item-difficulty and history-conditioned models reproduce held-out human learning curves?",
+      "hypothesis": "History-conditioned generation captures the direction of human gain better than item difficulty alone.",
+      "dataset": {
+        "name": "ASSISTments 2009-2010 Skill Builder",
+        "license": "ASSISTments terms: noncommercial, no redistribution",
+        "provenance": "Restricted/authorized local file; SHA-256 f22e3fb7...",
+        "restricted": true
+      },
+      "dependencies": [
+        "Python",
+        "numpy",
+        "pandas 2.2.3",
+        "scikit-learn 1.8.0"
+      ],
+      "evidence_class": "human retrospective conditional fidelity",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/blob/research/iel-002-003-fidelity-interventions/docs/IEL-002-003-REPORT.md",
+        "revision": "exploratory, 2026-12-09"
+      },
+      "execution": {
+        "command": "python research/fidelity.py /private/skill_builder_data.csv /private/iel002.json",
+        "cwd": ".",
+        "expected_runtime_sec": 300,
+        "artifacts": [
+          "private aggregate JSON only"
+        ]
+      },
+      "acceptance": "Reported held-out curve MAE, human/model gain, and next-response correctness; no causal learning-rate claim.",
+      "results": {
+        "status": "not reproducible without restricted data",
+        "headline": "History gain 14.79 pp vs human 18.97 pp (learner holdout); 13.06 vs 16.29 pp (school holdout).",
+        "limitations": "Requires restricted ASSISTments data that cannot be redistributed; conditional historical fidelity, not independent prediction; selected balanced sequences; schedule encodes human stopping."
+      },
+      "reproducibility": {
+        "tier": "R2",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-002-003-fidelity-interventions",
+        "source_commit": "52084c4",
+        "notes": "Requires authorized ASSISTments data; raw data and fitted parameters must not be committed."
+      }
+    },
+    {
+      "id": "IEL-003",
+      "title": "Paired intervention contract and synthetic pilot",
+      "question": "Can a generic Design + Adapter contract execute matched intervention arms with a shared assessment?",
+      "hypothesis": "The contract can run a dose contrast and a same-arm negative control without mutating initial state.",
+      "dataset": {
+        "name": "Synthetic TutorGym fraction tasks",
+        "license": "Repository code licenses; no human data",
+        "provenance": "Generated in-repo; pinned TutorGym source",
+        "restricted": false
+      },
+      "dependencies": [
+        "Python 3.11",
+        "pinned TutorGym",
+        "Apprentice Learner",
+        "numpy",
+        "scipy"
+      ],
+      "evidence_class": "synthetic intervention pilot",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/blob/research/iel-002-003-fidelity-interventions/docs/IEL-002-003-REPORT.md",
+        "revision": "exploratory, 2026-12-09"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-003",
+        "cwd": ".",
+        "expected_runtime_sec": 900,
+        "artifacts": [
+          "aggregate JSON"
+        ]
+      },
+      "acceptance": "Matched-state, initial-state integrity, assessment immutability, same-arm checkpoint equality; no human effect claim.",
+      "results": {
+        "status": "not reproduced in workbench v1",
+        "headline": "Three-versus-six practice contrast 0/9 vs 0/9; same-arm control passed. Endpoint at floor.",
+        "limitations": "External native setup not run in this cycle; establishes execution, not sensitivity to real intervention effects."
+      },
+      "reproducibility": {
+        "tier": "R1-candidate",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-002-003-fidelity-interventions",
+        "source_commit": "52084c4",
+        "notes": "Requires pinned external repositories and a Python 3.11 native environment."
+      }
+    },
+    {
+      "id": "IEL-004",
+      "title": "Individual dynamics",
+      "question": "Do individual learner dynamics add explanatory value beyond pooled curves?",
+      "hypothesis": "Individual variation is substantial and pooled models hide it.",
+      "dataset": {
+        "name": "ASSISTments / restricted learner records",
+        "license": "ASSISTments terms",
+        "provenance": "Restricted local data",
+        "restricted": true
+      },
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn"
+      ],
+      "evidence_class": "human retrospective",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/tree/research/iel-004-individual-dynamics",
+        "revision": "branch experiment"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-004",
+        "cwd": ".",
+        "expected_runtime_sec": 300,
+        "artifacts": [
+          "private aggregate JSON"
+        ]
+      },
+      "acceptance": "Reported individual-dynamics comparison with uncertainty; no causal claim.",
+      "results": {
+        "status": "not reproducible without restricted data",
+        "headline": "See branch report.",
+        "limitations": "Requires restricted ASSISTments data that cannot be redistributed; no public artifact."
+      },
+      "reproducibility": {
+        "tier": "R2",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-004-individual-dynamics",
+        "source_commit": "a8ea612",
+        "notes": "No restricted records in this registry."
+      }
+    },
+    {
+      "id": "IEL-005",
+      "title": "Ablation and knowledge acquisition",
+      "question": "Which model components are necessary for knowledge-acquisition fidelity?",
+      "hypothesis": "Removing acquisition structure degrades fidelity.",
+      "dataset": {
+        "name": "ASSISTments / restricted learner records",
+        "license": "ASSISTments terms",
+        "provenance": "Restricted local data",
+        "restricted": true
+      },
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn"
+      ],
+      "evidence_class": "human retrospective",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/tree/research/iel-005-knowledge-acquisition",
+        "revision": "branch experiment"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-005",
+        "cwd": ".",
+        "expected_runtime_sec": 300,
+        "artifacts": [
+          "private aggregate JSON"
+        ]
+      },
+      "acceptance": "Ablation comparison with uncertainty; no causal claim.",
+      "results": {
+        "status": "not reproducible without restricted data",
+        "headline": "See branch report.",
+        "limitations": "Requires restricted data; no public artifact."
+      },
+      "reproducibility": {
+        "tier": "R2",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-005-knowledge-acquisition",
+        "source_commit": "9bf40d4",
+        "notes": "No restricted records in this registry."
+      }
+    },
+    {
+      "id": "IEL-006",
+      "title": "Selection bias and bounded influence",
+      "question": "How much can outcome-dependent selection bias learning estimates?",
+      "hypothesis": "Bounded-influence estimators reduce sensitivity to selection.",
+      "dataset": {
+        "name": "ASSISTments / restricted learner records",
+        "license": "ASSISTments terms",
+        "provenance": "Restricted local data",
+        "restricted": true
+      },
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn"
+      ],
+      "evidence_class": "human retrospective",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/tree/research/iel-006-selection-dynamics",
+        "revision": "branch experiment"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-006",
+        "cwd": ".",
+        "expected_runtime_sec": 300,
+        "artifacts": [
+          "private aggregate JSON"
+        ]
+      },
+      "acceptance": "Selection diagnostic and bounded estimator comparison; no causal claim.",
+      "results": {
+        "status": "not reproducible without restricted data",
+        "headline": "See branch report.",
+        "limitations": "Requires restricted data; no public artifact."
+      },
+      "reproducibility": {
+        "tier": "R2",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-006-selection-dynamics",
+        "source_commit": "f9352a6",
+        "notes": "No restricted records in this registry."
+      }
+    },
+    {
+      "id": "IEL-007",
+      "title": "Response-driven practice policies",
+      "question": "Do response-driven practice policies change observed learning and selection?",
+      "hypothesis": "Policy choice changes both learning and the observation window.",
+      "dataset": {
+        "name": "ASSISTments / restricted learner records",
+        "license": "ASSISTments terms",
+        "provenance": "Restricted local data",
+        "restricted": true
+      },
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn"
+      ],
+      "evidence_class": "human retrospective",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/tree/research/iel-007-policy-environment",
+        "revision": "branch experiment"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-007",
+        "cwd": ".",
+        "expected_runtime_sec": 300,
+        "artifacts": [
+          "private aggregate JSON"
+        ]
+      },
+      "acceptance": "Policy contrast with observation-window audit; no causal claim.",
+      "results": {
+        "status": "not reproducible without restricted data",
+        "headline": "See branch report.",
+        "limitations": "Requires restricted data; no public artifact."
+      },
+      "reproducibility": {
+        "tier": "R2",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-007-policy-environment",
+        "source_commit": "fad2f81",
+        "notes": "No restricted records in this registry."
+      }
+    },
+    {
+      "id": "IEL-008",
+      "title": "Behavioral interruption and observation censoring",
+      "question": "Can behavioral interruption be separated from observation censoring?",
+      "hypothesis": "Separating the two changes the estimated persistence effect.",
+      "dataset": {
+        "name": "ASSISTments / restricted learner records",
+        "license": "ASSISTments terms",
+        "provenance": "Restricted local data",
+        "restricted": true
+      },
+      "dependencies": [
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn"
+      ],
+      "evidence_class": "human retrospective",
+      "protocol": {
+        "path": "https://github.com/IdentityOS/education-lab/tree/research/iel-008-interruptions",
+        "revision": "branch experiment"
+      },
+      "execution": {
+        "command": "bash scripts/reproduce_historical.sh IEL-008",
+        "cwd": ".",
+        "expected_runtime_sec": 300,
+        "artifacts": [
+          "private aggregate JSON"
+        ]
+      },
+      "acceptance": "Interruption/censoring decomposition with uncertainty; no causal claim.",
+      "results": {
+        "status": "not reproducible without restricted data",
+        "headline": "See branch report.",
+        "limitations": "Requires restricted data; no public artifact."
+      },
+      "reproducibility": {
+        "tier": "R2",
+        "verified_reproducible": false,
+        "source_branch": "research/iel-008-interruptions",
+        "source_commit": "11f8b23",
+        "notes": "No restricted records in this registry."
+      }
+    },
+    {
+      "id": "IEL-009",
+      "title": "Synthetic policy-effect recovery and transport challenge",
+      "question": "Can a fitted acquisition model recover a policy contrast under a changed target prior, and does it transport when the mechanism reverses?",
+      "hypothesis": "A correctly specified full model recovers the positive and null contrasts; a reversed mechanism is a transport failure diagnostic.",
+      "dataset": {
+        "name": "Synthetic latent-state sequences",
+        "license": "Repository code; no human data",
+        "provenance": "Generated in-repo",
+        "restricted": false
+      },
+      "dependencies": [
+        "Python 3.12+",
+        "numpy 2.3.5",
+        "scipy 1.17.0"
+      ],
+      "evidence_class": "synthetic known-truth",
+      "protocol": {
+        "path": "docs/IEL-009-DECISION.md",
+        "revision": "D20; committed before execution"
+      },
+      "execution": {
+        "command": "python -m workbench reproduce --experiment IEL-009",
+        "cwd": ".",
+        "expected_runtime_sec": 30,
+        "artifacts": [
+          "frozen.json",
+          "scored.json",
+          "results.json"
+        ]
+      },
+      "acceptance": "Six prespecified gates: positive effect >= 3 pp; full-model contrast errors <= 1.5 pp in positive/null; null primary <= 1.5 pp; controls worse; same-arm exact; oracle null exact.",
+      "results": {
+        "status": "verified reproducible",
+        "headline": "All six synthetic gates pass; reversed mechanism error 43.05 pp is a transport failure, not a pass.",
+        "limitations": "Synthetic, correctly specified, favorable; no human data; no independent oracle."
+      },
+      "reproducibility": {
+        "tier": "R1",
+        "verified_reproducible": true,
+        "source_branch": "research/iel-009-policy-effect-recovery",
+        "source_commit": "adc3acf",
+        "notes": "Code integrated unchanged; tests and frozen/scored artifacts present."
+      }
+    },
+    {
+      "id": "IEL-010",
+      "title": "Instructional experiment discovery and nonidentification certificate",
+      "question": "Can a decision-focused design method choose informative experiments, and what cannot be identified from immediate-only data?",
+      "hypothesis": "EVSI-style design selection is accurate and efficient; some immediate-only design pairs are exactly nonidentified.",
+      "dataset": {
+        "name": "Synthetic finite-bank learners",
+        "license": "Repository code; no human data",
+        "provenance": "Generated in-repo",
+        "restricted": false
+      },
+      "dependencies": [
+        "Python 3.12+",
+        "numpy 2.3.5",
+        "scipy 1.17.0"
+      ],
+      "evidence_class": "synthetic known-truth",
+      "protocol": {
+        "path": "docs/IEL-010-CONFIRMATION-PROTOCOL.md",
+        "revision": "D21/D21-B; committed before execution"
+      },
+      "execution": {
+        "command": "python -m workbench reproduce --experiment IEL-010",
+        "cwd": ".",
+        "expected_runtime_sec": 70,
+        "artifacts": [
+          "results.json",
+          "confirmation.json"
+        ]
+      },
+      "acceptance": "Discovery accuracy, efficiency and certificate gates; fresh-bank confirmation accuracy, efficiency, wrong-sign and OOD wrong-sign gates.",
+      "results": {
+        "status": "verified reproducible",
+        "headline": "Discovery accuracy and certificate pass, efficiency fails; H/L confirmation reproduce the reported gate pattern. Sign MI is an exploratory winner, not a prespecified method.",
+        "limitations": "Synthetic; efficiency failure; no human data; raw JSON artifacts are regenerated rather than committed."
+      },
+      "reproducibility": {
+        "tier": "R1",
+        "verified_reproducible": true,
+        "source_branch": "research/iel-010-experiment-discovery",
+        "source_commit": "a00691d",
+        "notes": "Dedicated CI reproduces discovery and confirmation twice."
+      }
+    },
+    {
+      "id": "IEL-011",
+      "title": "Guarded decision-sign confirmation",
+      "question": "Can a contradiction guard restore safety under structural misspecification at acceptable cost?",
+      "hypothesis": "Reserving direct evidence and vetoing contradictions reduces confident wrong signs without excessive learner cost.",
+      "dataset": {
+        "name": "Synthetic finite-bank learners with structural misspecification",
+        "license": "Repository code; no human data",
+        "provenance": "Generated in-repo",
+        "restricted": false
+      },
+      "dependencies": [
+        "Python 3.12+",
+        "numpy 2.3.5",
+        "scipy 1.17.0"
+      ],
+      "evidence_class": "synthetic known-truth",
+      "protocol": {
+        "path": "docs/research/IEL-011-PROTOCOL.md",
+        "revision": "digest 56e76431...; frozen before confirmation"
+      },
+      "execution": {
+        "command": "python -m workbench reproduce --experiment IEL-011",
+        "cwd": ".",
+        "expected_runtime_sec": 90,
+        "artifacts": [
+          "results.json",
+          "report.md"
+        ]
+      },
+      "acceptance": "G1 accuracy >= 95%; G2 wrong sign <= 5% and <= direct + 1 pp; G3 >= 25% savings versus a safe comparator; G4 certificate <= 5%; G5 abstention <= 10%.",
+      "results": {
+        "status": "verified reproducible",
+        "headline": "G1/G4/G5 pass; G2 fails at 11.76%; G3 undefined; S5 missing-as-failure mechanism drives the failure.",
+        "limitations": "Synthetic; S5 is an implementation assumption, not listwise MCAR; no human validation; guard costs 6-7x learners."
+      },
+      "reproducibility": {
+        "tier": "R1",
+        "verified_reproducible": true,
+        "source_branch": "research/iel-011-guarded-decision-design",
+        "source_commit": "838d32f",
+        "notes": "Dedicated CI reproduces twice and checks canonical content hash."
+      }
+    },
+    {
+      "id": "ETRIALS-RETRO-1",
+      "title": "E-TRIALS retrospective human benchmark",
+      "question": "Can metadata-only experiment-level baselines predict the sign and magnitude of randomized instructional contrasts in unseen E-TRIALS experiments?",
+      "hypothesis": "Contrast-label and research-category baselines predict sign better than a no-effect baseline, but calibration and generalization remain limited.",
+      "dataset": {
+        "name": "E-TRIALS / ASSISTments public randomized experiment archive",
+        "license": "ASSISTments Data Terms of Use: cite, noncommercial, publish outcomes, no re-identification, no redistribution",
+        "provenance": "OSF https://osf.io/59shv/, doi:10.17605/OSF.IO/59SHV",
+        "restricted": false
+      },
+      "dependencies": [
+        "Python 3.12+",
+        "numpy (optional, for ridge method)"
+      ],
+      "evidence_class": "A: retrospective human-data benchmarking",
+      "protocol": {
+        "path": "workbench/human/protocol.json",
+        "revision": "frozen 2026-12-15; digest 9f1debf5..."
+      },
+      "execution": {
+        "command": "python -m workbench human --data-dir /path/to/etrials",
+        "cwd": ".",
+        "expected_runtime_sec": 15,
+        "artifacts": [
+          "results.json",
+          "report.md",
+          "per-contrast aggregates"
+        ]
+      },
+      "acceptance": "Prespecified experiment-level split; material sign accuracy, MAE, interval coverage and sensitivity; no prospective or classroom claim.",
+      "results": {
+        "status": "executed; see runs/ for measured result",
+        "headline": "Retrospective benchmark, evidence class A. Results are reported in the run artifact and docs/workbench/HUMAN-BENCHMARK.md.",
+        "limitations": "Public outcomes since 2021; analyst inspected aggregates during feasibility; no prospective validation; no causal claim beyond the original randomized experiments."
+      },
+      "reproducibility": {
+        "tier": "R1",
+        "verified_reproducible": true,
+        "source_branch": "integration/research-workbench-v1",
+        "source_commit": "working tree",
+        "notes": "Raw data is downloaded from OSF and never committed; aggregate results and code are public."
+      }
+    }
+  ]
+}

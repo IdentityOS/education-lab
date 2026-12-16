@@ -31,10 +31,10 @@ some documented progress and three have none or only preparatory work.
 
 | # | Milestone | Official | Strict | Evidence | What would change it |
 |---|---|---|---|---|---|
-| 1 | Reproducible research foundation | **1.0** | **1.0** | Public repository; prospective protocols; decision ledger; protocol digests; dedicated CI; tests; no restricted data in public artifacts. | A failed independent reproduction of the core synthetic results. |
+| 1 | Reproducible research foundation | **1.0** | **1.0** | Public repository; prospective protocols; decision ledger; protocol digests; dedicated CI; tests; workbench with one-command reproduction of IEL-009/010/011; no restricted data in public artifacts. | A failed independent reproduction of the core synthetic results. |
 | 2 | Reliable scientific experiment-design method | **0.5** | **0.5** | IEL-010 and IEL-011 synthetic benchmarks; exact nonidentification certificates; failed safety/efficiency gates. No human test. | A method that passes prespecified accuracy and safety gates on a held-out, independent evaluation. |
 | 3 | Independently held human validation | **0.5** | **0.0** | Validation package, custodian protocol and human-evidence ranking exist. Zero human data, no custodian, no independent validator, no executed validation. | An executed (B) or (C) evaluation with a custodian and frozen predictions. |
-| 4 | Alpha-ready reproducible demonstration | **0.5** | **0.5** | Synthetic demo, offline scorer, demo plan and one-pagers. No Alpha-specific rehearsal, no live test at Alpha, no Alpha data. | A rehearsed, Alpha-specific demonstration that the school has seen and discussed. |
+| 4 | Alpha-ready reproducible demonstration | **0.5** | **0.5** | Executable workbench demo, synthetic experiments, offline scorer, demo plan and one-pagers. No Alpha-specific rehearsal, no live test at Alpha, no Alpha data. | A rehearsed, Alpha-specific demonstration that the school has seen and discussed. |
 | 5 | Confirmed Alpha visit and learning-science discussion | **1.0** | **0.5** | Visit confirmed: 2027-03-04 (Thursday), 10:00 CST, 79 days from 2026-12-15. The discussion has not yet happened. | The visit occurs and a learning-science discussion is recorded. |
 | 6 | Substantive mutually agreed academic collaboration | **0.5** | **0.0** | Four draft proposals; no contact, no agreement, no co-authored work. | A written, mutually agreed collaboration with a named academic partner. |
 | 7 | Rwanda locally co-designed question or partnership | **0.5** | **0.0** | Framework and concept note only; no contact, no co-design, no ethics approval. | A locally led question or partnership agreed with a Rwandan institution. |
@@ -68,6 +68,19 @@ promises from partners.
 | 1 external funding source pursued | 0 | Not met | No funding application or source identified. |
 | 1 independent researcher able to run the tooling | 0 | Not met | No external person has reproduced the tooling. |
 
+Workbench v1 adds the following, without changing any target above:
+
+- **1 retrospective human-data benchmark executed** over 44 externally run
+  experiments (73 unique contrasts; class A). Not an intervention evaluation and
+  not human validation of an IEL method.
+- **1 external learner integration** (`pyBKT` 1.5.0, MIT) executed through the
+  common interface on a synthetic fixture. Not an external researcher
+  reproduction and not a validated model of children.
+- **3/3 synthetic experiments reproducible by one command** (IEL-009/010/011),
+  with config digests, manifests and output hashes.
+- **0 independent human validations**, **0 IEL interventions evaluated with human
+  outcomes**, **0 external researcher reproductions**.
+
 The "10 documented reproducible experiments" target conflates two things:
 documentation and independent reproducibility. The repository has 11 documented
 experiments; only 3 currently meet the reproducibility bar used here. The target
@@ -97,13 +110,18 @@ Reproducibility tiers:
 | IEL-006 | Selection bias and bounded influence | S, H | `research/iel-006-selection-dynamics` branch | R2 | No — restricted data |
 | IEL-007 | Response-driven instructional environment | S, H | `research/iel-007-policy-environment` branch | R2 | No — restricted data |
 | IEL-008 | Behavioral persistence and censoring | S, H | `research/iel-008-interruptions` branch | R2 | No — restricted data |
-| IEL-009 | Policy-effect recovery | S | `research/iel-009-policy-effect-recovery` branch; `frozen.json`, `scored.json`, tests | R1 | Committed artifacts present; not rerun here |
+| IEL-009 | Policy-effect recovery | S | `research/iel009`; `frozen.json`, `scored.json`, tests; workbench `reproduce` | R1 | **Yes** — all six gates reproduced and agree with the archive (2026-12-15) |
 | IEL-010 | Decision-focused experiment discovery | S | PR #35; `research/iel010`; dedicated CI | R1 | **Yes** — gates and headline numbers reproduced |
 | IEL-011 | Guarded decision-sign design | S | PR #37; `research/iel011`; dedicated CI | R1 | **Yes** — every gate value reproduced; canonical content hash identical |
 
+| ETRIALS-RETRO-1 | E-TRIALS retrospective human benchmark | H (A) | `workbench/human`; frozen protocol; aggregate results; workbench `human` | R1 | **Yes** — executed 2026-12-15; hashes verified; no raw rows stored |
+
 **Counts:** 11 documented; 3 R1 verified (IEL-009, IEL-010, IEL-011); 2 R1
 candidates on unmerged branches (IEL-001, IEL-003); 6 R2 (IEL-002,
-IEL-004–008). This is the reconciliation of "11 numbered vs 3 reproducible."
+IEL-004–008). The E-TRIALS benchmark is an additional R1 artifact, but it is a
+retrospective benchmark over experiments run by others, not a twelfth IEL
+intervention and not evidence for any IEL method. This is the reconciliation of
+"11 numbered vs 3 reproducible."
 
 A note on IEL-001 and IEL-003: they are public synthetic experiments with
 dedicated workflows, but they live on unmerged branches and depend on pinned
@@ -122,8 +140,8 @@ verified reproducible count would be at most 5/10, still short of the target.
 - A draft proposal is not an agreement.
 - A public archive is not a custodian arrangement.
 - A citation is not an endorsement.
-- A green general CI check is not evidence that the nested research tests ran
-  (see the CI caveat in the closure review).
+- A green general CI check is not scientific validation, even now that CI runs
+  the nested research tests explicitly.
 
 ---
 
@@ -134,6 +152,7 @@ verified reproducible count would be at most 5/10, still short of the target.
 | 2026-12-15 | Initial reconciled tracker: official 5/8; strict 3/8; 1/8 fully achieved; annual counts; experiment audit. | Close the 2026-12-15 cycle without starting IEL-012. |
 | 2026-12-15 | Added S5 mechanism correction to the evidence notes for milestone 2. | The S5 implementation scores missing outcomes as failures; the gate verdict is unchanged but the causal claim is narrower. |
 | 2026-12-15 | Corrected Ntalindwa citations in collaboration documents. | Three DOIs were not his. |
+| 2026-12-15 | Workbench v1 added: unified registry, reproducible IEL-009/010/011, E-TRIALS retrospective benchmark, pyBKT adapter, acceptance tests. Scores unchanged. | Executable tooling is milestone-1 evidence and milestone-4 preparation, not human validation or an Alpha rehearsal. |
 
 Future changes require a dated entry and a link to the evidence. Do not upgrade a
 score because work was done; upgrade it only when the milestone's outcome exists

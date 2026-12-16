@@ -202,3 +202,67 @@ The safety failure is one mechanism, not a diffuse error: 25% missing delayed ou
 **Decision:** do not adopt the guarded design, do not claim efficiency, and do not run another synthetic sweep on the same question. Preserve the failed gate. The next question is measurement: use an outcome the analyst does not control, or require positive agreement from independent evidence rather than the absence of contradiction. The independent-validation package and custodian protocol are the route to the human gate; the confirmed Alpha School visit on 2027-03-04 is a listening meeting, not a partnership, pilot or data-access agreement. No human-validation milestone is claimed.
 
 **Reviewer questions:** is the guard's failure specific to coding missing outcomes as failures, or would listwise deletion or MNAR reproduce it? Would a betting confidence sequence make the direct floor cheap enough to matter? Is "no method is both accurate and safe in this benchmark" an artifact of the 24-design/1024-learner cap? What minimum delayed-outcome measurement would make the decision identifiable?
+
+## D23 addendum (2026-12-15): executable workbench, human benchmark and external learner
+
+**Scope:** branch `integration/research-workbench-v1`. No restricted records, no
+student-level outputs, no partnership or data-access claim.
+
+**Problem.** The repository could describe experiments but could not hand a
+researcher one command that froze a configuration, executed real code, recorded
+provenance and either reproduced or blocked. Historical results were scattered
+across branches; "verified reproducible" was a prose claim.
+
+**Built.** `workbench/` provides a validated registry of IEL-001–011 and the
+E-TRIALS benchmark, config freeze with SHA-256 tamper detection, run manifests
+(config digest, git commit, environment, command log, output hashes, evidence
+class, limitations), one-command reproduction of IEL-009/010/011, an export
+package, and a local HTTP interface that shells out to the CLI. The core is
+Python standard library plus numpy/scipy; external integrations are optional.
+
+**Reproduction outcomes (2026-12-15, local fresh environment).** IEL-009 all six
+gates reproduced and agreed with the archived scored artifact (frozen digest
+`6ab2e15a…`). IEL-010 reproduced the discovery gate pattern (accuracy and
+certificate pass, efficiency fails) and both H/L confirmation gate patterns
+including the L out-of-bank wrong-sign failure. IEL-011 reproduced every gate and
+the canonical content hash `fffaaeaf…` (G2 safety fails at 11.76%, unchanged).
+IEL-001 and IEL-003 remain blocked on pinned TutorGym/Apprentice Learner sources;
+the reproduction script exits 3 with the precise requirement instead of
+substituting a fixture. IEL-002 and IEL-004–008 always block on restricted data.
+
+**Human benchmark.** `etrials-retrospective-v1` was frozen in
+`workbench/human/protocol.json` and executed on the public E-TRIALS archive. After
+deduplicating identical contrast fingerprints and requiring ≥50 students per arm,
+73 contrasts across 44 experiments remain; whole experiments are split 30/14,
+giving 46 train and 27 test contrasts. Ridge on experiment metadata achieved 0.810
+material sign accuracy (95% Wilson [0.600, 0.923], MAE 0.115) versus 0.429 for the
+best simple baseline. The prespecified success rule is met post hoc by that Wilson
+lower bound. This is **evidence class A**: retrospective, public since 2021, and
+the analyst had inspected aggregate feasibility effects before the protocol was
+frozen. It is not prospective validation, not a classroom claim, and not a test of
+IEL-011's selector. Duplicate contrast labels were deduplicated; the archive
+remains a convenience sample of others' experiments.
+
+**External learner.** A common learner interface now executes the IEL finite-bank
+learner and a real `pyBKT` 1.5.0 (MIT) adapter. On a synthetic fixture (120
+learners × 20 events, seed 2026) the BKT adapter scored 0.858 accuracy and 0.122
+Brier on held-out final responses. That is an integration test, not a model of
+children and not an instructional-effect estimator. A verified public
+implementation of Model Human Learners was still not available; no substitute was
+fabricated.
+
+**Decisions.** (1) Do not compare IEL-011 to the E-TRIALS benchmark: they answer
+different questions. (2) Do not promote any readiness milestone; executable
+tooling is milestone-1/4 evidence, and no human validation or external
+reproduction occurred. (3) Keep the general CI nested-test gap closed by listing
+experiment test directories explicitly, and add a dedicated workbench workflow
+that reruns IEL-009/010/011 and the pyBKT adapter. (4) Treat the first benchmark
+implementation's use of test-set category labels as a disclosed transductive
+detail: it was corrected to train-only categories before recording results, and
+the metrics did not change at four decimals.
+
+**Reviewer questions.** Does experiment-metadata ridge generalize beyond this
+archive, or is it learning label conventions that correlate with direction? Would
+a pre-registered split on a later time period be feasible from the archive's
+metadata? Is the 2% materiality threshold meaningful on the normalized scale? What
+minimum shared prediction task would make Model Human Learners a fair comparator?

@@ -29,3 +29,6 @@ restricted/
 checkpoints/
 donor_pools/
 private/
+
+# workbench local run artifacts (manifested runs are exported deliberately)
+runs/

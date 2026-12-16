@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "etrials-retrospective-v1",
+  "status": "exploratory_retrospective_human_benchmark",
+  "frozen_on": "2026-12-15",
+  "research_question": "Can metadata-only, experiment-level baselines predict the sign and magnitude of randomized instructional contrasts in the public E-TRIALS archive better than a no-effect baseline, on experiments not used to fit them?",
+  "claim_scope": "Retrospective benchmarking on public historical randomized experiments. Not prospective validation, not classroom effectiveness, not causal identification beyond the original experiments, and not evidence that any IEL decision procedure works for children.",
+  "data": {
+    "source": "E-TRIALS / ASSISTments public OSF node",
+    "osf": "https://osf.io/59shv/",
+    "doi": "10.17605/OSF.IO/59SHV",
+    "files": {
+      "processed_experiment_data.csv": {"sha256": "1b56be212c48d3345d231ac1e7f70ffa86d8dedca68883728618119a3c1169be", "bytes": 20286372},
+      "experiment_descriptions.csv": {"sha256": "9812707113e07e15e2a7b5a72aa7977a6558fe770166be27eb68a74ac71c5c07", "bytes": 7135},
+      "experiment_conditions.csv": {"sha256": "53b61f1373e2084aa66ae9e8c605e51c1ec6793915b84cf41664a3b688e5cd47", "bytes": 7685},
+      "license.txt": {"sha256": "a96e80989329c5fa4045541ffea68df4b3279e39235fac491d553289b49902b4", "bytes": 1925}
+    },
+    "license_terms": "ASSISTments Data Terms of Use, effective 2020-10-30: cite; no commercial use; publish all outcomes; no re-identification; no redistribution. Raw records are not committed.",
+    "contamination": "Outcomes have been public since 2021. The analyst inspected aggregate effects during feasibility before freezing this protocol. Statistical baselines do not memorize records, but the design is retrospective and must be labelled (A) under docs/validation/OUTCOME-LEAKAGE-AUDIT.md."
+  },
+  "unit": "One unique randomized two-arm experiment-by-contrast pair, aggregated to the student level. Duplicate contrast rows with identical student/outcome fingerprints are collapsed.",
+  "outcome": {
+    "field": "normalized_student_learning",
+    "definition": "The archive's normalized student learning value, as distributed. Higher is better. The analysis does not re-normalize it.",
+    "effect": "mean(condition=1) - mean(condition=0)",
+    "uncertainty": "Welch standard error and 95% normal interval"
+  },
+  "eligibility": {
+    "min_students_per_arm": 50,
+    "require_both_conditions": true,
+    "deduplicate_identical_contrasts": true,
+    "exclude_incomplete_assignment": false,
+    "reason_incomplete_assignment": "assignment_completed is not the outcome and excluding it would change the randomized contrast; it is reported as a descriptive covariate instead.",
+    "materiality_threshold": 0.02,
+    "materiality_justification": "2% of the normalized learning scale is a small but non-trivial difference; sensitivity at 0.01 and 0.05 is reported, and no threshold is tuned after scoring."
+  },
+  "split": {
+    "unit": "experiment_id",
+    "method": "sort experiments by sha256(seed + '|' + experiment_id); first 30 experiments train, remaining experiments test",
+    "seed": "iel-workbench-v1",
+    "train_experiments": 30,
+    "test_experiments": "all remaining eligible experiments",
+    "reason": "Holding out whole experiments prevents contrast-level leakage and tests generalization to unseen experiments, not unseen rows from the same experiment."
+  },
+  "methods": {
+    "majority_sign": "Predict the majority effect sign in the training experiments.",
+    "global_mean": "Predict the mean training effect and a bootstrap 95% interval.",
+    "pair_label_mean": "Predict the mean training effect for the exact contrast label; fall back to the global mean for unseen labels.",
+    "pair_label_shrink": "Empirical-Bayes shrink the pair-label mean toward the global mean using the between-label variance; fall back to the global mean for unseen labels.",
+    "ridge_metadata": "Ridge regression on prespecified metadata features: log sample size, one-hot contrast-label tokens and research-question category. No outcome-derived features. Ridge penalty fixed at 1.0 before scoring."
+  },
+  "metrics": {
+    "primary": "sign_accuracy_material (|effect| >= 0.02), abstentions counted as failures",
+    "secondary": ["sign_accuracy_all", "sign_accuracy_decided", "mae_effect", "rmse_effect", "interval_coverage_95", "abstention_rate", "calibration_slope"],
+    "intervals": "Wilson 95% for accuracy; bootstrap 95% over test experiments for MAE and coverage.",
+    "success_rule": "No method is declared successful unless its material sign accuracy lower bound exceeds the best baseline's point estimate. A negative or inconclusive result is a valid outcome."
+  },
+  "excluded_comparisons": {
+    "iel011_guarded_selector": "IEL-011 selects synthetic designs using a fitted learner bank and delayed outcomes; it does not consume these metadata-only contrasts. Comparing it here would answer a different question.",
+    "model_human_learners": "Not run; the implementation was not available and the task format is not established as compatible. It remains the most important untested comparator."
+  },
+  "reporting": {
+    "class": "A (retrospective human benchmarking)",
+    "must_report": ["all test contrasts", "failed predictions", "abstentions", "uncertainty", "sensitivity to threshold", "contamination", "raw-data non-redistribution"],
+    "must_not_claim": ["prospective validation", "classroom effectiveness", "transportability", "that a method is safe for children"]
+  }
+}
