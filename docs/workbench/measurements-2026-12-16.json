@@ -1,0 +1,37 @@
+{
+  "committed_confirmation_rerun": {
+    "gates_all_passed": true,
+    "matches_committed": true,
+    "peak_rss_kb": 80520,
+    "scientific_sha256": "740f8d5c68789121ead7a49fa316e478ec4a4cbdc4ee414533d5785bbc0533cd",
+    "system_cpu_sec": 1.95,
+    "user_cpu_sec": 42.03,
+    "wall_sec": 53.15
+  },
+  "host": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "measured_at": "2026-12-16T18:04:57Z",
+  "outcomes": {
+    "compare_equal": true,
+    "development_status": "completed",
+    "reproduction_match": true,
+    "reproduction_status": "completed",
+    "verify_verified": true
+  },
+  "python": "3.12.3",
+  "study": {
+    "confirmation_size": 6,
+    "development_size": 6,
+    "plugin": "abc-practice"
+  },
+  "timings_sec": {
+    "compare": 0.0299,
+    "create_draft": 0.0869,
+    "development_job_complete": 6.9815,
+    "export": 0.059,
+    "freeze": 0.0636,
+    "reproduction_job_complete": 3.8738,
+    "submit_job_ack": 0.041,
+    "verify": 0.039
+  },
+  "worker_peak_rss_kb_small_run": 57092
+}

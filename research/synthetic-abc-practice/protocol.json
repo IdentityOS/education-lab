@@ -1,0 +1,126 @@
+{
+  "analysis": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261216,
+    "confidence": 0.95,
+    "naive_item_bootstrap_draws": 1000,
+    "naive_item_bootstrap_seed": 20261217
+  },
+  "arms": {
+    "A": "massed practice",
+    "B": "spaced practice",
+    "C": "no-practice control"
+  },
+  "code_sha256": {
+    "workbench/demos/abc_practice.py": "4c3d293d072264ca2c1a047f9c09cc43fe380787d1bfd20b49cc23130f2c5081",
+    "workbench/learners/practice.py": "6598f08042931296f5a9043cb85e09a6f924fe50039402a804f0b79f05799204",
+    "workbench/native.py": "99b66d05ca42a83f9ef07b5552af138127d5afc4f0c0cc414fe8393e26f44517",
+    "workbench/plugins/abc_practice.py": "f1952f49663993f5a0a17edd736a41c4763e7e17b526d3d4b4cbf40012669a92",
+    "workbench/population.py": "826329595f626cac16c695bec2094a932f01197e9f323bb0d2353e7a62451457"
+  },
+  "description": "Controlled synthetic known-truth demonstration of persistent paired learners, intervention forks, delayed outcomes, costs and misspecification diagnostics.",
+  "evidence_class": "synthetic known-truth platform demonstration",
+  "frozen_at": "2026-12-16",
+  "gates": {
+    "G1_truth_tolerance_pp": {
+      "contrasts": [
+        "B-C",
+        "B-A",
+        "A-C"
+      ],
+      "outcome": "delayed_target",
+      "tolerance_pp": 2.5
+    },
+    "G2_primary_ci": {
+      "contrast": "B-C",
+      "lower_bound": 0.05,
+      "outcome": "delayed_target"
+    },
+    "G3_immediate_delayed_crossover": {
+      "contrast": "B-A",
+      "delayed_sign": "positive",
+      "immediate_sign": "negative"
+    },
+    "G4_cost_exact": {
+      "active_ticks": {
+        "A": 1,
+        "B": 4,
+        "C": 0
+      },
+      "practice_items": {
+        "A": 8,
+        "B": 8,
+        "C": 0
+      }
+    },
+    "G5_misspecification_detected": {
+      "immediate_equals_delayed_contrast": "B-C",
+      "immediate_equals_delayed_error_gte": 0.02,
+      "naive_contrast": "B-C",
+      "naive_outcome": "delayed_target",
+      "naive_width_ratio_gt": 1.25,
+      "transfer_equals_delayed_contrast": "B-C",
+      "transfer_equals_delayed_error_gte": 0.02
+    }
+  },
+  "hypothesis": "Massed practice has an immediate advantage, spaced practice has a delayed retention advantage, both cost eight practice items, and analyses ignoring forgetting, transfer limits or repeated-item clustering are misleading.",
+  "limitations": [
+    "Synthetic deterministic learner model; not a child, classroom or human validation.",
+    "Known-truth refers to the simulated response generator, not an educational effect.",
+    "Demonstration schedules and thresholds are fixed before confirmation; failures are reported, not tuned away.",
+    "A confirmation rerun on the same machine is execution evidence, not independent external reproduction."
+  ],
+  "model_config": {
+    "durability_floor": 0.1,
+    "durability_gain_per_item": {
+      "massed": 0.025,
+      "spaced": 0.1
+    },
+    "durability_protection": 0.85,
+    "forgetting_rate": 0.16,
+    "initial_target": [
+      0.18,
+      0.52
+    ],
+    "initial_transfer": [
+      0.12,
+      0.36
+    ],
+    "items_per_test": 8,
+    "model_version": "iel-synthetic-practice-v1",
+    "practice_gain_per_item": {
+      "massed": 0.14,
+      "spaced": 0.06
+    },
+    "response_floor": 0.12,
+    "response_slope": 0.78,
+    "transfer_gain_per_item": {
+      "massed": 0.012,
+      "spaced": 0.018
+    }
+  },
+  "native_sdk_pinned_commit": "9e12b149b76a5c1ee57c694e3d5571194f2c56a6",
+  "not_human_validation": true,
+  "outcomes": [
+    "immediate_target",
+    "delayed_target",
+    "delayed_transfer"
+  ],
+  "populations": {
+    "confirmation": {
+      "purpose": "separate confirmation population; not used for tuning",
+      "seed_start": 5000,
+      "size": 160
+    },
+    "development": {
+      "purpose": "exploratory development population; not confirmation",
+      "seed_start": 1100,
+      "size": 80
+    }
+  },
+  "question": "Can the platform persist paired synthetic learners, fork A/B/C interventions and recover known-truth immediate, delayed and transfer effects with honest uncertainty?",
+  "schema_version": "1.0",
+  "status": "frozen_before_confirmation",
+  "study_id": "SYNTH-ABC-1",
+  "title": "Synthetic massed vs spaced practice platform demonstration"
+}
