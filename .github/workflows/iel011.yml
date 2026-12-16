@@ -1,0 +1,109 @@
+name: IEL-011 guarded decision design
+on:
+  push:
+    branches: [research/iel-011-guarded-decision-design]
+    paths:
+      - 'research/iel011/**'
+      - 'validation_package/**'
+      - 'docs/research/IEL-011-*'
+      - '.github/workflows/iel011.yml'
+  pull_request:
+    paths:
+      - 'research/iel011/**'
+      - 'validation_package/**'
+      - 'docs/research/IEL-011-*'
+      - '.github/workflows/iel011.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+
+      - name: Verify the frozen protocol digest
+        working-directory: research/iel011
+        run: sha256sum -c PROTOCOL.sha256
+
+      - name: Check engine and statistical invariants
+        working-directory: research/iel011
+        run: python -m unittest -v test_core.py
+
+      - name: Check the independent scoring package
+        working-directory: validation_package
+        run: python -m unittest -v test_score.py
+
+      - name: Check the committed artifact records the failed gate
+        working-directory: research/iel011
+        run: |
+          python - <<'PY'
+          import json
+          r = json.load(open('results.json'))
+          g = r['gates']
+          assert g['G1_accuracy'] is True
+          assert g['G2_safety'] is False, 'safety gate unexpectedly passed'
+          assert g['G3_efficiency_under_safety'] is False
+          assert g['G4_nonidentification'] is True
+          assert g['G5_abstention'] is True
+          assert r['reps'] == 300
+          assert r['protocol_digest'].startswith('56e76431')
+          print('committed artifact matches the prespecified verdicts')
+          PY
+
+      - name: Reproduce confirmation twice and compare
+        working-directory: research/iel011
+        run: |
+          set -eu
+          python confirm.py > confirm-first.log
+          cp results.json results-first.json
+          python confirm.py > confirm-repeat.log
+          python - <<'PY'
+          import json
+
+          def canonical(path):
+              data = json.load(open(path))
+              # Wall-clock time is the only intended non-deterministic field.
+              data.pop('elapsed', None)
+              return json.dumps(data, sort_keys=True, allow_nan=False)
+
+          first = canonical('results-first.json')
+          second = canonical('results.json')
+          assert first == second, 'confirmation output was not deterministic'
+          print('two fresh runs agree, excluding wall-clock time')
+          PY
+          sha256sum results.json
+
+      - name: Check the safety failure is attributed to one mechanism
+        working-directory: research/iel011
+        run: |
+          python - <<'PY'
+          import json
+          r = json.load(open('results.json'))
+          miss = [w for w in r['per_world'] if w['group'] == 'misspecified_eligible']
+          s5 = [w for w in miss if w['name'].startswith('S5')]
+          assert len(s5) == 1
+          assert s5[0]['methods']['guarded']['wrong'] > 0.8
+          others = [w for w in miss if not w['name'].startswith('S5')]
+          assert all(w['methods']['guarded']['wrong'] < 0.01 for w in others)
+          assert r['gates']['G3_detail']['best_safe_comparator'] is None
+          print('failure is isolated to missing-delayed-outcome misspecification')
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iel011-synthetic-results
+          path: |
+            research/iel011/results.json
+            research/iel011/confirm-first.log
+            research/iel011/confirm-repeat.log

@@ -1,0 +1,58 @@
+[
+  {
+    "task_id": "syn-001",
+    "title": "SYNTHETIC EXAMPLE — extra practice on fractions",
+    "context": "This task is fabricated to test the scoring pipeline. It is not a real experiment and the numbers are invented.",
+    "population": "Fabricated grade-6 population.",
+    "arm_a": "Eight extra practice items with immediate feedback.",
+    "arm_b": "Two extra practice items with immediate feedback.",
+    "contrast": "Sign of delayed posttest accuracy, A minus B.",
+    "primary_outcome": "Delayed posttest accuracy, invented.",
+    "outcome_timing": "One week after practice, invented.",
+    "known_constraints": ["Invented for plumbing test only."],
+    "source": "synthetic_example",
+    "synthetic_example": true
+  },
+  {
+    "task_id": "syn-002",
+    "title": "SYNTHETIC EXAMPLE — worked examples vs problem solving",
+    "context": "Fabricated to test the scoring pipeline. Not a real experiment.",
+    "population": "Fabricated grade-8 population.",
+    "arm_a": "Worked examples first.",
+    "arm_b": "Problem solving first.",
+    "contrast": "Sign of delayed posttest accuracy, A minus B.",
+    "primary_outcome": "Delayed posttest accuracy, invented.",
+    "outcome_timing": "Two weeks after instruction, invented.",
+    "known_constraints": ["Invented for plumbing test only."],
+    "source": "synthetic_example",
+    "synthetic_example": true
+  },
+  {
+    "task_id": "syn-003",
+    "title": "SYNTHETIC EXAMPLE — spacing interval",
+    "context": "Fabricated to test the null branch of the scorer. Not a real experiment.",
+    "population": "Fabricated adult learners.",
+    "arm_a": "One-day spacing.",
+    "arm_b": "Two-day spacing.",
+    "contrast": "Sign of delayed posttest accuracy, A minus B.",
+    "primary_outcome": "Delayed posttest accuracy, invented.",
+    "outcome_timing": "Four weeks after practice, invented.",
+    "known_constraints": ["Invented for plumbing test only."],
+    "source": "synthetic_example",
+    "synthetic_example": true
+  },
+  {
+    "task_id": "syn-004",
+    "title": "SYNTHETIC EXAMPLE — hint availability",
+    "context": "Fabricated to test the scoring pipeline. Not a real experiment.",
+    "population": "Fabricated grade-7 population.",
+    "arm_a": "Hints available on demand.",
+    "arm_b": "Hints withheld.",
+    "contrast": "Sign of delayed posttest accuracy, A minus B.",
+    "primary_outcome": "Delayed posttest accuracy, invented.",
+    "outcome_timing": "One week after practice, invented.",
+    "known_constraints": ["Invented for plumbing test only."],
+    "source": "synthetic_example",
+    "synthetic_example": true
+  }
+]

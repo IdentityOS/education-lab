@@ -8,7 +8,7 @@ Our long-term vision is to help researchers examine educational approaches befor
 
 ## Research reasoning and review
 
-- [Research decision ledger: v0.1 through IEL-010](docs/RESEARCH_DECISION_LEDGER.md): recorded evidence, why each experiment mattered, trade-offs, alternative explanations, decisions and concrete reviewer questions. Includes dated corrections and independent-validation limits.
+- [Research decision ledger: v0.1 through IEL-011](docs/RESEARCH_DECISION_LEDGER.md): recorded evidence, why each experiment mattered, trade-offs, alternative explanations, decisions and concrete reviewer questions. Includes dated corrections and independent-validation limits.
 - [Evidence-first research cycle](RESEARCH_CYCLE.md) and [prospective decision record template](docs/RESEARCH_DECISION_TEMPLATE.md): required before and after every substantive run.
 - [Annual roadmap](ROADMAP_2027.md) and [collaborator success framework](COLLABORATOR_SUCCESS.md).
 
@@ -30,6 +30,7 @@ The default branch contains integration and project infrastructure. Research pro
 - [IEL-009 prospective synthetic policy-effect recovery and transport challenge (#33)](https://github.com/IdentityOS/education-lab/pull/33): known-truth synthetic gate passed; reversed target mechanism caused wrong-sign prediction. No human validation or promotion. Numbered experiments are not learner version releases; learner versions remain through v0.5.
 
 - [IEL-010 educational experiment discovery and fresh-bank confirmation (#35)](https://github.com/IdentityOS/education-lab/pull/35): exact immediate-assessment nonidentification examples, conditional synthetic design efficiency, failed prespecified efficiency and misspecification gates; no human validation.
+- [IEL-011 guarded decision-sign confirmation and validation package](docs/research/IEL-011-FINDINGS.md): accuracy, nonidentification and abstention gates pass; safety gate fails at 11.76% wrong confident decisions when missing delayed outcomes are scored as failures, biasing both model and guard; no method in this benchmark is both accurate and safe. Adds a verified [literature review](docs/research/IEL-011-LITERATURE-REVIEW.md) and a standalone [independent-validation package](validation_package/README.md). No human validation.
 
 Current evidence: historical behavioral benchmarks have mixed generalization; native IdentityOS persistence and branching have been verified in synthetic fixtures and real-data-calibrated populations including the completed 1,024-profile native tier ([exact equivalence report](https://github.com/IdentityOS/education-lab/blob/621ecf3b50811be4a569fd244d6514db93234d2b/NATIVE_EQUIVALENCE.md)). TimeBack accepted one synthetic test event; downstream analytics are not established. Independent prediction of randomized educational outcomes is not yet demonstrated. Consult the individual reports for exact conditions and limits.
 

@@ -1,0 +1,883 @@
+{
+  "elapsed": 16.272724831011146,
+  "guard": {
+    "guard_min_direct": 320,
+    "guard_z": 1.645
+  },
+  "note": "development only; not confirmation evidence",
+  "reps": 100,
+  "rows": [
+    {
+      "effect": -0.18151238099650108,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 51.2,
+        "learners": 74.56,
+        "practice": 596.48,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 640.0,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.7,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 50.56,
+        "learners": 50.56,
+        "practice": 404.48,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D0"
+    },
+    {
+      "effect": -0.182996340957583,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 43.68,
+        "learners": 68.16,
+        "practice": 545.28,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 640.0,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.82,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 43.68,
+        "learners": 43.68,
+        "practice": 349.44,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D1"
+    },
+    {
+      "effect": -0.07027087348623795,
+      "eig": {
+        "abstain": 0.01,
+        "conditional_correct": 0.98989898989899,
+        "correct": 0.98,
+        "delayed": 181.28,
+        "learners": 249.44,
+        "practice": 1995.52,
+        "veto_rate": 0.0,
+        "wrong": 0.01
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.04,
+        "conditional_correct": 1.0,
+        "correct": 0.96,
+        "delayed": 666.88,
+        "learners": 670.88,
+        "practice": 5367.04,
+        "veto_rate": 0.27,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.01,
+        "conditional_correct": 0.98989898989899,
+        "correct": 0.98,
+        "delayed": 199.52,
+        "learners": 208.32,
+        "practice": 1642.88,
+        "veto_rate": 0.0,
+        "wrong": 0.01
+      },
+      "world": "D2"
+    },
+    {
+      "effect": -0.07249681342786074,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 0.98,
+        "correct": 0.98,
+        "delayed": 184.48,
+        "learners": 260.16,
+        "practice": 2081.28,
+        "veto_rate": 0.0,
+        "wrong": 0.02
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.02,
+        "conditional_correct": 0.9897959183673469,
+        "correct": 0.97,
+        "delayed": 659.2,
+        "learners": 664.48,
+        "practice": 5315.84,
+        "veto_rate": 0.19,
+        "wrong": 0.01
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 0.98,
+        "correct": 0.98,
+        "delayed": 196.8,
+        "learners": 204.48,
+        "practice": 1635.84,
+        "veto_rate": 0.0,
+        "wrong": 0.02
+      },
+      "world": "D3"
+    },
+    {
+      "effect": 0.01872233252197264,
+      "eig": {
+        "abstain": 0.02,
+        "conditional_correct": 0.9795918367346939,
+        "correct": 0.96,
+        "delayed": 230.72,
+        "learners": 366.08,
+        "practice": 2928.64,
+        "veto_rate": 0.0,
+        "wrong": 0.02
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.1,
+        "conditional_correct": 1.0,
+        "correct": 0.9,
+        "delayed": 614.56,
+        "learners": 738.24,
+        "practice": 5905.92,
+        "veto_rate": 0.02,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.01,
+        "conditional_correct": 0.9797979797979798,
+        "correct": 0.97,
+        "delayed": 295.2,
+        "learners": 395.36,
+        "practice": 3162.88,
+        "veto_rate": 0.0,
+        "wrong": 0.02
+      },
+      "world": "D4"
+    },
+    {
+      "effect": 0.015902808595916973,
+      "eig": {
+        "abstain": 0.02,
+        "conditional_correct": 0.9591836734693877,
+        "correct": 0.94,
+        "delayed": 233.6,
+        "learners": 360.32,
+        "practice": 2882.56,
+        "veto_rate": 0.0,
+        "wrong": 0.04
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.12,
+        "conditional_correct": 1.0,
+        "correct": 0.88,
+        "delayed": 604.32,
+        "learners": 726.72,
+        "practice": 5813.76,
+        "veto_rate": 0.04,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.02,
+        "conditional_correct": 0.9693877551020408,
+        "correct": 0.95,
+        "delayed": 297.76,
+        "learners": 400.16,
+        "practice": 3200.32,
+        "veto_rate": 0.0,
+        "wrong": 0.03
+      },
+      "world": "D5"
+    },
+    {
+      "effect": -0.13463704305658636,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 73.92,
+        "learners": 128.8,
+        "practice": 1030.4,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 640.0,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.6,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 72.16,
+        "learners": 72.16,
+        "practice": 577.28,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D6"
+    },
+    {
+      "effect": -0.1352962911424766,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 71.68,
+        "learners": 119.36,
+        "practice": 954.88,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 640.0,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.54,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 69.76,
+        "learners": 69.76,
+        "practice": 558.08,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D7"
+    },
+    {
+      "effect": 4.2133423634238554e-05,
+      "eig": {
+        "abstain": 0.68,
+        "conditional_correct": 0.59375,
+        "correct": 0.19,
+        "delayed": 303.2,
+        "learners": 753.12,
+        "practice": 6023.04,
+        "veto_rate": 0.0,
+        "wrong": 0.13
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.88,
+        "conditional_correct": 0.5,
+        "correct": 0.06,
+        "delayed": 800.48,
+        "learners": 983.36,
+        "practice": 7787.52,
+        "veto_rate": 0.05,
+        "wrong": 0.06
+      },
+      "sign_mi": {
+        "abstain": 0.6,
+        "conditional_correct": 0.525,
+        "correct": 0.21,
+        "delayed": 463.52,
+        "learners": 692.48,
+        "practice": 4674.24,
+        "veto_rate": 0.0,
+        "wrong": 0.19
+      },
+      "world": "D8"
+    },
+    {
+      "effect": -0.0009467387052011222,
+      "eig": {
+        "abstain": 0.7,
+        "conditional_correct": 0.4666666666666667,
+        "correct": 0.14,
+        "delayed": 312.16,
+        "learners": 783.52,
+        "practice": 6263.36,
+        "veto_rate": 0.0,
+        "wrong": 0.16
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.84,
+        "conditional_correct": 0.125,
+        "correct": 0.02,
+        "delayed": 793.92,
+        "learners": 966.88,
+        "practice": 7650.88,
+        "veto_rate": 0.02,
+        "wrong": 0.14
+      },
+      "sign_mi": {
+        "abstain": 0.61,
+        "conditional_correct": 0.3076923076923077,
+        "correct": 0.12,
+        "delayed": 442.08,
+        "learners": 708.8,
+        "practice": 5047.36,
+        "veto_rate": 0.0,
+        "wrong": 0.27
+      },
+      "world": "D9"
+    },
+    {
+      "effect": 0.10778547460781052,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 74.56,
+        "learners": 104.8,
+        "practice": 838.4,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 639.36,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.01,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 68.96,
+        "learners": 68.96,
+        "practice": 551.68,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D10"
+    },
+    {
+      "effect": 0.10653290324461906,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 92.8,
+        "learners": 137.6,
+        "practice": 1100.8,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 639.04,
+        "learners": 640.96,
+        "practice": 5127.68,
+        "veto_rate": 0.02,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 89.76,
+        "learners": 91.2,
+        "practice": 729.6,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D11"
+    },
+    {
+      "effect": -0.10709105818541881,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 87.68,
+        "learners": 132.16,
+        "practice": 1057.28,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 640.0,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.4,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 92.64,
+        "learners": 92.64,
+        "practice": 741.12,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D12"
+    },
+    {
+      "effect": -0.1067647687510403,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 0.97,
+        "correct": 0.97,
+        "delayed": 101.44,
+        "learners": 161.12,
+        "practice": 1288.96,
+        "veto_rate": 0.0,
+        "wrong": 0.03
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 640.0,
+        "learners": 640.0,
+        "practice": 5120.0,
+        "veto_rate": 0.32,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 0.98,
+        "correct": 0.98,
+        "delayed": 113.6,
+        "learners": 113.6,
+        "practice": 908.8,
+        "veto_rate": 0.0,
+        "wrong": 0.02
+      },
+      "world": "D13"
+    },
+    {
+      "effect": 0.04136111073038551,
+      "eig": {
+        "abstain": 0.04,
+        "conditional_correct": 0.9895833333333334,
+        "correct": 0.95,
+        "delayed": 133.12,
+        "learners": 273.12,
+        "practice": 2184.96,
+        "veto_rate": 0.0,
+        "wrong": 0.01
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.15,
+        "conditional_correct": 1.0,
+        "correct": 0.85,
+        "delayed": 648.48,
+        "learners": 738.24,
+        "practice": 5904.96,
+        "veto_rate": 0.02,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.03,
+        "conditional_correct": 0.9896907216494846,
+        "correct": 0.96,
+        "delayed": 232.64,
+        "learners": 326.56,
+        "practice": 2610.88,
+        "veto_rate": 0.0,
+        "wrong": 0.01
+      },
+      "world": "D14"
+    },
+    {
+      "effect": 0.04185054488195328,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 116.96,
+        "learners": 223.04,
+        "practice": 1784.32,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.11,
+        "conditional_correct": 1.0,
+        "correct": 0.89,
+        "delayed": 630.88,
+        "learners": 729.44,
+        "practice": 5835.52,
+        "veto_rate": 0.02,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 186.88,
+        "learners": 259.36,
+        "practice": 2074.88,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D15"
+    },
+    {
+      "effect": 0.16012284586302883,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 44.8,
+        "learners": 51.04,
+        "practice": 408.32,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 637.12,
+        "learners": 640.0,
+        "practice": 5099.2,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 44.8,
+        "learners": 44.8,
+        "practice": 358.4,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D16"
+    },
+    {
+      "effect": 0.16074279578834805,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 36.16,
+        "learners": 37.28,
+        "practice": 298.24,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "bank_D",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 636.8,
+        "learners": 640.0,
+        "practice": 5095.68,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 36.64,
+        "learners": 36.64,
+        "practice": 293.12,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "D17"
+    },
+    {
+      "audit": {
+        "abstain": 0.99,
+        "conditional_correct": 1.0,
+        "correct": 0.01,
+        "delayed": 1021.76,
+        "learners": 1021.76,
+        "practice": 8174.08,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "direct": {
+        "abstain": 0.15,
+        "conditional_correct": 1.0,
+        "correct": 0.85,
+        "delayed": 1024.0,
+        "learners": 1024.0,
+        "practice": 8192.0,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "effect": 0.09030217742475621,
+      "eig": {
+        "abstain": 0.24,
+        "conditional_correct": 0.8026315789473685,
+        "correct": 0.61,
+        "delayed": 262.88,
+        "learners": 508.16,
+        "practice": 4065.28,
+        "veto_rate": 0.0,
+        "wrong": 0.15
+      },
+      "group": "dev_structural",
+      "guarded": {
+        "abstain": 0.19,
+        "conditional_correct": 1.0,
+        "correct": 0.81,
+        "delayed": 756.64,
+        "learners": 756.64,
+        "practice": 6053.12,
+        "veto_rate": 0.01,
+        "wrong": 0.0
+      },
+      "nonadaptive": {
+        "abstain": 0.64,
+        "conditional_correct": 1.0,
+        "correct": 0.36,
+        "delayed": 512.0,
+        "learners": 1024.0,
+        "practice": 4672.0,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "random": {
+        "abstain": 0.57,
+        "conditional_correct": 0.9767441860465116,
+        "correct": 0.42,
+        "delayed": 391.52,
+        "learners": 787.2,
+        "practice": 3703.04,
+        "veto_rate": 0.0,
+        "wrong": 0.01
+      },
+      "robust_eig": {
+        "abstain": 0.23,
+        "conditional_correct": 0.8441558441558441,
+        "correct": 0.65,
+        "delayed": 252.64,
+        "learners": 510.4,
+        "practice": 4083.2,
+        "veto_rate": 0.0,
+        "wrong": 0.12
+      },
+      "sign_mi": {
+        "abstain": 0.05,
+        "conditional_correct": 0.968421052631579,
+        "correct": 0.92,
+        "delayed": 357.28,
+        "learners": 357.28,
+        "practice": 2858.24,
+        "veto_rate": 0.0,
+        "wrong": 0.03
+      },
+      "world": "S1-forgetting"
+    },
+    {
+      "audit": {
+        "abstain": 0.14,
+        "conditional_correct": 1.0,
+        "correct": 0.86,
+        "delayed": 728.32,
+        "learners": 728.32,
+        "practice": 5826.56,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "direct": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 1024.0,
+        "learners": 1024.0,
+        "practice": 8192.0,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "effect": -0.20317975840422842,
+      "eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 34.08,
+        "learners": 40.64,
+        "practice": 325.12,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "group": "dev_structural",
+      "guarded": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 639.36,
+        "learners": 640.0,
+        "practice": 5116.16,
+        "veto_rate": 0.89,
+        "wrong": 0.0
+      },
+      "nonadaptive": {
+        "abstain": 0.62,
+        "conditional_correct": 0.9736842105263158,
+        "correct": 0.37,
+        "delayed": 512.0,
+        "learners": 1024.0,
+        "practice": 4672.0,
+        "veto_rate": 0.0,
+        "wrong": 0.01
+      },
+      "random": {
+        "abstain": 0.29,
+        "conditional_correct": 0.8028169014084507,
+        "correct": 0.57,
+        "delayed": 286.24,
+        "learners": 574.56,
+        "practice": 2682.88,
+        "veto_rate": 0.0,
+        "wrong": 0.14
+      },
+      "robust_eig": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 33.12,
+        "learners": 36.8,
+        "practice": 294.4,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "sign_mi": {
+        "abstain": 0.0,
+        "conditional_correct": 1.0,
+        "correct": 1.0,
+        "delayed": 35.84,
+        "learners": 35.84,
+        "practice": 286.72,
+        "veto_rate": 0.0,
+        "wrong": 0.0
+      },
+      "world": "S2-dose-dependent-retention"
+    }
+  ],
+  "summary": {
+    "bank_D": {
+      "eig": {
+        "abstain": 0.08166666666666667,
+        "correct": 0.895,
+        "learners": 237.98222222222225,
+        "wrong": 0.02333333333333333
+      },
+      "guarded": {
+        "abstain": 0.12555555555555553,
+        "correct": 0.8627777777777778,
+        "learners": 701.0666666666667,
+        "wrong": 0.011666666666666667
+      },
+      "sign_mi": {
+        "abstain": 0.07111111111111111,
+        "correct": 0.8972222222222221,
+        "learners": 215.5288888888889,
+        "wrong": 0.03166666666666667
+      }
+    },
+    "dev_structural": {
+      "audit": {
+        "abstain": 0.565,
+        "correct": 0.435,
+        "learners": 875.04,
+        "wrong": 0.0
+      },
+      "direct": {
+        "abstain": 0.075,
+        "correct": 0.925,
+        "learners": 1024.0,
+        "wrong": 0.0
+      },
+      "eig": {
+        "abstain": 0.12,
+        "correct": 0.8049999999999999,
+        "learners": 274.40000000000003,
+        "wrong": 0.075
+      },
+      "guarded": {
+        "abstain": 0.095,
+        "correct": 0.905,
+        "learners": 698.3199999999999,
+        "wrong": 0.0
+      },
+      "nonadaptive": {
+        "abstain": 0.63,
+        "correct": 0.365,
+        "learners": 1024.0,
+        "wrong": 0.005
+      },
+      "random": {
+        "abstain": 0.42999999999999994,
+        "correct": 0.495,
+        "learners": 680.88,
+        "wrong": 0.07500000000000001
+      },
+      "robust_eig": {
+        "abstain": 0.115,
+        "correct": 0.825,
+        "learners": 273.59999999999997,
+        "wrong": 0.06
+      },
+      "sign_mi": {
+        "abstain": 0.025,
+        "correct": 0.96,
+        "learners": 196.56,
+        "wrong": 0.015
+      }
+    }
+  }
+}
