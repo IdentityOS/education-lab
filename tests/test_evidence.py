@@ -90,6 +90,19 @@ class Study(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.s.evaluate(self.store, receipt, file)
 
+    def test_exact_paired_and_safety(self):
+        yes = dict(correct=True, truth="positive", prediction="positive", material=True, abstain=False)
+        no = dict(yes, correct=False, prediction="negative")
+        result = self.s.paired([yes]*6, [no]*6, True)
+        self.assertAlmostEqual(result["exact_mcnemar_two_sided"], 2/64)
+        self.assertIsNone(result["paired_percentile_95"])
+        self.assertEqual(result["baseline"]["wrong_per_material"], 1)
+        self.assertGreater(result["candidate"]["wrong_per_material_clopper_pearson_95"][1], 0)
+        mixed = self.s.paired([yes, no], [no, yes], True)
+        self.assertEqual(mixed["paired_percentile_95"], [-1, 1])
+        self.assertEqual(mixed["exact_mcnemar_two_sided"], 1)
+        self.assertNotIn("exact_mcnemar_two_sided", self.s.paired([yes], [no], False))
+
     def test_duplicate_keys(self):
         file = self.store.parent / "bad"
         file.write_text('{"a":1,"a":2}')
