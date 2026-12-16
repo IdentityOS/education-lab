@@ -1,0 +1,2332 @@
+{
+  "analysis_parameters": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261216,
+    "confidence": 0.95,
+    "naive_item_bootstrap_draws": 1000,
+    "naive_item_bootstrap_seed": 20261217,
+    "unit_of_analysis": "paired synthetic learner (one base seed; repeated item responses nested)"
+  },
+  "arm_means": {
+    "A": {
+      "cost": {
+        "active_ticks_mean": 1.0,
+        "practice_items_mean": 8.0,
+        "practice_items_values": [
+          8
+        ]
+      },
+      "delayed_target": {
+        "expected_mean": 0.2613143465499843,
+        "observed_mean": 0.25,
+        "observed_sd": 0.1540590056283302
+      },
+      "delayed_transfer": {
+        "expected_mean": 0.17533057434244256,
+        "observed_mean": 0.175,
+        "observed_sd": 0.12672855472338695
+      },
+      "immediate_target": {
+        "expected_mean": 0.5009439544926908,
+        "observed_mean": 0.50625,
+        "observed_sd": 0.17327358187910583
+      }
+    },
+    "B": {
+      "cost": {
+        "active_ticks_mean": 4.0,
+        "practice_items_mean": 8.0,
+        "practice_items_values": [
+          8
+        ]
+      },
+      "delayed_target": {
+        "expected_mean": 0.3132164161113097,
+        "observed_mean": 0.30625,
+        "observed_sd": 0.15264026543776513
+      },
+      "delayed_transfer": {
+        "expected_mean": 0.22631954080498923,
+        "observed_mean": 0.215625,
+        "observed_sd": 0.13631538031855542
+      },
+      "immediate_target": {
+        "expected_mean": 0.4768531596723252,
+        "observed_mean": 0.484375,
+        "observed_sd": 0.18051328889684115
+      }
+    },
+    "C": {
+      "cost": {
+        "active_ticks_mean": 0.0,
+        "practice_items_mean": 0.0,
+        "practice_items_values": [
+          0
+        ]
+      },
+      "delayed_target": {
+        "expected_mean": 0.1654817541434485,
+        "observed_mean": 0.1421875,
+        "observed_sd": 0.1402751449739702
+      },
+      "delayed_transfer": {
+        "expected_mean": 0.1529028345493936,
+        "observed_mean": 0.1515625,
+        "observed_sd": 0.1154479271897294
+      },
+      "immediate_target": {
+        "expected_mean": 0.26671783284236744,
+        "observed_mean": 0.2625,
+        "observed_sd": 0.15861345418375222
+      }
+    }
+  },
+  "arms": {
+    "A": "massed practice",
+    "B": "spaced practice",
+    "C": "no-practice control"
+  },
+  "best_observed_arm_by_outcome": {
+    "delayed_target": {
+      "cost_items": 8.0,
+      "observed_mean": 0.30625,
+      "selected_arm": "B"
+    },
+    "delayed_transfer": {
+      "cost_items": 8.0,
+      "observed_mean": 0.215625,
+      "selected_arm": "B"
+    },
+    "immediate_target": {
+      "cost_items": 8.0,
+      "observed_mean": 0.50625,
+      "selected_arm": "A"
+    }
+  },
+  "code_sha256": {
+    "workbench/demos/abc_practice.py": "4c3d293d072264ca2c1a047f9c09cc43fe380787d1bfd20b49cc23130f2c5081",
+    "workbench/learners/practice.py": "6598f08042931296f5a9043cb85e09a6f924fe50039402a804f0b79f05799204",
+    "workbench/native.py": "99b66d05ca42a83f9ef07b5552af138127d5afc4f0c0cc414fe8393e26f44517",
+    "workbench/plugins/abc_practice.py": "f1952f49663993f5a0a17edd736a41c4763e7e17b526d3d4b4cbf40012669a92",
+    "workbench/population.py": "826329595f626cac16c695bec2094a932f01197e9f323bb0d2353e7a62451457"
+  },
+  "cost": {
+    "active_ticks_by_arm": {
+      "A": 1.0,
+      "B": 4.0,
+      "C": 0.0
+    },
+    "added_practice_items_vs_control": {
+      "A": 8.0,
+      "B": 8.0,
+      "C": 0.0
+    },
+    "delayed_gain_over_control": {
+      "A": 0.1078125,
+      "B": 0.1640625
+    },
+    "delayed_gain_per_added_item": {
+      "A": 0.0134765625,
+      "B": 0.0205078125
+    },
+    "practice_items_by_arm": {
+      "A": 8.0,
+      "B": 8.0,
+      "C": 0.0
+    },
+    "unit": "practice items"
+  },
+  "elapsed_analysis_wall_sec": 20.671,
+  "environment": {
+    "numpy": "2.3.5",
+    "pandas": "3.1.2",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "pyBKT": "unknown",
+    "python": "3.12.3",
+    "scipy": "1.17.0",
+    "sklearn": null
+  },
+  "evidence_class": "synthetic known-truth platform demonstration",
+  "misspecified_models": {
+    "immediate_equals_delayed": {
+      "contrasts": {
+        "A-C": {
+          "absolute_error": 0.14791740759346417,
+          "known_truth_delayed_effect": 0.09583259240653581,
+          "predicted_delayed_effect": 0.24375
+        },
+        "B-A": {
+          "absolute_error": 0.07377706956132539,
+          "known_truth_delayed_effect": 0.05190206956132539,
+          "predicted_delayed_effect": -0.021875
+        },
+        "B-C": {
+          "absolute_error": 0.07414033803213879,
+          "known_truth_delayed_effect": 0.1477346619678612,
+          "predicted_delayed_effect": 0.221875
+        }
+      },
+      "description": "Predicts delayed effects equal immediate effects; ignores forgetting."
+    },
+    "independent_item_pseudoreplication": {
+      "contrasts": {
+        "A-C": {
+          "arm_a": "A",
+          "arm_b": "C",
+          "outcomes": {
+            "delayed_target": {
+              "ci_includes_truth": true,
+              "ci_width": 0.08281250000000001,
+              "independent_item_bootstrap_95_ci": [
+                0.06718750000000001,
+                0.15000000000000002
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 1.7666666666666668
+            },
+            "delayed_transfer": {
+              "ci_includes_truth": true,
+              "ci_width": 0.0766015625,
+              "independent_item_bootstrap_95_ci": [
+                -0.014101562500000003,
+                0.0625
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 3.501785714285714
+            },
+            "immediate_target": {
+              "ci_includes_truth": true,
+              "ci_width": 0.10003906250000003,
+              "independent_item_bootstrap_95_ci": [
+                0.19371093749999999,
+                0.29375
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 1.730405405405406
+            }
+          }
+        },
+        "B-A": {
+          "arm_a": "B",
+          "arm_b": "A",
+          "outcomes": {
+            "delayed_target": {
+              "ci_includes_truth": true,
+              "ci_width": 0.09687499999999999,
+              "independent_item_bootstrap_95_ci": [
+                0.0078125,
+                0.10468749999999999
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 2.583333333333333
+            },
+            "delayed_transfer": {
+              "ci_includes_truth": true,
+              "ci_width": 0.08285156249999998,
+              "independent_item_bootstrap_95_ci": [
+                0.0,
+                0.08285156249999998
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 2.7907894736842094
+            },
+            "immediate_target": {
+              "ci_includes_truth": true,
+              "ci_width": 0.10937500000000006,
+              "independent_item_bootstrap_95_ci": [
+                -0.078125,
+                0.031250000000000056
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 4.666666666666669
+            }
+          }
+        },
+        "B-C": {
+          "arm_a": "B",
+          "arm_b": "C",
+          "outcomes": {
+            "delayed_target": {
+              "ci_includes_truth": true,
+              "ci_width": 0.08281250000000001,
+              "independent_item_bootstrap_95_ci": [
+                0.1234375,
+                0.20625000000000002
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 1.6562500000000007
+            },
+            "delayed_transfer": {
+              "ci_includes_truth": true,
+              "ci_width": 0.08124999999999999,
+              "independent_item_bootstrap_95_ci": [
+                0.0234375,
+                0.10468749999999999
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 2.476190476190476
+            },
+            "immediate_target": {
+              "ci_includes_truth": true,
+              "ci_width": 0.1015625,
+              "independent_item_bootstrap_95_ci": [
+                0.17031250000000003,
+                0.27187500000000003
+              ],
+              "n_items_arm_a": 640,
+              "n_items_arm_b": 640,
+              "n_paired_learners": 80,
+              "width_ratio_vs_paired_learner_ci": 1.7105263157894735
+            }
+          }
+        }
+      },
+      "description": "Treats every repeated item response in each arm as independent; ignores learner pairing and clustering."
+    },
+    "transfer_equals_delayed": {
+      "contrasts": {
+        "A-C": {
+          "absolute_error": 0.08538476020695104,
+          "known_truth_transfer_effect": 0.02242773979304897,
+          "predicted_transfer_effect": 0.1078125
+        },
+        "B-A": {
+          "absolute_error": 0.005261033537453379,
+          "known_truth_transfer_effect": 0.05098896646254662,
+          "predicted_transfer_effect": 0.05625
+        },
+        "B-C": {
+          "absolute_error": 0.0906457937444044,
+          "known_truth_transfer_effect": 0.0734167062555956,
+          "predicted_transfer_effect": 0.1640625
+        }
+      },
+      "description": "Predicts transfer effects equal delayed target effects; ignores transfer limits."
+    }
+  },
+  "model_config": {
+    "durability_floor": 0.1,
+    "durability_gain_per_item": {
+      "massed": 0.025,
+      "spaced": 0.1
+    },
+    "durability_protection": 0.85,
+    "forgetting_rate": 0.16,
+    "initial_target": [
+      0.18,
+      0.52
+    ],
+    "initial_transfer": [
+      0.12,
+      0.36
+    ],
+    "items_per_test": 8,
+    "model_version": "iel-synthetic-practice-v1",
+    "practice_gain_per_item": {
+      "massed": 0.14,
+      "spaced": 0.06
+    },
+    "response_floor": 0.12,
+    "response_slope": 0.78,
+    "transfer_gain_per_item": {
+      "massed": 0.012,
+      "spaced": 0.018
+    }
+  },
+  "model_fingerprint": "268b1d0321185f7ad620e0048d299404214e6bba31e93f2025c18e2c26d896dc",
+  "model_version": "iel-synthetic-practice-v1",
+  "n_paired_seeds": 80,
+  "naive_item_pseudoreplication": {
+    "A-C": {
+      "arm_a": "A",
+      "arm_b": "C",
+      "outcomes": {
+        "delayed_target": {
+          "ci_includes_truth": true,
+          "ci_width": 0.08281250000000001,
+          "independent_item_bootstrap_95_ci": [
+            0.06718750000000001,
+            0.15000000000000002
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 1.7666666666666668
+        },
+        "delayed_transfer": {
+          "ci_includes_truth": true,
+          "ci_width": 0.0766015625,
+          "independent_item_bootstrap_95_ci": [
+            -0.014101562500000003,
+            0.0625
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 3.501785714285714
+        },
+        "immediate_target": {
+          "ci_includes_truth": true,
+          "ci_width": 0.10003906250000003,
+          "independent_item_bootstrap_95_ci": [
+            0.19371093749999999,
+            0.29375
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 1.730405405405406
+        }
+      }
+    },
+    "B-A": {
+      "arm_a": "B",
+      "arm_b": "A",
+      "outcomes": {
+        "delayed_target": {
+          "ci_includes_truth": true,
+          "ci_width": 0.09687499999999999,
+          "independent_item_bootstrap_95_ci": [
+            0.0078125,
+            0.10468749999999999
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 2.583333333333333
+        },
+        "delayed_transfer": {
+          "ci_includes_truth": true,
+          "ci_width": 0.08285156249999998,
+          "independent_item_bootstrap_95_ci": [
+            0.0,
+            0.08285156249999998
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 2.7907894736842094
+        },
+        "immediate_target": {
+          "ci_includes_truth": true,
+          "ci_width": 0.10937500000000006,
+          "independent_item_bootstrap_95_ci": [
+            -0.078125,
+            0.031250000000000056
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 4.666666666666669
+        }
+      }
+    },
+    "B-C": {
+      "arm_a": "B",
+      "arm_b": "C",
+      "outcomes": {
+        "delayed_target": {
+          "ci_includes_truth": true,
+          "ci_width": 0.08281250000000001,
+          "independent_item_bootstrap_95_ci": [
+            0.1234375,
+            0.20625000000000002
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 1.6562500000000007
+        },
+        "delayed_transfer": {
+          "ci_includes_truth": true,
+          "ci_width": 0.08124999999999999,
+          "independent_item_bootstrap_95_ci": [
+            0.0234375,
+            0.10468749999999999
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 2.476190476190476
+        },
+        "immediate_target": {
+          "ci_includes_truth": true,
+          "ci_width": 0.1015625,
+          "independent_item_bootstrap_95_ci": [
+            0.17031250000000003,
+            0.27187500000000003
+          ],
+          "n_items_arm_a": 640,
+          "n_items_arm_b": 640,
+          "n_paired_learners": 80,
+          "width_ratio_vs_paired_learner_ci": 1.7105263157894735
+        }
+      }
+    }
+  },
+  "not_human_validation": true,
+  "outcomes": [
+    "immediate_target",
+    "delayed_target",
+    "delayed_transfer"
+  ],
+  "paired_contrasts": {
+    "A-C": {
+      "arm_a": "A",
+      "arm_b": "C",
+      "outcomes": {
+        "delayed_target": {
+          "absolute_error_vs_truth": 0.011979907593464192,
+          "bootstrap_95_ci": [
+            0.0859375,
+            0.1328125
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.046875,
+          "known_truth_expected_difference": 0.09583259240653581,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.1078125,
+          "paired_sd": 0.10663092549608627,
+          "signed_error_vs_truth": 0.011979907593464192
+        },
+        "delayed_transfer": {
+          "absolute_error_vs_truth": 0.0010097602069510311,
+          "bootstrap_95_ci": [
+            0.0125,
+            0.034375
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.021875000000000002,
+          "known_truth_expected_difference": 0.02242773979304897,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.0234375,
+          "paired_sd": 0.04909686724647227,
+          "signed_error_vs_truth": 0.0010097602069510311
+        },
+        "immediate_target": {
+          "absolute_error_vs_truth": 0.009523878349676634,
+          "bootstrap_95_ci": [
+            0.2140625,
+            0.271875
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.05781249999999999,
+          "known_truth_expected_difference": 0.23422612165032336,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.24375,
+          "paired_sd": 0.13327068675956874,
+          "signed_error_vs_truth": 0.009523878349676634
+        }
+      }
+    },
+    "B-A": {
+      "arm_a": "B",
+      "arm_b": "A",
+      "outcomes": {
+        "delayed_target": {
+          "absolute_error_vs_truth": 0.00434793043867461,
+          "bootstrap_95_ci": [
+            0.0375,
+            0.075
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.0375,
+          "known_truth_expected_difference": 0.05190206956132539,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.05625,
+          "paired_sd": 0.08414687280304388,
+          "signed_error_vs_truth": 0.00434793043867461
+        },
+        "delayed_transfer": {
+          "absolute_error_vs_truth": 0.010363966462546621,
+          "bootstrap_95_ci": [
+            0.0265625,
+            0.05625
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.029687500000000002,
+          "known_truth_expected_difference": 0.05098896646254662,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.040625,
+          "paired_sd": 0.0710872836640575,
+          "signed_error_vs_truth": -0.010363966462546621
+        },
+        "immediate_target": {
+          "absolute_error_vs_truth": 0.002215794820365595,
+          "bootstrap_95_ci": [
+            -0.034375,
+            -0.0109375
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.023437500000000003,
+          "known_truth_expected_difference": -0.024090794820365594,
+          "n_paired_learners": 80,
+          "observed_mean_difference": -0.021875,
+          "paired_sd": 0.05545767573085221,
+          "signed_error_vs_truth": 0.002215794820365595
+        }
+      }
+    },
+    "B-C": {
+      "arm_a": "B",
+      "arm_b": "C",
+      "outcomes": {
+        "delayed_target": {
+          "absolute_error_vs_truth": 0.016327838032138803,
+          "bootstrap_95_ci": [
+            0.1390625,
+            0.1890625
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.04999999999999999,
+          "known_truth_expected_difference": 0.1477346619678612,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.1640625,
+          "paired_sd": 0.11354777545212667,
+          "signed_error_vs_truth": 0.016327838032138803
+        },
+        "delayed_transfer": {
+          "absolute_error_vs_truth": 0.009354206255595604,
+          "bootstrap_95_ci": [
+            0.0484375,
+            0.08125
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.0328125,
+          "known_truth_expected_difference": 0.0734167062555956,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.0640625,
+          "paired_sd": 0.07701345332908327,
+          "signed_error_vs_truth": -0.009354206255595604
+        },
+        "immediate_target": {
+          "absolute_error_vs_truth": 0.011739673170042209,
+          "bootstrap_95_ci": [
+            0.1921875,
+            0.2515625
+          ],
+          "ci_includes_truth": true,
+          "ci_width": 0.05937500000000001,
+          "known_truth_expected_difference": 0.21013532682995778,
+          "n_paired_learners": 80,
+          "observed_mean_difference": 0.221875,
+          "paired_sd": 0.13631538031855542,
+          "signed_error_vs_truth": 0.011739673170042209
+        }
+      }
+    }
+  },
+  "per_seed_scores": [
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1146
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1144
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1152
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1160
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1141
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.5,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1167
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1136
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1113
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1164
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.5,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1127
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1140
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1104
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1114
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1168
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1173
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1172
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1116
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1138
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1119
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1166
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1148
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1122
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.0
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1142
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1106
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1143
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.875
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.875
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1133
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1178
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1125
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.75,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.75,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1110
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1112
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1102
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1129
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.625,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.625,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.5,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1101
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1161
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1120
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1162
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1108
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1123
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1154
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        }
+      },
+      "seed": 1170
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1171
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1126
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1111
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1174
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1158
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1115
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1175
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1163
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1150
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1105
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1153
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1145
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1151
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1134
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1176
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1100
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1121
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1147
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1159
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.5,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.5,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1149
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1156
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1139
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.75
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1157
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1107
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1155
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1137
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1177
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.75
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        }
+      },
+      "seed": 1169
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        }
+      },
+      "seed": 1179
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.5
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1128
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1103
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1124
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.0,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1132
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.625,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1131
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.5,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1117
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.25
+        },
+        "C": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1109
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.0,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        }
+      },
+      "seed": 1165
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.375
+        },
+        "B": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.375,
+          "immediate_target": 0.375
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.25
+        }
+      },
+      "seed": 1118
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.25,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.125
+        },
+        "B": {
+          "delayed_target": 0.375,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.125
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.0
+        }
+      },
+      "seed": 1135
+    },
+    {
+      "arms": {
+        "A": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "B": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.25,
+          "immediate_target": 0.625
+        },
+        "C": {
+          "delayed_target": 0.125,
+          "delayed_transfer": 0.125,
+          "immediate_target": 0.375
+        }
+      },
+      "seed": 1130
+    }
+  ],
+  "population": {
+    "learners_persisted": 320,
+    "native_sdk_pinned_commit": "9e12b149b76a5c1ee57c694e3d5571194f2c56a6",
+    "population_id": "SYNTH-ABC-1-development",
+    "seed_count": 80,
+    "seed_start": 1100,
+    "seeds": [
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105,
+      1106,
+      1107,
+      1108,
+      1109,
+      1110,
+      1111,
+      1112,
+      1113,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1119,
+      1120,
+      1121,
+      1122,
+      1123,
+      1124,
+      1125,
+      1126,
+      1127,
+      1128,
+      1129,
+      1130,
+      1131,
+      1132,
+      1133,
+      1134,
+      1135,
+      1136,
+      1137,
+      1138,
+      1139,
+      1140,
+      1141,
+      1142,
+      1143,
+      1144,
+      1145,
+      1146,
+      1147,
+      1148,
+      1149,
+      1150,
+      1151,
+      1152,
+      1153,
+      1154,
+      1155,
+      1156,
+      1157,
+      1158,
+      1159,
+      1160,
+      1161,
+      1162,
+      1163,
+      1164,
+      1165,
+      1166,
+      1167,
+      1168,
+      1169,
+      1170,
+      1171,
+      1172,
+      1173,
+      1174,
+      1175,
+      1176,
+      1177,
+      1178,
+      1179
+    ],
+    "store": "/tmp/opencode/abc-stores/SYNTH-ABC-1-development-34a1f1462317"
+  },
+  "protocol_file_sha256": "bd3d90004c894de34bd76475d3cd8258d9a9cdc479b6ac7c51b9c6ac30cf655f",
+  "protocol_sha256": "34a1f1462317de567ba7a833a975dc7995056a349ef25111cf3c9424c625250c",
+  "result_status": "development_exploratory_not_confirmation",
+  "split": "development",
+  "study_id": "SYNTH-ABC-1"
+}
