@@ -1,0 +1,162 @@
+{
+  "training": 206574,
+  "roundtrip": true,
+  "days": 350,
+  "all": {
+    "rows": 70949,
+    "users": 9741,
+    "p": {
+      "mse": 0.0750913592,
+      "mae": 0.1822241775,
+      "bias": -0.0004413817
+    },
+    "empirical": {
+      "mse": 0.074840195,
+      "mae": 0.1816079668,
+      "bias": -0.0011070921
+    },
+    "iel": {
+      "mse": 0.4186063112,
+      "mae": 0.6109486228,
+      "bias": -0.559135561
+    },
+    "fsrs": {
+      "mse": 0.0929034041,
+      "mae": 0.1922652789,
+      "bias": -0.0199645336
+    },
+    "fsrs_minus_iel": [
+      -0.3257029072,
+      -0.3303178695,
+      -0.3210879449
+    ],
+    "fsrs_minus_empirical": [
+      0.0180632091,
+      0.0168187466,
+      0.0193076716
+    ]
+  },
+  "under24h": {
+    "rows": 26957,
+    "users": 4954,
+    "p": {
+      "mse": 0.0735061748,
+      "mae": 0.1766036259,
+      "bias": -0.0091904641
+    },
+    "empirical": {
+      "mse": 0.073395494,
+      "mae": 0.1671333415,
+      "bias": 0.0031276379
+    },
+    "iel": {
+      "mse": 0.2776595597,
+      "mae": 0.5233789077,
+      "bias": -0.455867371
+    },
+    "fsrs": {
+      "mse": 0.0818940847,
+      "mae": 0.1075735472,
+      "bias": 0.0838928137
+    },
+    "fsrs_minus_iel": [
+      -0.195765475,
+      -0.2018815544,
+      -0.1896493957
+    ],
+    "fsrs_minus_empirical": [
+      0.0084985907,
+      0.0075090294,
+      0.009488152
+    ]
+  },
+  "dayplus": {
+    "rows": 43992,
+    "users": 7336,
+    "p": {
+      "mse": 0.0779192163,
+      "mae": 0.1856682858,
+      "bias": 0.0049197979
+    },
+    "empirical": {
+      "mse": 0.0777180712,
+      "mae": 0.1904775903,
+      "bias": -0.0037020098
+    },
+    "iel": {
+      "mse": 0.4928431149,
+      "mae": 0.6646087613,
+      "bias": -0.6224152619
+    },
+    "fsrs": {
+      "mse": 0.0999831308,
+      "mae": 0.244161874,
+      "bias": -0.0836052526
+    },
+    "fsrs_minus_iel": [
+      -0.3928599841,
+      -0.3980976866,
+      -0.3876222817
+    ],
+    "fsrs_minus_empirical": [
+      0.0222650596,
+      0.0206048368,
+      0.0239252824
+    ]
+  },
+  "retrieval": {
+    "all": {
+      "rows": 20,
+      "positive": 12,
+      "study_ids": 6,
+      "positive_studies": 5,
+      "mean_standardized": 0.3408667028
+    },
+    "restudy": {
+      "rows": 11,
+      "positive": 7,
+      "study_ids": 4,
+      "positive_studies": 4,
+      "mean_standardized": 0.4865810601
+    },
+    "feedback_uni": {
+      "No": {
+        "rows": 10,
+        "positive": 6,
+        "study_ids": 3,
+        "positive_studies": 2,
+        "mean_standardized": 0.3465800244
+      },
+      "Yes": {
+        "rows": 10,
+        "positive": 6,
+        "study_ids": 4,
+        "positive_studies": 3,
+        "mean_standardized": 0.3208875725
+      }
+    },
+    "RI_uni": {
+      "Less than a day": {
+        "rows": 7,
+        "positive": 1,
+        "study_ids": 3,
+        "positive_studies": 0,
+        "mean_standardized": -0.3011879596
+      },
+      "More than a day": {
+        "rows": 9,
+        "positive": 7,
+        "study_ids": 4,
+        "positive_studies": 4,
+        "mean_standardized": 0.4394602594
+      },
+      "nan": {
+        "rows": 4,
+        "positive": 4,
+        "study_ids": 2,
+        "positive_studies": 2,
+        "mean_standardized": 0.5423168952
+      }
+    }
+  }
+}
