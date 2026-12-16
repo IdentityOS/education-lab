@@ -533,7 +533,7 @@
         "tier": "R1",
         "verified_reproducible": true,
         "source_branch": "integration/research-workbench-v1",
-        "source_commit": "working tree",
+        "source_commit": "branch integration/research-workbench-v1; manifest records the exact commit",
         "notes": "Raw data is downloaded from OSF and never committed; aggregate results and code are public."
       }
     }

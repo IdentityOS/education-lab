@@ -59,6 +59,13 @@ All workbench reports carry the evidence class of the underlying experiment. The
 E-TRIALS benchmark is class A (retrospective human-data benchmarking), not
 prospective validation and not a classroom claim.
 
+## Documents
+
+- [Human benchmark](HUMAN-BENCHMARK.md) — protocol, results, contamination and limits.
+- [External learner](EXTERNAL-LEARNER.md) — the pyBKT integration and what it does not show.
+- [Acceptance test](ACCEPTANCE.md) — clean-room run at `2cd9b17`.
+- [Alpha demo](ALPHA-DEMO.md) — the 2027-03-04 listening-meeting script.
+
 ## Tests
 
 ```sh
