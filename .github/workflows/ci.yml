@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "research/**"
+      - "integration/**"
   pull_request:
 
 permissions:
