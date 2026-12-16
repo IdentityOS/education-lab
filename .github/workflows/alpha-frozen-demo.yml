@@ -1,0 +1,77 @@
+name: Alpha frozen research
+on:
+  push:
+    branches: [research/alpha-visit-frozen-demo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment: [IEL-009, IEL-010, IEL-011]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: abb0b360de2b2bfa3ec929f7a3b22312819c1e7f
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r workbench/requirements-optional.txt
+      - name: Reproduce frozen experiment
+        env:
+          PYTHONPATH: native-sdk
+          EXPERIMENT: ${{ matrix.experiment }}
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          git rev-parse HEAD
+          git -C native-sdk rev-parse HEAD
+          python -m pip freeze > "$RUNNER_TEMP/environment.txt"
+          python -m workbench reproduce --experiment "$EXPERIMENT" --out "$RUNNER_TEMP/alpha-result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-${{ matrix.experiment }}
+          path: |
+            ${{ runner.temp }}/alpha-result
+            ${{ runner.temp }}/environment.txt
+  spacing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3da72f719f4a0d5dab50bbd88a6cc036b9fe7878
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r workbench/requirements-optional.txt
+      - name: Reproduce spacing diagnostic
+        run: |
+          export PYTHONPATH="$PWD:$PWD/native-sdk"
+          d=research/spacing-diagnostic
+          python "$d/analyze.py" "$RUNNER_TEMP/spacing-store" > "$RUNNER_TEMP/spacing.json"
+          cmp "$d/results.json" "$RUNNER_TEMP/spacing.json"
+          python "$d/check.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-spacing
+          path: ${{ runner.temp }}/spacing.json
