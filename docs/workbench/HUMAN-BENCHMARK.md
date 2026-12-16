@@ -133,3 +133,7 @@ not available in a verified public form during this mission, and this benchmark'
 contrast-prediction task is not established as compatible with it. The honest
 next step is a protocol that defines a shared prediction task before either method
 is run, not a post-hoc comparison.
+
+## December 16 post-hoc audit
+
+See [benchmark audit](BENCHMARK-AUDIT-2026-12-16.md) for experiment-clustered uncertainty, constant-positive diagnostic, metadata ablations and code review. The original protocol and results are retained. Do not treat the original success rule as proof of superiority.
