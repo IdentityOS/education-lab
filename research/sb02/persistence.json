@@ -1,0 +1,198 @@
+{
+  "roundtrip": true,
+  "earlier": {
+    "rows": 1599429,
+    "users": 17973
+  },
+  "later": {
+    "rows": 1602322,
+    "users": 18716
+  },
+  "overlapping": {
+    "rows": 992888,
+    "users": 7959
+  },
+  "novel": {
+    "rows": 593556,
+    "users": 7552
+  },
+  "evaluation": {
+    "rows": 591236,
+    "users": 7548
+  },
+  "all": {
+    "users": 7548,
+    "original": 0.0637320236,
+    "vs_original": {
+      "delta": -0.0005422408,
+      "interval": [
+        -0.0006730598,
+        -0.0004114218
+      ],
+      "wins": 0.5850556439,
+      "relative_reduction": 0.0085081368
+    },
+    "personal": 0.0631897828,
+    "other": 0.0640513518,
+    "vs_other": {
+      "delta": -0.0008615689,
+      "interval": [
+        -0.0010125895,
+        -0.0007105483
+      ],
+      "wins": 0.5765765766,
+      "relative_reduction": 0.0134512217
+    }
+  },
+  "mae": {
+    "original": 0.1693954583,
+    "personal": 0.168155245,
+    "other": 0.1692894608
+  },
+  "languages": {
+    "de": {
+      "users": 993,
+      "original": 0.0669154322,
+      "vs_original": {
+        "delta": -0.0006603079,
+        "interval": [
+          -0.0010162568,
+          -0.000304359
+        ],
+        "wins": 0.5820745217,
+        "relative_reduction": 0.0098677973
+      },
+      "personal": 0.0662551243,
+      "other": 0.0672423376,
+      "vs_other": {
+        "delta": -0.0009872133,
+        "interval": [
+          -0.001412189,
+          -0.0005622376
+        ],
+        "wins": 0.5649546828,
+        "relative_reduction": 0.0146814239
+      }
+    },
+    "en": {
+      "users": 2669,
+      "original": 0.0592822599,
+      "vs_original": {
+        "delta": -0.0004029627,
+        "interval": [
+          -0.0006422083,
+          -0.000163717
+        ],
+        "wins": 0.5814911952,
+        "relative_reduction": 0.0067973567
+      },
+      "personal": 0.0588792972,
+      "other": 0.0595496808,
+      "vs_other": {
+        "delta": -0.0006703836,
+        "interval": [
+          -0.0009250161,
+          -0.0004157511
+        ],
+        "wins": 0.5724990633,
+        "relative_reduction": 0.0112575515
+      }
+    },
+    "es": {
+      "users": 2133,
+      "original": 0.0663086235,
+      "vs_original": {
+        "delta": -0.0005847486,
+        "interval": [
+          -0.0007858644,
+          -0.0003836327
+        ],
+        "wins": 0.6015002344,
+        "relative_reduction": 0.0088185898
+      },
+      "personal": 0.065723875,
+      "other": 0.0666062873,
+      "vs_other": {
+        "delta": -0.0008824123,
+        "interval": [
+          -0.0011304775,
+          -0.0006343472
+        ],
+        "wins": 0.5888420066,
+        "relative_reduction": 0.0132481834
+      }
+    },
+    "fr": {
+      "users": 1225,
+      "original": 0.0664676074,
+      "vs_original": {
+        "delta": -0.0006395939,
+        "interval": [
+          -0.0009871741,
+          -0.0002920137
+        ],
+        "wins": 0.5853061224,
+        "relative_reduction": 0.0096226408
+      },
+      "personal": 0.0658280135,
+      "other": 0.0669322364,
+      "vs_other": {
+        "delta": -0.0011042229,
+        "interval": [
+          -0.0015231852,
+          -0.0006852606
+        ],
+        "wins": 0.5885714286,
+        "relative_reduction": 0.0164976245
+      }
+    },
+    "it": {
+      "users": 454,
+      "original": 0.064923207,
+      "vs_original": {
+        "delta": -0.0003924798,
+        "interval": [
+          -0.0007222622,
+          -6.26975e-05
+        ],
+        "wins": 0.550660793,
+        "relative_reduction": 0.0060452935
+      },
+      "personal": 0.0645307272,
+      "other": 0.0650968183,
+      "vs_other": {
+        "delta": -0.0005660911,
+        "interval": [
+          -0.0010302337,
+          -0.0001019485
+        ],
+        "wins": 0.5572687225,
+        "relative_reduction": 0.0086961411
+      }
+    },
+    "pt": {
+      "users": 200,
+      "original": 0.0627020273,
+      "vs_original": {
+        "delta": -0.0014036506,
+        "interval": [
+          -0.0027780239,
+          -2.92773e-05
+        ],
+        "wins": 0.58,
+        "relative_reduction": 0.0223860485
+      },
+      "personal": 0.0612983767,
+      "other": 0.0633462345,
+      "vs_other": {
+        "delta": -0.0020478579,
+        "interval": [
+          -0.0036096212,
+          -0.0004860945
+        ],
+        "wins": 0.58,
+        "relative_reduction": 0.0323280124
+      }
+    }
+  }
+}
