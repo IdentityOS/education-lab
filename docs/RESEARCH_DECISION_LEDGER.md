@@ -275,3 +275,7 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 ## SD01 | 2026-12-16
 
 [Spacing versus recency](../research/spacing-diagnostic/README.md). Both exploratory checks failed. The demonstration remains an infrastructure test. The analysis derives an upper bound under default assumptions. No external validation.
+
+## SB01 | 2026-12-16
+
+[Scientific capability atlas](../research/sb01/README.md). Screened 100 cases, ran 55 and retained 45 unsupported. Two published sources provide six retrospective proxy comparisons. Equal-budget synthetic follow-up found no clear longitudinal advantage. The research freeze remains in place.
