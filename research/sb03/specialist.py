@@ -9,7 +9,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 from fsrs import Scheduler, Card, Rating
-from workbench.native import require_native_backend
+from research.sb03.sdk_check import verified_backend
 from workbench.population import Population
 from importlib.metadata import version
 
@@ -35,7 +35,7 @@ sql("create table base as select avg(y::decimal(18,12)) p from train")
 sql("""create table fit as select lang,h,floor(log2(gap)) g,
 (sum(y::decimal(18,12))+50*p)/(count(*)+50) emp from train cross join base group by lang,h,g,p""")
 # Only two synthetic sufficient histories. Never persist real identifiers.
-backend,_=require_native_backend()
+backend=verified_backend()
 store=backend(root_dir='switch')
 start=datetime(2020,1,1,tzinfo=timezone.utc)
 pop=Population.initialize('learners','SB03',seeds=list(range(321000,321128)))
