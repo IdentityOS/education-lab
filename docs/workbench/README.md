@@ -65,6 +65,7 @@ prospective validation and not a classroom claim.
 - [External learner](EXTERNAL-LEARNER.md) — the pyBKT integration and what it does not show.
 - [Acceptance test](ACCEPTANCE.md) — clean-room run at `2cd9b17`.
 - [Alpha demo](ALPHA-DEMO.md) — the 2027-03-04 listening-meeting script.
+- [Handoff](HANDOFF.md) — merge order, decisions, blockers and target reconciliation.
 
 ## Tests
 
