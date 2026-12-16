@@ -21,7 +21,7 @@ agree.
 | Check | Command | Observed |
 |---|---|---|
 | Acceptance script | `ETRIALS_DATA_DIR=… scripts/workbench_acceptance.sh <new-dir>` | exit 0 end to end |
-| Test suite | `python -m unittest discover -s tests` | 25 tests, OK with and without `ETRIALS_DATA_DIR` set |
+| Test suite | `python -m unittest discover -s tests` | 26 tests, OK with and without `ETRIALS_DATA_DIR` set |
 | Registry | `python -m workbench registry` | 12 entries (IEL-001–011 + ETRIALS-RETRO-1) |
 | IEL-009 reproduction | `reproduce --experiment IEL-009` | `completed`; all six gates agree with archived `scored.json` |
 | IEL-010 reproduction | `reproduce --experiment IEL-010` | `completed`; discovery accuracy/certificate pass, efficiency fails; H/L confirmation gates reproduce |

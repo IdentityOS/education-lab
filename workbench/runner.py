@@ -158,7 +158,8 @@ def _run_external(experiment_id: str, run_dir: Path, log: list) -> dict:
     result = run_command(["bash", str(script), experiment_id], REPO, timeout=1800)
     log.append(result)
     if result["returncode"] != 0:
-        return {"status": "blocked_or_failed", "returncode": result["returncode"],
+        status = "blocked" if result["returncode"] == 3 else "failed"
+        return {"status": status, "returncode": result["returncode"],
                 "detail": (result["stderr"] or result["stdout"])[-3000:]}
     (run_dir / "historical.log").write_text(result["stdout"] + "\n" + result["stderr"], encoding="utf-8")
     return {"status": "completed", "returncode": 0, "detail": result["stdout"][-3000:]}

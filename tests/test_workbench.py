@@ -121,6 +121,12 @@ class RunnerTests(unittest.TestCase):
             for name in ("config.json", "manifest.json", "report.md", "registry-entry.json", "README.md"):
                 self.assertTrue((export / name).exists(), name)
 
+    def test_human_cli_refuses_to_overwrite_output(self):
+        from workbench import cli
+        with tempfile.TemporaryDirectory() as tmp:
+            args = mock.Mock(data_dir=str(Path(tmp)), out=str(Path(tmp)))
+            self.assertEqual(cli.cmd_human(args), 2)
+
     def test_existing_run_directory_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "run"

@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config as configlib
@@ -82,9 +83,11 @@ def cmd_human(args):
     if not data_dir:
         print("set --data-dir or ETRIALS_DATA_DIR", file=sys.stderr)
         return 2
-    out = Path(args.out) if args.out else RUNS / "human-benchmark"
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = Path(args.out) if args.out else RUNS / f"{stamp}-human-benchmark"
     if out.exists():
-        shutil.rmtree(out)
+        print(f"refusing to overwrite existing output: {out}", file=sys.stderr)
+        return 2
     results = run_benchmark(Path(data_dir), out)
     print(f"wrote {out / 'results.json'}")
     for name, m in results["methods"].items():
