@@ -279,3 +279,7 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 ## SB01 | 2026-12-16
 
 [Scientific capability atlas](../research/sb01/README.md). Screened 100 cases, ran 55 and retained 45 unsupported. Two published sources provide six retrospective proxy comparisons. Equal-budget synthetic follow-up found no clear longitudinal advantage. The research freeze remains in place.
+
+## SB02 | 2026-12-16
+
+[External evidence and profile replication](../research/sb02/README.md). Learner-matched prior performance improved recall estimates modestly in two disjoint panels on one platform. Spacing forecasts remained sensitive to clock choice. Generation versus reading is unsupported. Retain the research freeze.

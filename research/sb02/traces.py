@@ -10,6 +10,9 @@ import numpy as np
 from workbench.native import require_native_backend
 from workbench.population import Population
 
+panel=sys.argv[2] if len(sys.argv)>2 else 'D'
+assert panel in ('D','D3')
+lo,hi=('c','g') if panel=='D' else ('8','c')
 source=Path(sys.argv[1]).resolve()
 assert hashlib.sha256(source.read_bytes()).hexdigest()=='26cf9b33f2e9b2e8aa9a8f262a017b30699ca2f625c56a12ce699d4ea7076873'
 db=duckdb.connect('analysis.db')
@@ -26,8 +29,8 @@ sql("""create table traces as select md5(user_id) u, learning_language lang,
 sql("""create view eligible as select *,floor(log2(gap))::int g,y/m truth from traces
  where hasword and u is not null and lang is not null and t is not null and gap>0 and n>0
  and m>0 and h between 0 and n and y between 0 and m""")
-sql("create view training as select * from eligible where t<1362590490 and u[1]<'c'")
-sql("create table testing as select * from eligible where t>=1362590490 and u[1]>='c'")
+sql(f"create view training as select * from eligible where t<1362590490 and u[1]<'{lo}'")
+sql(f"create table testing as select * from eligible where t>=1362590490 and u[1]>='{lo}' and u[1]<'{hi}'")
 out={}
 for name in ['traces','eligible','training','testing']:
     r=sql(f'select count(*),count(distinct u),min(t),max(t) from {name}').fetchone()
