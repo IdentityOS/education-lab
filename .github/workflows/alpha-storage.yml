@@ -1,0 +1,36 @@
+name: Alpha storage parity
+on:
+  push:
+    branches: [research/alpha-visit-frozen-demo]
+    paths: ['.github/workflows/alpha-storage.yml','research/alpha-storage/**']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute comparison
+        env:
+          PYTHONPATH: native-sdk
+        run: |
+          set -o pipefail
+          test "$(git -C native-sdk rev-parse HEAD)" = 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          python research/alpha-storage/compare.py "$RUNNER_TEMP/stores" | tee "$RUNNER_TEMP/storage-results.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha-storage-results
+          path: ${{ runner.temp }}/storage-results.json
