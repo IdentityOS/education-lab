@@ -51,8 +51,7 @@ reports and manifests if the machine, projector or network fails.
    safety gate fails at 11.76% wrong confident decisions; the guard costs 6–7×
    more learners. The workbench preserves the failure instead of tuning it away.
 5. **Human benchmark (2 min).** Show `/tmp/demo-human/report.md`: 44 public
-   experiments, whole-experiment split, ridge metadata 0.810 material sign
-   accuracy versus 0.429 baseline. Say the evidence class out loud:
+   experiments, whole-experiment split, ridge metadata 17/21 material sign predictions; the post-hoc constant-positive diagnostic is 16/21 and balanced accuracy is 66.9%. The 21 material contrasts arise from 10 experiments. Do not claim superiority; raw-source quality and orientation checks remain outstanding. Say the evidence class out loud:
    **retrospective, public since 2021, inspected aggregates during feasibility,
    not prospective validation, not a classroom claim.**
 6. **External learner (1 min).** `python -m workbench learner-demo --learner pybkt`
