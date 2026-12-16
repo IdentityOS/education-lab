@@ -67,6 +67,36 @@ network dependencies). API/job state is plain JSON on disk; logs are
 append-only JSONL; each study executes in a separate process so cancellation
 and recovery do not depend on HTTP worker threads.
 
+## Clean-room v2 acceptance (2026-12-16)
+
+A fresh `git clone` of the committed branch at `132ac93` was installed into its
+own virtual environment with the existing pinned SDK checkout:
+
+```sh
+git clone --branch research/research-platform-expansion-2026-12-16 <repo> /tmp/iel-v2-cleanroom
+cd /tmp/iel-v2-cleanroom
+IEL_INSTALL_ROOT=$PWD/install IEL_BIN_DIR=$PWD/bin \
+  IEL_NATIVE_SDK_DIR=/path/to/pinned/IdentityOS scripts/install.sh
+```
+
+Observed:
+
+| Check | Result |
+|---|---|
+| Install into fresh venv | exit 0; launchers written; native SDK commit verified |
+| `bin/iel-workbench extensions` | lists `abc-practice` |
+| `lab-new` → `lab-freeze` → `lab-run` (6 development seeds) | draft created, protocol frozen, job `completed` |
+| `lab-verify` | `verified: true` |
+| `lab-export` | package with README, manifest, protocol, protocol.sha256, report, results |
+| `lab-reproduce` | `completed`; scientific hash match, no differing sections |
+| `lab-compare` | `scientific_equal: true` |
+| Unit tests in clean-room venv | 55 tests: 51 OK, 2 skipped (optional pyBKT/pandas; Playwright not in project venv) |
+| Browser test (system Python + Playwright) | 1 test OK in ~22 s |
+
+The CLI JSON payloads are parseable directly; `job_dir` is a JSON field rather
+than trailing text. The clean-room run used only committed files, not the
+author's working tree.
+
 ## Commands used for verification
 
 ```sh
