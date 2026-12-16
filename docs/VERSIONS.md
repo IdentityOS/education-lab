@@ -4,9 +4,11 @@ Versioning separates integrated repository releases (iel-v*) from historical lea
 
 ## Integrated research preview
 
-- **iel-v0.6.0-preview.1 — Research Workbench** (candidate until the release workflow succeeds). [Release notes](releases/iel-v0.6.0-preview.1.md). Source workbench revision `f6c4c099d1faf48bf8d6433bdf2a6b35445d5a59`; integrated tag will reference the verified main revision, not this candidate. Registry, CLI, local interface, synthetic reproduction, pyBKT adapter, retrospective E-TRIALS and validation package. No independent human validation.
+- **iel-v0.6.0-preview.1 — Research Workbench** (candidate until the release workflow succeeds). [Release notes](releases/iel-v0.6.0-preview.1.md). Source workbench revision `f6c4c099d1faf48bf8d6433bdf2a6b35445d5a59`; [GitHub prerelease](https://github.com/IdentityOS/education-lab/releases/tag/iel-v0.6.0-preview.1) will reference the verified main revision, not this candidate; check the linked release for publication status. Registry, CLI, local interface, synthetic reproduction, pyBKT adapter, retrospective E-TRIALS and validation package. No independent human validation.
 - **2026-12-16 pre-consolidation**: [archive branch](https://github.com/IdentityOS/education-lab/tree/archive/2026-12-16-pre-consolidation), commit `69afababb756b9f41a1b640e560031c95b615740`. Research website and integration infrastructure before merging the latest scientific stack.
 - **IEL-010 integration**: `62798e24449d6b4e08c3fb612088fd553528d120` (PR #35 squash). Preserves the seven research files; [original artifact provenance](reviews/IEL-010-ARTIFACT-PROVENANCE.md).
+
+- **IEL-011 integration**: `ed00170942b660b930ce83b1307e5074c4edd188` (PR #37 squash). Guard failure and validation package integrated; [scientific CI](https://github.com/IdentityOS/education-lab/actions/runs/49838065352) passed on the reconciled research head.
 
 ## Historical research snapshots (not integrated releases)
 
