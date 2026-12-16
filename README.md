@@ -1,5 +1,7 @@
 # IdentityOS Education Lab
 
+[Run a paired prediction study with IdentityOS](docs/workbench/STUDIES.md)
+
 [Visit the research website](https://identityos.github.io/education-lab/)
 
 Public research infrastructure for longitudinal learner modeling, controlled educational simulation and independent scientific validation, built around [IdentityOS](https://github.com/IdentityOS/IdentityOS).

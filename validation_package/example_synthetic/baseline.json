@@ -1,0 +1,38 @@
+[
+  {
+    "task_id": "syn-001",
+    "prediction": "abstain",
+    "probabilities": {
+      "positive": 0.3333333333333333,
+      "negative": 0.3333333333333333,
+      "no_material_difference": 0.3333333333333333
+    }
+  },
+  {
+    "task_id": "syn-002",
+    "prediction": "abstain",
+    "probabilities": {
+      "positive": 0.3333333333333333,
+      "negative": 0.3333333333333333,
+      "no_material_difference": 0.3333333333333333
+    }
+  },
+  {
+    "task_id": "syn-003",
+    "prediction": "abstain",
+    "probabilities": {
+      "positive": 0.3333333333333333,
+      "negative": 0.3333333333333333,
+      "no_material_difference": 0.3333333333333333
+    }
+  },
+  {
+    "task_id": "syn-004",
+    "prediction": "abstain",
+    "probabilities": {
+      "positive": 0.3333333333333333,
+      "negative": 0.3333333333333333,
+      "no_material_difference": 0.3333333333333333
+    }
+  }
+]
