@@ -243,8 +243,8 @@ def _print_job(job):
     print(json.dumps({k: job.get(k) for k in (
         "id", "experiment_id", "plugin_id", "study_id", "split", "kind", "status",
         "error", "protocol_sha256", "result_sha256", "recovered", "reproduction",
+        "job_dir",
     )}, indent=2, sort_keys=True))
-    print("job_dir:", job.get("job_dir"))
 
 
 def cmd_lab_new(args):
