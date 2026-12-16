@@ -30,6 +30,7 @@ agree.
 | External learner | `learner-demo --learner pybkt` | 120 held-out predictions, accuracy 0.858, Brier 0.122 |
 | Restricted data | `reproduce --experiment IEL-002` | exit 2, manifest status `blocked`; no synthetic substitute |
 | Export | `export --run …/IEL-009` | package written with config, manifest, report, registry entry, README |
+| Local interface | `serve --port 8999`, `GET /api/registry`, `POST /api/run` | 12 registry entries; POST ran IEL-009 to `completed` through the CLI |
 | Compare | `compare …/IEL-010 …/etrials` | prints real gate/metric artifacts |
 
 The complete sequence was rerun from a new clone at `c8d1ce1` with a fresh
