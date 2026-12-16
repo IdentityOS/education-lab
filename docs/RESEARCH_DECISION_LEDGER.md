@@ -266,3 +266,8 @@ archive, or is it learning label conventions that correlate with direction? Woul
 a pre-registered split on a later time period be feasible from the archive's
 metadata? Is the 2% materiality threshold meaningful on the normalized scale? What
 minimum shared prediction task would make Model Human Learners a fair comparator?
+
+
+## D23 audit addendum (2026-12-16): no scientific promotion
+
+The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a72914e7`. The post-hoc aggregate reanalysis found 17/21 ridge sign predictions, 16/21 for a constant-positive diagnostic, balanced accuracy 0.66875 and 10 independent experiment clusters for 21 material contrasts. Paired cluster sign-flip p=0.0625 under the symmetry assumption. Raw-source uniqueness, missingness, orientation and normalization checks remain blocked. The original protocol and outcomes are preserved. No candidate is adopted based on this audit. [Audit](workbench/BENCHMARK-AUDIT-2026-12-16.md); [independent researcher evaluation proposal](validation/INDEPENDENT-RESEARCHER-EVALUATION.md). No IEL-012, no independent validation and no milestone promotion. Obtain external review and independent outcome custody before a new confirmatory human evaluation.
