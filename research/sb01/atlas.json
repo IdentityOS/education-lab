@@ -1,0 +1,1650 @@
+{
+ "S01": {
+  "id": "S01",
+  "role": "E",
+  "question": "Which studied gap maximizes recall after 7 days?",
+  "test": "gap7",
+  "track": "published proxy",
+  "first": {
+   "means": {
+    "0": 26.00120081796947,
+    "1": 24.491492026519772,
+    "2": 23.17132696038315,
+    "7": 18.677773059415014,
+    "21": 14.695068654761997,
+    "105": 13.976435062481883
+   },
+   "best": [
+    0
+   ],
+   "human_peak": 1
+  },
+  "second": {
+   "means": {
+    "0": 25.927071053134622,
+    "1": 24.42666924317894,
+    "2": 23.11464266832565,
+    "7": 18.648790416334815,
+    "21": 14.690638399798093,
+    "105": 13.97643500596566
+   },
+   "best": [
+    0
+   ],
+   "human_peak": 1
+  }
+ },
+ "S02": {
+  "id": "S02",
+  "role": "E",
+  "question": "Which studied gap maximizes recall after 35 days?",
+  "test": "gap35",
+  "track": "published proxy",
+  "first": {
+   "means": {
+    "0": 12.445352622118675,
+    "1": 12.397331543237726,
+    "4": 12.286509798616438,
+    "7": 12.21240776277611,
+    "11": 12.150304707820084,
+    "21": 12.085725210843892,
+    "105": 12.062866788996692
+   },
+   "best": [
+    0
+   ],
+   "human_peak": 11
+  },
+  "second": {
+   "means": {
+    "0": 12.442994689711629,
+    "1": 12.395269648911,
+    "4": 12.285131092949785,
+    "7": 12.21148587784213,
+    "11": 12.149765672867819,
+    "21": 12.085584292526207,
+    "105": 12.062866787199013
+   },
+   "best": [
+    0
+   ],
+   "human_peak": 11
+  }
+ },
+ "S03": {
+  "id": "S03",
+  "role": "E",
+  "question": "Which studied gap maximizes recall after 70 days?",
+  "test": "gap70",
+  "track": "published proxy",
+  "first": {
+   "means": {
+    "0": 12.005982427234283,
+    "1": 12.005337359492792,
+    "7": 12.002853276082128,
+    "14": 12.001629866414113,
+    "21": 12.001151547808515,
+    "105": 12.000844490347529
+   },
+   "best": [
+    0
+   ],
+   "human_peak": 21
+  },
+  "second": {
+   "means": {
+    "0": 12.005950753099343,
+    "1": 12.005309662041016,
+    "7": 12.002840892390507,
+    "14": 12.001625024740662,
+    "21": 12.001149654851027,
+    "105": 12.000844490323379
+   },
+   "best": [
+    0
+   ],
+   "human_peak": 21
+  }
+ },
+ "S04": {
+  "id": "S04",
+  "role": "R",
+  "question": "Does the best gap remain above zero after 350 days?",
+  "test": "gap350",
+  "track": "published proxy",
+  "first": {
+   "means": {
+    "0": 12.0,
+    "1": 12.0,
+    "7": 12.0,
+    "21": 12.0,
+    "35": 12.0,
+    "70": 12.0,
+    "105": 12.0
+   },
+   "best": [
+    0,
+    1,
+    7,
+    21,
+    35,
+    70,
+    105
+   ],
+   "human_peak": 21
+  },
+  "second": {
+   "means": {
+    "0": 12.0,
+    "1": 12.0,
+    "7": 12.0,
+    "21": 12.0,
+    "35": 12.0,
+    "70": 12.0,
+    "105": 12.0
+   },
+   "best": [
+    0,
+    1,
+    7,
+    21,
+    35,
+    70,
+    105
+   ],
+   "human_peak": 21
+  }
+ },
+ "S05": {
+  "id": "S05",
+  "role": "R",
+  "question": "Does 2 plus 2 outperform 4 together one week later in permutation problems?",
+  "test": "S2.W1.S2.W1:M4.W1",
+  "track": "published proxy",
+  "first": {
+   "mean_pp": -12.395176578252421,
+   "sd_pp": 1.1387713678099005,
+   "interval": [
+    -12.5912040623861,
+    -12.202112336068453
+   ],
+   "min": -14.200865475251874,
+   "max": -10.484556701563761
+  },
+  "scales": {
+   "1": [
+    -12.395176578252421,
+    -12.423743199054314
+   ],
+   "2": [
+    -12.422394937172907,
+    -12.437789607441772
+   ],
+   "4": [
+    -11.544981882795039,
+    -11.544002208413115
+   ],
+   "8": [
+    -8.423665676503585,
+    -8.411788313010597
+   ]
+  },
+  "second": {
+   "mean_pp": -12.423743199054314,
+   "sd_pp": 1.097043451002882,
+   "interval": [
+    -12.60923552417903,
+    -12.238412054716465
+   ],
+   "min": -14.288839627027578,
+   "max": -10.49401635254523
+  }
+ },
+ "S06": {
+  "id": "S06",
+  "role": "D",
+  "question": "Does a single within-day spacing policy suit both simple and complex subtraction?",
+  "test": "!task_complexity",
+  "track": "unsupported"
+ },
+ "S07": {
+  "id": "S07",
+  "role": "D",
+  "question": "Does an expanding schedule beat a uniform schedule with equal last exposure?",
+  "test": "S2.W1.S2.W3.S2.W4:S2.W2.S2.W2.S2.W4",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": -0.23299213754319495,
+   "sd_pp": 0.046164694945872956,
+   "interval": [
+    -0.24093890303260376,
+    -0.22516549902968847
+   ],
+   "min": -0.30619302707507856,
+   "max": -0.15553744711266404
+  },
+  "second": {
+   "mean_pp": -0.23415020084916885,
+   "sd_pp": 0.044473085370347006,
+   "interval": [
+    -0.24166988113464402,
+    -0.22663705467762466
+   ],
+   "min": -0.309759414494593,
+   "max": -0.15592093225658488
+  }
+ },
+ "S08": {
+  "id": "S08",
+  "role": "N",
+  "question": "Does partitioning four massed items without time passing change mastery?",
+  "test": "M2.M2:M4",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "S09": {
+  "id": "S09",
+  "role": "U",
+  "question": "Can expanding gaps beat contracting gaps on delayed transfer?",
+  "test": "S2.W1.S2.W3.S2.W8:S2.W3.S2.W1.S2.W8:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.0068747805194148415,
+   "sd_pp": 0.05760791957079515,
+   "interval": [
+    -0.003315558778364897,
+    0.016639589752906525
+   ],
+   "min": -0.09415178370293376,
+   "max": 0.09858362959193911
+  },
+  "second": {
+   "mean_pp": 0.002660665422824282,
+   "sd_pp": 0.05541937809399621,
+   "interval": [
+    -0.006784831555553632,
+    0.012151494562026093
+   ],
+   "min": -0.09349500769462438,
+   "max": 0.09472173736461542
+  }
+ },
+ "S10": {
+  "id": "S10",
+  "role": "U",
+  "question": "Does a middle booster outperform a late booster at the same final session?",
+  "test": "S2.W2.S2.W2.S2.W8:S2.W3.S2.W1.S2.W8",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": -0.20081207871943488,
+   "sd_pp": 0.03172752033706115,
+   "interval": [
+    -0.20627363682080838,
+    -0.1954330800517471
+   ],
+   "min": -0.2511207120600645,
+   "max": -0.1475799438874752
+  },
+  "second": {
+   "mean_pp": -0.20160797864111665,
+   "sd_pp": 0.030564931105771194,
+   "interval": [
+    -0.20677601472291765,
+    -0.19644443324711966
+   ],
+   "min": -0.2535717762231613,
+   "max": -0.14784350097836807
+  }
+ },
+ "F01": {
+  "id": "F01",
+  "role": "E",
+  "question": "Does recall fall after an unpracticed interval?",
+  "test": "W4:W0",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": -12.076111751578955,
+   "sd_pp": 3.5100021763300493,
+   "interval": [
+    -12.671188102629577,
+    -11.471901885244685
+   ],
+   "min": -17.965160348062575,
+   "max": -6.51048889048408
+  },
+  "second": {
+   "mean_pp": -11.988061679352535,
+   "sd_pp": 3.3813854206347984,
+   "interval": [
+    -12.559302525720728,
+    -11.416324030088969
+   ],
+   "min": -17.936003138397112,
+   "max": -6.239328697207181
+  }
+ },
+ "F02": {
+  "id": "F02",
+  "role": "E",
+  "question": "Is loss from tick 0 to 4 greater than loss from 4 to 8?",
+  "test": "curvature",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 5.352474499723348,
+   "sd_pp": 1.5557323026862198,
+   "interval": [
+    5.084671586951149,
+    5.616229180030145
+   ],
+   "min": 2.885632932511733,
+   "max": 7.962667506275203
+  },
+  "second": {
+   "mean_pp": 5.313448215768242,
+   "sd_pp": 1.4987257165219297,
+   "interval": [
+    5.060037908612473,
+    5.56663832582054
+   ],
+   "min": 2.7654470606258634,
+   "max": 7.949744205760286
+  }
+ },
+ "F03": {
+  "id": "F03",
+  "role": "E",
+  "question": "Does review after a gap restore target accuracy relative to waiting?",
+  "test": "M2.W3.M2:M2.W3",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 13.395720763978932,
+   "sd_pp": 1.0010358340384298,
+   "interval": [
+    13.226007834623045,
+    13.568038528212506
+   ],
+   "min": 11.716192268746596,
+   "max": 14.983009786268006
+  },
+  "second": {
+   "mean_pp": 13.420832223476792,
+   "sd_pp": 0.9643549504261794,
+   "interval": [
+    13.257917066062591,
+    13.583889066700786
+   ],
+   "min": 11.724507765498288,
+   "max": 15.060343376561903
+  }
+ },
+ "F04": {
+  "id": "F04",
+  "role": "R",
+  "question": "Does the early versus late loss pattern persist after six items?",
+  "test": "curvature6",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 9.354144891616583,
+   "sd_pp": 0.5215066341963375,
+   "interval": [
+    9.264373023135958,
+    9.442559727088488
+   ],
+   "min": 8.527219693373382,
+   "max": 10.22912381125417
+  },
+  "second": {
+   "mean_pp": 9.34106264992534,
+   "sd_pp": 0.5023971043458441,
+   "interval": [
+    9.256115415669628,
+    9.425936070549945
+   ],
+   "min": 8.486931444927993,
+   "max": 10.224791711867532
+  }
+ },
+ "F05": {
+  "id": "F05",
+  "role": "R",
+  "question": "Can the model recover relearning savings measured as trials to criterion?",
+  "test": "!relearning_criterion",
+  "track": "unsupported"
+ },
+ "F06": {
+  "id": "F06",
+  "role": "D",
+  "question": "Can expected retention rebound across sleep without review?",
+  "test": "!sleep",
+  "track": "unsupported"
+ },
+ "F07": {
+  "id": "F07",
+  "role": "N",
+  "question": "Does doubling massed dosage from two to four have negligible delayed effect in the 2007 study?",
+  "test": "M4.W1:M2.W1",
+  "track": "published proxy",
+  "first": {
+   "mean_pp": 8.746356020378178,
+   "sd_pp": 1.3037548614687346,
+   "interval": [
+    8.52532091935767,
+    8.970783673412946
+   ],
+   "min": 6.5589283917380925,
+   "max": 10.8136504258309
+  },
+  "scales": {
+   "1": [
+    8.746356020378178,
+    8.779061330503623
+   ],
+   "2": [
+    7.820869773582233,
+    7.848816688428079
+   ],
+   "4": [
+    6.241650405702066,
+    6.262032593700705
+   ],
+   "8": [
+    3.9489952334348652,
+    3.9597801542881044
+   ]
+  },
+  "second": {
+   "mean_pp": 8.779061330503623,
+   "sd_pp": 1.255981466444991,
+   "interval": [
+    8.566879686986601,
+    8.991427506439004
+   ],
+   "min": 6.569758542814519,
+   "max": 10.91437014122183
+  }
+ },
+ "F08": {
+  "id": "F08",
+  "role": "N",
+  "question": "Does dividing an unobserved time interval affect retention?",
+  "test": "M3.W2.W6:M3.W8",
+  "track": "control",
+  "first": {
+   "mean_pp": 4.718447854656915e-16,
+   "sd_pp": 1.5681131418443457e-15,
+   "interval": [
+    2.220446049250313e-16,
+    7.494005416219807e-16
+   ],
+   "min": -3.552713678800501e-15,
+   "max": 7.105427357601002e-15
+  },
+  "second": {
+   "mean_pp": 5.551115123125783e-17,
+   "sd_pp": 1.942546830416284e-15,
+   "interval": [
+    -2.7755575615628914e-16,
+    3.885780586188048e-16
+   ],
+   "min": -7.105427357601002e-15,
+   "max": 7.105427357601002e-15
+  }
+ },
+ "F09": {
+  "id": "F09",
+  "role": "U",
+  "question": "Does a short booster remain useful after 32 ticks?",
+  "test": "M4.W4.M1.W32:M4.W36",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.13679675065458197,
+   "sd_pp": 0.0020574830759565767,
+   "interval": [
+    0.13644793049445636,
+    0.1371509246726756
+   ],
+   "min": 0.13334472492580574,
+   "max": 0.1400591916072056
+  },
+  "second": {
+   "mean_pp": 0.1368483635950709,
+   "sd_pp": 0.001982090872523784,
+   "interval": [
+    0.13651351526317418,
+    0.1371835031414737
+   ],
+   "min": 0.1333618162159027,
+   "max": 0.14021813951678297
+  }
+ },
+ "F10": {
+  "id": "F10",
+  "role": "U",
+  "question": "Does a transfer benefit persist after 64 ticks?",
+  "test": "M8.W64:W64:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.007141377687370998,
+   "sd_pp": 0.0013165629248181924,
+   "interval": [
+    0.006908489171161233,
+    0.007364541202049505
+   ],
+   "min": 0.004832531440746024,
+   "max": 0.009237278241776892
+  },
+  "second": {
+   "mean_pp": 0.0070450689204787365,
+   "sd_pp": 0.001266546319649335,
+   "interval": [
+    0.006829202921135868,
+    0.007261970934360676
+   ],
+   "min": 0.004847541303085734,
+   "max": 0.009149019124558677
+  }
+ },
+ "R01": {
+  "id": "R01",
+  "role": "E",
+  "question": "Does effortful recall beat restudy after one week?",
+  "test": "!restudy",
+  "track": "unsupported"
+ },
+ "R02": {
+  "id": "R02",
+  "role": "E",
+  "question": "Can restudy outperform testing on a five-minute assessment?",
+  "test": "!restudy",
+  "track": "unsupported"
+ },
+ "R03": {
+  "id": "R03",
+  "role": "E",
+  "question": "Do repeated retrieval attempts outperform a single retrieval after delay?",
+  "test": "!retrieval_learning",
+  "track": "unsupported"
+ },
+ "R04": {
+  "id": "R04",
+  "role": "R",
+  "question": "Does the retrieval effect generalize to classroom quizzes?",
+  "test": "!retrieval_learning",
+  "track": "unsupported"
+ },
+ "R05": {
+  "id": "R05",
+  "role": "R",
+  "question": "Does the effect extend to free recall of prose?",
+  "test": "!free_recall",
+  "track": "unsupported"
+ },
+ "R06": {
+  "id": "R06",
+  "role": "D",
+  "question": "Does unsuccessful retrieval help when followed by correction?",
+  "test": "!error_correction",
+  "track": "unsupported"
+ },
+ "R07": {
+  "id": "R07",
+  "role": "D",
+  "question": "Does multiple choice produce a different benefit from cued recall?",
+  "test": "!test_format",
+  "track": "unsupported"
+ },
+ "R08": {
+  "id": "R08",
+  "role": "N",
+  "question": "Does a measurement-only probe leave later expected performance unchanged?",
+  "test": "M3.Q.W4:M3.W4",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "R09": {
+  "id": "R09",
+  "role": "U",
+  "question": "Can retrieval before instruction benefit novices with no correct responses?",
+  "test": "!pretesting",
+  "track": "unsupported"
+ },
+ "R10": {
+  "id": "R10",
+  "role": "U",
+  "question": "Can learners benefit from alternating recognition and recall at equal time cost?",
+  "test": "!test_format",
+  "track": "unsupported"
+ },
+ "C01": {
+  "id": "C01",
+  "role": "E",
+  "question": "Do worked examples improve novice algebra performance over solving alone?",
+  "test": "!worked_examples",
+  "track": "unsupported"
+ },
+ "C02": {
+  "id": "C02",
+  "role": "E",
+  "question": "Does separating diagrams and relevant text impose split attention costs?",
+  "test": "!presentation",
+  "track": "unsupported"
+ },
+ "C03": {
+  "id": "C03",
+  "role": "E",
+  "question": "Does redundant guidance hinder advanced learners?",
+  "test": "!guidance",
+  "track": "unsupported"
+ },
+ "C04": {
+  "id": "C04",
+  "role": "R",
+  "question": "Does the worked example benefit transfer to geometry?",
+  "test": "!worked_examples",
+  "track": "unsupported"
+ },
+ "C05": {
+  "id": "C05",
+  "role": "R",
+  "question": "Does the expertise reversal replicate under multimedia instruction?",
+  "test": "!presentation",
+  "track": "unsupported"
+ },
+ "C06": {
+  "id": "C06",
+  "role": "D",
+  "question": "Does gradually fading guidance outperform abrupt removal?",
+  "test": "!guidance",
+  "track": "unsupported"
+ },
+ "C07": {
+  "id": "C07",
+  "role": "N",
+  "question": "Does irrelevant formatting leave performance unchanged?",
+  "test": "!presentation",
+  "track": "unsupported"
+ },
+ "C08": {
+  "id": "C08",
+  "role": "N",
+  "question": "Do identical one-session exposures leave identical transfer under equal labels?",
+  "test": "M6:M6:T",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "C09": {
+  "id": "C09",
+  "role": "U",
+  "question": "Can prior skill predict the point at which guidance becomes harmful?",
+  "test": "!guidance",
+  "track": "unsupported"
+ },
+ "C10": {
+  "id": "C10",
+  "role": "U",
+  "question": "Can shorter sessions reduce overload at fixed total exposure?",
+  "test": "!load",
+  "track": "unsupported"
+ },
+ "P01": {
+  "id": "P01",
+  "role": "E",
+  "question": "Does personalized vocabulary review beat fixed review over a semester?",
+  "test": "!item_specific_memory",
+  "track": "unsupported"
+ },
+ "P02": {
+  "id": "P02",
+  "role": "E",
+  "question": "Can step tutoring outperform answer-only tutoring?",
+  "test": "!tutor_actions",
+  "track": "unsupported"
+ },
+ "P03": {
+  "id": "P03",
+  "role": "E",
+  "question": "Does targeted extra practice raise scores relative to no review?",
+  "test": "A.W4:W4",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 7.299015704397256,
+   "sd_pp": 7.427460888977317,
+   "interval": [
+    5.982256053692054,
+    8.568547307382785
+   ],
+   "min": 0.0,
+   "max": 16.96210655308651
+  },
+  "second": {
+   "mean_pp": 7.364678822597917,
+   "sd_pp": 7.497722775850671,
+   "interval": [
+    6.086977946207307,
+    8.663113039319297
+   ],
+   "min": 0.0,
+   "max": 17.279087773924903
+  }
+ },
+ "P04": {
+  "id": "P04",
+  "role": "R",
+  "question": "Does the same targeting policy improve transfer?",
+  "test": "A.W4:W4:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 1.0671147206259555,
+   "sd_pp": 1.0713103076405932,
+   "interval": [
+    0.8834808542060323,
+    1.2504906832727407
+   ],
+   "min": 0.0,
+   "max": 2.1402454833476448
+  },
+  "second": {
+   "mean_pp": 1.067241989362265,
+   "sd_pp": 1.071437834209584,
+   "interval": [
+    0.8839064781306106,
+    1.250805468816241
+   ],
+   "min": 0.0,
+   "max": 2.1401770907940048
+  }
+ },
+ "P05": {
+  "id": "P05",
+  "role": "R",
+  "question": "Does the personalized-review result extend to multiple mathematics skills?",
+  "test": "!item_specific_memory",
+  "track": "unsupported"
+ },
+ "P06": {
+  "id": "P06",
+  "role": "D",
+  "question": "Can adaptive allocation beat uniform practice with the same item budget?",
+  "test": "A.W4:M2.W4",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": -0.6107303322892839,
+   "sd_pp": 7.134680812595162,
+   "interval": [
+    -1.8719806305259832,
+    0.581709088064882
+   ],
+   "min": -9.603780839772437,
+   "max": 7.4558408410098345
+  },
+  "second": {
+   "mean_pp": -0.5718674286357563,
+   "sd_pp": 7.1441060676076855,
+   "interval": [
+    -1.8175056986489229,
+    0.6694974263456539
+   ],
+   "min": -9.684287057234847,
+   "max": 7.592772630968984
+  }
+ },
+ "P07": {
+  "id": "P07",
+  "role": "D",
+  "question": "Does allocating items by current errors beat rewarding high scores?",
+  "test": "A.W4:H.W4",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.44663496640590566,
+   "sd_pp": 14.323948085759312,
+   "interval": [
+    -2.079686990355934,
+    2.8248010158464756
+   ],
+   "min": -17.133784208918396,
+   "max": 16.96210655308651
+  },
+  "second": {
+   "mean_pp": 0.5307788002614569,
+   "sd_pp": 14.359186613316119,
+   "interval": [
+    -1.9668566752549965,
+    3.0349498632383414
+   ],
+   "min": -17.27551728172901,
+   "max": 17.279087773924903
+  }
+ },
+ "P08": {
+  "id": "P08",
+  "role": "N",
+  "question": "How large is the realized gap between complementary random allocations?",
+  "test": "B.W4:J.W4",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.015390303827899965,
+   "sd_pp": 14.330956128636247,
+   "interval": [
+    -2.463191776588306,
+    2.487771273809038
+   ],
+   "min": -16.99364292443839,
+   "max": 17.133784208918396
+  },
+  "second": {
+   "mean_pp": 0.13276846762418126,
+   "sd_pp": 14.368452191587158,
+   "interval": [
+    -2.3673086573594184,
+    2.6636440860439006
+   ],
+   "min": -17.279087773924903,
+   "max": 17.27551728172901
+  }
+ },
+ "P09": {
+  "id": "P09",
+  "role": "U",
+  "question": "Does targeted review retain an advantage after 24 ticks?",
+  "test": "A.W24:M2.W24",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.012962841109129652,
+   "sd_pp": 0.589851069648009,
+   "interval": [
+    -0.09205320689523971,
+    0.11196195525711522
+   ],
+   "min": -0.6360757560671182,
+   "max": 0.6379560864027827
+  },
+  "second": {
+   "mean_pp": 0.014362582794760895,
+   "sd_pp": 0.5904816776892065,
+   "interval": [
+    -0.08611902571743073,
+    0.11693178101319082
+   ],
+   "min": -0.6386526172826983,
+   "max": 0.6430911806657029
+  }
+ },
+ "P10": {
+  "id": "P10",
+  "role": "U",
+  "question": "Can adaptive targeting improve transfer at fixed total dosage?",
+  "test": "A.W4:M2.W4:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 0.005436663149194082,
+   "sd_pp": 1.0713118991705635,
+   "interval": [
+    -0.17821098740802913,
+    0.1888116892609545
+   ],
+   "min": -1.0618180983996588,
+   "max": 1.0787216950982668
+  },
+  "second": {
+   "mean_pp": 0.005570366908658392,
+   "sd_pp": 1.0714394439737907,
+   "interval": [
+    -0.17775939162223833,
+    0.18913497210994606
+   ],
+   "min": -1.0618122012266227,
+   "max": 1.0786515652498565
+  }
+ },
+ "M01": {
+  "id": "M01",
+  "role": "E",
+  "question": "Do interpolated quizzes reduce mind wandering during lectures?",
+  "test": "!attention",
+  "track": "unsupported"
+ },
+ "M02": {
+  "id": "M02",
+  "role": "E",
+  "question": "Do interpolated tests improve note taking?",
+  "test": "!note_taking",
+  "track": "unsupported"
+ },
+ "M03": {
+  "id": "M03",
+  "role": "E",
+  "question": "Does a motivational message affect completion?",
+  "test": "!motivation",
+  "track": "unsupported"
+ },
+ "M04": {
+  "id": "M04",
+  "role": "R",
+  "question": "Does intermittent testing affect attention in a second subject?",
+  "test": "!attention",
+  "track": "unsupported"
+ },
+ "M05": {
+  "id": "M05",
+  "role": "R",
+  "question": "Do motivational prompts alter persistence during online mathematics?",
+  "test": "!motivation",
+  "track": "unsupported"
+ },
+ "M06": {
+  "id": "M06",
+  "role": "D",
+  "question": "Does giving a choice of tasks improve engagement?",
+  "test": "!choice",
+  "track": "unsupported"
+ },
+ "M07": {
+  "id": "M07",
+  "role": "N",
+  "question": "Does an encouragement message without instructional content leave learning unchanged?",
+  "test": "!motivation",
+  "track": "unsupported"
+ },
+ "M08": {
+  "id": "M08",
+  "role": "N",
+  "question": "Does inserting an empty practice event alter retention?",
+  "test": "M2.M0.W2:M2.W2",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "M09": {
+  "id": "M09",
+  "role": "U",
+  "question": "Can a behavioral lapse be distinguished from an unobserved response?",
+  "test": "!missingness",
+  "track": "unsupported"
+ },
+ "M10": {
+  "id": "M10",
+  "role": "U",
+  "question": "Do self-selected breaks offset fatigue after controlling for total time?",
+  "test": "!fatigue",
+  "track": "unsupported"
+ },
+ "T01": {
+  "id": "T01",
+  "role": "E",
+  "question": "Does target practice change performance on a related skill?",
+  "test": "M4:W0:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 2.7813109962271865,
+   "sd_pp": 0.2582858605353453,
+   "interval": [
+    2.7375303463681595,
+    2.8269995156926333
+   ],
+   "min": 2.370133172450821,
+   "max": 3.2342649176933627
+  },
+  "second": {
+   "mean_pp": 2.800205036356168,
+   "sd_pp": 0.24847350621212158,
+   "interval": [
+    2.757652779831783,
+    2.8425540455448477
+   ],
+   "min": 2.387448016740649,
+   "max": 3.2313202538736903
+  }
+ },
+ "T02": {
+  "id": "T02",
+  "role": "E",
+  "question": "Is improvement larger on the trained skill than on a related skill?",
+  "test": "specificity",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 20.209925307284706,
+   "sd_pp": 3.6379827967051517,
+   "interval": [
+    19.595741747574188,
+    20.840757158780935
+   ],
+   "min": 14.016636970871787,
+   "max": 25.96182950153188
+  },
+  "second": {
+   "mean_pp": 20.281020927337316,
+   "sd_pp": 3.4316281871314094,
+   "interval": [
+    19.695315446291854,
+    20.866902346310575
+   ],
+   "min": 14.063070411178597,
+   "max": 26.321712861165775
+  }
+ },
+ "T03": {
+  "id": "T03",
+  "role": "E",
+  "question": "Does repeated testing facilitate novel inference more than restudy?",
+  "test": "!inference",
+  "track": "unsupported"
+ },
+ "T04": {
+  "id": "T04",
+  "role": "R",
+  "question": "Does the target versus transfer contrast persist with distributed practice?",
+  "test": "specificityS",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 6.993413710521972,
+   "sd_pp": 1.8377913302773683,
+   "interval": [
+    6.681111581065593,
+    7.314018582985189
+   ],
+   "min": 3.6698823162070866,
+   "max": 10.119069386382535
+  },
+  "second": {
+   "mean_pp": 7.008882782176091,
+   "sd_pp": 1.6642350348957047,
+   "interval": [
+    6.723308478489718,
+    7.284796323101654
+   ],
+   "min": 3.6692347610742964,
+   "max": 10.29868937226026
+  }
+ },
+ "T05": {
+  "id": "T05",
+  "role": "R",
+  "question": "Does transfer persist one interval after training?",
+  "test": "M4.W1:W1:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 2.6256707043680523,
+   "sd_pp": 0.16963479146939736,
+   "interval": [
+    2.5969168213880174,
+    2.6556776217269915
+   ],
+   "min": 2.355620829208121,
+   "max": 2.9231579297775383
+  },
+  "second": {
+   "mean_pp": 2.638079771401963,
+   "sd_pp": 0.16319031682415747,
+   "interval": [
+    2.6101326621521377,
+    2.6658933935947036
+   ],
+   "min": 2.3669927254255256,
+   "max": 2.921223958510339
+  }
+ },
+ "T06": {
+  "id": "T06",
+  "role": "D",
+  "question": "Can different surface features reverse transfer?",
+  "test": "!item_features",
+  "track": "unsupported"
+ },
+ "T07": {
+  "id": "T07",
+  "role": "D",
+  "question": "Can longer training induce negative transfer to a conflicting rule?",
+  "test": "!conflicting_rules",
+  "track": "unsupported"
+ },
+ "T08": {
+  "id": "T08",
+  "role": "N",
+  "question": "Does measuring a target skill alter transfer without training?",
+  "test": "Q.W2:W2:T",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "T09": {
+  "id": "T09",
+  "role": "U",
+  "question": "Does spacing improve transfer at tick 14 with matched final exposure?",
+  "test": "S2.W2.S2.W12:W2.M4.W12:T",
+  "track": "synthetic",
+  "first": {
+   "mean_pp": 1.9294741749400859,
+   "sd_pp": 0.3646291606282549,
+   "interval": [
+    1.8649744517709423,
+    1.9912805067956834
+   ],
+   "min": 1.2900268283251215,
+   "max": 2.5099450704113977
+  },
+  "second": {
+   "mean_pp": 1.9028009456009816,
+   "sd_pp": 0.3507767936684534,
+   "interval": [
+    1.84301569974238,
+    1.9628731212406607
+   ],
+   "min": 1.2941838901738638,
+   "max": 2.485501234706547
+  }
+ },
+ "T10": {
+  "id": "T10",
+  "role": "U",
+  "question": "Can training a second skill interfere with the first?",
+  "test": "!bidirectional_training",
+  "track": "unsupported"
+ },
+ "B01": {
+  "id": "B01",
+  "role": "E",
+  "question": "Does correcting a wrong answer improve delayed performance?",
+  "test": "!error_correction",
+  "track": "unsupported"
+ },
+ "B02": {
+  "id": "B02",
+  "role": "E",
+  "question": "Does feedback timing affect multiple-choice retention?",
+  "test": "!feedback",
+  "track": "unsupported"
+ },
+ "B03": {
+  "id": "B03",
+  "role": "E",
+  "question": "Does explanatory feedback outperform correctness-only signals?",
+  "test": "!feedback",
+  "track": "unsupported"
+ },
+ "B04": {
+  "id": "B04",
+  "role": "R",
+  "question": "Does a common-error hint help in online mathematics?",
+  "test": "!feedback",
+  "track": "unsupported"
+ },
+ "B05": {
+  "id": "B05",
+  "role": "R",
+  "question": "Does video feedback outperform text on equivalent content?",
+  "test": "!presentation",
+  "track": "unsupported"
+ },
+ "B06": {
+  "id": "B06",
+  "role": "D",
+  "question": "Can praise impair later learning relative to task-specific feedback?",
+  "test": "!feedback",
+  "track": "unsupported"
+ },
+ "B07": {
+  "id": "B07",
+  "role": "N",
+  "question": "Does an identical assessment repeated at the same tick yield new evidence?",
+  "test": "repeat",
+  "track": "control",
+  "first": {
+   "equal": 128,
+   "n": 128
+  },
+  "second": {
+   "equal": 128,
+   "n": 128
+  }
+ },
+ "B08": {
+  "id": "B08",
+  "role": "N",
+  "question": "Does observing an answer without giving feedback alter the latent score?",
+  "test": "M4.Q:M4",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "B09": {
+  "id": "B09",
+  "role": "U",
+  "question": "Should an uncertain tutor withhold a hint when the error cause is ambiguous?",
+  "test": "!tutor_actions",
+  "track": "unsupported"
+ },
+ "B10": {
+  "id": "B10",
+  "role": "U",
+  "question": "Does correcting misconceptions early reduce later dependence on hints?",
+  "test": "!misconceptions",
+  "track": "unsupported"
+ },
+ "I01": {
+  "id": "I01",
+  "role": "E",
+  "question": "Do initially stronger learners retain an advantage after equal practice?",
+  "test": "rank",
+  "track": "synthetic",
+  "first": {
+   "rho": 1.0
+  },
+  "second": {
+   "rho": 1.0
+  }
+ },
+ "I02": {
+  "id": "I02",
+  "role": "E",
+  "question": "Do lower initial scores predict larger raw gains on equal practice?",
+  "test": "gain",
+  "track": "synthetic",
+  "first": {
+   "rho": -1.0
+  },
+  "second": {
+   "rho": -1.0
+  }
+ },
+ "I03": {
+  "id": "I03",
+  "role": "E",
+  "question": "Is the fraction of remaining mastery acquired constant across learners?",
+  "test": "fraction",
+  "track": "synthetic",
+  "first": {
+   "fraction": 0.4529918400000001,
+   "fraction_sd": 1.304179539843135e-16,
+   "gain_sd_pp": 3.587321339979433
+  },
+  "second": {
+   "fraction": 0.45299184000000015,
+   "fraction_sd": 1.7282533211594023e-16,
+   "gain_sd_pp": 3.4558713837668957
+  }
+ },
+ "I04": {
+  "id": "I04",
+  "role": "R",
+  "question": "Does the starting-score advantage persist after a delay?",
+  "test": "rankDelay",
+  "track": "synthetic",
+  "first": {
+   "rho": 1.0
+  },
+  "second": {
+   "rho": 1.0
+  }
+ },
+ "I05": {
+  "id": "I05",
+  "role": "R",
+  "question": "Does proportional learning remain constant in spaced mode without gaps?",
+  "test": "fractionS",
+  "track": "synthetic",
+  "first": {
+   "fraction": 0.21925104,
+   "fraction_sd": 1.0279510946304736e-16,
+   "gain_sd_pp": 1.7362872024464817
+  },
+  "second": {
+   "fraction": 0.21925104,
+   "fraction_sd": 1.180142144423075e-16,
+   "gain_sd_pp": 1.6726645561587397
+  }
+ },
+ "I06": {
+  "id": "I06",
+  "role": "D",
+  "question": "Can raw gain differences be interpreted as distinct learning rates?",
+  "test": "gainRate",
+  "track": "synthetic",
+  "first": {
+   "fraction": 0.4529918400000001,
+   "fraction_sd": 1.304179539843135e-16,
+   "gain_sd_pp": 3.587321339979433
+  },
+  "second": {
+   "fraction": 0.45299184000000015,
+   "fraction_sd": 1.7282533211594023e-16,
+   "gain_sd_pp": 3.4558713837668957
+  }
+ },
+ "I07": {
+  "id": "I07",
+  "role": "D",
+  "question": "Does baseline rank predict relative benefit of targeted versus uniform practice?",
+  "test": "adaptiveRank",
+  "track": "synthetic",
+  "first": {
+   "rho": -0.18468458157846548
+  },
+  "second": {
+   "rho": -0.25663797839223584
+  }
+ },
+ "I08": {
+  "id": "I08",
+  "role": "N",
+  "question": "Does identical starting history with different branch names alter practice gains?",
+  "test": "M3.W1:M3.W1",
+  "track": "control",
+  "first": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  },
+  "second": {
+   "mean_pp": 0.0,
+   "sd_pp": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "min": 0.0,
+   "max": 0.0
+  }
+ },
+ "I09": {
+  "id": "I09",
+  "role": "U",
+  "question": "Does initial target mastery predict transfer gains after eight items?",
+  "test": "transferRank",
+  "track": "synthetic",
+  "first": {
+   "rho": 0.1632084325215162
+  },
+  "second": {
+   "rho": -0.11687419886467679
+  }
+ },
+ "I10": {
+  "id": "I10",
+  "role": "U",
+  "question": "Does an observed diagnostic test preserve the ordering of true mastery?",
+  "test": "observedRank",
+  "track": "synthetic",
+  "first": {
+   "rho": 0.3550862080042658
+  },
+  "second": {
+   "rho": 0.43211969817539436
+  }
+ },
+ "L01": {
+  "id": "L01",
+  "role": "E",
+  "question": "Do different latent states produce the same short observed score?",
+  "test": "collision",
+  "track": "synthetic",
+  "first": {
+   "fraction": 0.9921875,
+   "max_range_pp": 25.658155948815264
+  },
+  "second": {
+   "fraction": 0.9921875,
+   "max_range_pp": 25.37142020912821
+  }
+ },
+ "L02": {
+  "id": "L02",
+  "role": "E",
+  "question": "Can matched observed scores diverge after equal practice?",
+  "test": "future",
+  "track": "synthetic",
+  "first": {
+   "max_range_pp": 4.781138750011312,
+   "mean_within_score_sd_pp": 1.3492090505024374
+  },
+  "second": {
+   "max_range_pp": 4.727708434958046,
+   "mean_within_score_sd_pp": 1.232037626025604
+  }
+ },
+ "L03": {
+  "id": "L03",
+  "role": "E",
+  "question": "Does a later probe reduce uncertainty within baseline score groups?",
+  "test": "uncertainty",
+  "track": "synthetic",
+  "first": {
+   "before_pp2": 52.4259945408552,
+   "after_pp2": 34.88132009639992
+  },
+  "second": {
+   "before_pp2": 43.7155683312252,
+   "after_pp2": 24.8369780025715
+  }
+ },
+ "L04": {
+  "id": "L04",
+  "role": "R",
+  "question": "Do score collisions persist with a longer diagnostic?",
+  "test": "collision32",
+  "track": "synthetic",
+  "first": {
+   "fraction": 0.9765625,
+   "max_range_pp": 23.12905347867158
+  },
+  "second": {
+   "fraction": 0.9921875,
+   "max_range_pp": 25.375209274922547
+  }
+ },
+ "L05": {
+  "id": "L05",
+  "role": "R",
+  "question": "Do matched scores diverge on delayed transfer?",
+  "test": "futureT",
+  "track": "synthetic",
+  "first": {
+   "max_range_pp": 5.842865978265891,
+   "mean_within_score_sd_pp": 1.7359700480280422
+  },
+  "second": {
+   "max_range_pp": 5.776227906398002,
+   "mean_within_score_sd_pp": 1.6770428389705927
+  }
+ },
+ "L06": {
+  "id": "L06",
+  "role": "D",
+  "question": "Can one observed pretest identify who benefits more from review?",
+  "test": "policy",
+  "track": "synthetic",
+  "first": {
+   "max_range_pp": 3.1727542296653226,
+   "mean_within_score_sd_pp": 0.8953324606348683
+  },
+  "second": {
+   "max_range_pp": 3.1372979781442467,
+   "mean_within_score_sd_pp": 0.8175777348169005
+  }
+ },
+ "L07": {
+  "id": "L07",
+  "role": "N",
+  "question": "Does a fork without treatment disturb the parent?",
+  "test": "parent",
+  "track": "control",
+  "first": {
+   "equal": 128,
+   "n": 128
+  },
+  "second": {
+   "equal": 128,
+   "n": 128
+  }
+ },
+ "L08": {
+  "id": "L08",
+  "role": "N",
+  "question": "Does branch execution order change the delayed effect?",
+  "test": "order",
+  "track": "control",
+  "first": {
+   "equal": 128,
+   "n": 128
+  },
+  "second": {
+   "equal": 128,
+   "n": 128
+  }
+ },
+ "L09": {
+  "id": "L09",
+  "role": "U",
+  "question": "Does adding a later assessment improve prediction of retention?",
+  "test": "predict",
+  "track": "holdout",
+  "second": {
+   "mae_constant_first_both_oracle": [
+    2.0408803192189713,
+    1.7709310736360502,
+    1.6029442617773286,
+    1.2490009027033011e-15
+   ],
+   "both_minus_first": {
+    "mean_pp": -0.16798681185872136,
+    "sd_pp": 0.7788285234600927,
+    "interval": [
+     -0.3049069990571003,
+     -0.037766654727980783
+    ],
+    "min": -2.145252180140261,
+    "max": 1.8649936840299937
+   }
+  }
+ },
+ "L10": {
+  "id": "L10",
+  "role": "U",
+  "question": "When should a tutor abstain from individual recommendations?",
+  "test": "abstain",
+  "track": "holdout",
+  "second": {
+   "decided": 27,
+   "wrong": 1,
+   "always_review_wrong": 115,
+   "n": 128,
+   "review": 0,
+   "skip": 27
+  }
+ }
+}

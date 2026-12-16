@@ -1,0 +1,93 @@
+{
+  "clusters": 14,
+  "test_rows": 27,
+  "models": {
+    "global_mean": {
+      "mae": 0.15820988888888887,
+      "experiment_mae": 0.11956310714285713,
+      "material_n": 21,
+      "correct": 5,
+      "positives_correct": 0,
+      "negatives_correct": 5,
+      "positive_n": 16,
+      "abstentions": 0,
+      "covered": 11,
+      "intervals": 27
+    },
+    "majority_sign": {
+      "mae": 0.24818055555555552,
+      "experiment_mae": 0.20643592857142856,
+      "material_n": 21,
+      "correct": 5,
+      "positives_correct": 0,
+      "negatives_correct": 5,
+      "positive_n": 16,
+      "abstentions": 0,
+      "covered": null,
+      "intervals": 0
+    },
+    "pair_label_mean": {
+      "mae": 0.1544382962962963,
+      "experiment_mae": 0.11995189285714285,
+      "material_n": 21,
+      "correct": 9,
+      "positives_correct": 6,
+      "negatives_correct": 3,
+      "positive_n": 16,
+      "abstentions": 2,
+      "covered": 7,
+      "intervals": 27
+    },
+    "pair_label_shrink": {
+      "mae": 0.15422025925925922,
+      "experiment_mae": 0.11732943452380953,
+      "material_n": 21,
+      "correct": 4,
+      "positives_correct": 1,
+      "negatives_correct": 3,
+      "positive_n": 16,
+      "abstentions": 10,
+      "covered": 23,
+      "intervals": 27
+    },
+    "ridge_metadata": {
+      "mae": 0.1146122962962963,
+      "experiment_mae": 0.09315982142857142,
+      "material_n": 21,
+      "correct": 17,
+      "positives_correct": 15,
+      "negatives_correct": 2,
+      "positive_n": 16,
+      "abstentions": 1,
+      "covered": 26,
+      "intervals": 27
+    },
+    "zero": {
+      "mae": 0.14845151851851857,
+      "experiment_mae": 0.11481348809523809,
+      "material_n": 21,
+      "correct": 0,
+      "positives_correct": 0,
+      "negatives_correct": 0,
+      "positive_n": 16,
+      "abstentions": 27,
+      "covered": null,
+      "intervals": 0
+    }
+  },
+  "ridge_minus_zero": {
+    "mean": -0.021653666666666675,
+    "interval": [
+      -0.0540574087797619,
+      0.010331405357142833
+    ],
+    "improved": 8
+  },
+  "planning_only": {
+    "discordances": 90,
+    "lower": 35,
+    "upper": 55,
+    "alpha": 0.04459752462791592,
+    "power": 0.8122880847231103
+  }
+}
