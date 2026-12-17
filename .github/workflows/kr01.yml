@@ -1,0 +1,26 @@
+name: KR01 knowledge revision
+on:
+  push:
+    branches: [research/knowledge-revision-kr01]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node research/kr01/run.js > /tmp/kr01.json
+          node research/kr01/run.js > /tmp/kr01-repeat.json
+          cmp /tmp/kr01.json /tmp/kr01-repeat.json
+          node -e 'const r=require("/tmp/kr01.json"); console.log(JSON.stringify({gates:r.gates,results:r.results.map(x=>({regime:x.regime,budget:x.budget,methods:Object.fromEntries(Object.entries(x.counts).map(([k,v])=>[k,[v.correct,v.wrong,v.abstain]])),paired:x.pairedRevisionMinusRecent}))}))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kr01-results
+          path: /tmp/kr01.json
