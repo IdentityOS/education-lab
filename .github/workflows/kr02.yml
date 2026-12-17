@@ -1,0 +1,50 @@
+name: KR02 adaptive revision
+on:
+  push:
+    branches: [research/adaptive-revision-kr02]
+permissions:
+  contents: read
+jobs:
+  scientific:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node research/kr02/run.js > /tmp/kr02.json
+          node research/kr02/run.js > /tmp/kr02-repeat.json
+          cmp /tmp/kr02.json /tmp/kr02-repeat.json
+          cat /tmp/kr02.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kr02-results
+          path: /tmp/kr02.json
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -o pipefail
+          test "$(git -C native-sdk rev-parse HEAD)" = 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          PYTHONPATH="$PWD/native-sdk" python research/kr02/native_replay.py "$RUNNER_TEMP/replay" | tee /tmp/kr02-native.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kr02-native
+          path: /tmp/kr02-native.jsonl
