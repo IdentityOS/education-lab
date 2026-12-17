@@ -14,7 +14,7 @@ We trained on 63,660 eligible follow-up submissions in 2013. We predicted whethe
 
 Timing plus history cut Brier error 4.80% relative to module rate, absolute difference −.001806 (approximate paired 95% interval −.002386 to −.001226). Adding timing to PFA alone reduced error by .000373 (.000119 to .000626). See [all results](results.json), including intervals conditional on the fitted models. They ignore shared course shocks and multiple comparisons.
 
-**Why the average is misleading.** Timing beat plain PFA in three of six modules. In BBB it lost to the module rate (.02412 vs .02267). Last score beat every other model in five modules but lost badly in BBB (.03823), and was worst overall on Brier despite beating the baseline on log loss. Check shifts in assessment difficulty and calibration on fresh data before choosing a model by course. No post-hoc switching on these outcomes.
+**Why the average is misleading.** Timing beat plain PFA in four of six modules. In BBB it lost to the module rate (.02412 vs .02267). Last score beat every other model in five modules but lost badly in BBB (.03823), and was worst overall on Brier despite beating the baseline on log loss. Check shifts in assessment difficulty and calibration on fresh data before choosing a model by course. No post-hoc switching on these outcomes.
 
 IdentityOS restored the same ordered records through a fresh backend before fitting. Exact round-trip checks passed. This demonstrates portable input within this setup. A different storage layer could provide the same information. No LLM, production identity or provider migration was tested.
 
