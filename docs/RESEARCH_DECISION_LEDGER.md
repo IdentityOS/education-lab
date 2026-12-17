@@ -293,3 +293,6 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 
 ## 2026-12-16 | SB05
 [Local switch, assessment reversal and technical rehearsal](../research/sb05/README.md). Larger Qwen lost on the frozen sample. Both versions were answer-order sensitive. Native snapshot recovery tied versioned JSON. Keep the regression comparator. Test whether assessment role matters under independent custody. No milestone promotion or platform change.
+
+## 2026-12-16 | SB06
+[Confidence and task profiles](../research/sb06/README.md). The frozen blend improved Brier directionally in four further panels, one interval included zero. Use a pooled confidence baseline in future studies. Metadata and rollback tied labeled JSON. No intent inference, platform change or milestone promotion.
