@@ -1,0 +1,19 @@
+name: HCT01 blind handoff selftest
+on:
+  push:
+    branches: [research/human-category-transfer-hct01]
+    paths: ['research/hct01/blind.py','.github/workflows/hct01-blind.yml']
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python research/hct01/blind.py selftest
