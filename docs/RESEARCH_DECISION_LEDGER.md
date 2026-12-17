@@ -296,3 +296,6 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 
 ## 2026-12-16 | SB06
 [Confidence and task profiles](../research/sb06/README.md). The frozen blend improved Brier directionally in four further panels, one interval included zero. Use a pooled confidence baseline in future studies. Metadata and rollback tied labeled JSON. No intent inference, platform change or milestone promotion.
+
+## 2026-12-16 | SB07
+[Researcher-configurable selection](../research/sb07/README.md) retained four of six panel baselines. Only one panel cleared the improvement interval, below the required four. No default change. Participation and performance have different denominators. No external agreement or milestone promotion implied.

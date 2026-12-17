@@ -1,0 +1,16 @@
+{
+  "False": {
+    "first": 7592,
+    "submitted": 6521,
+    "graded": 6513,
+    "submission_rate": 0.8589304531085353,
+    "conditional_pass": 0.9824965453707969
+  },
+  "True": {
+    "first": 963,
+    "submitted": 773,
+    "graded": 771,
+    "submission_rate": 0.8026998961578401,
+    "conditional_pass": 0.9442282749675746
+  }
+}
