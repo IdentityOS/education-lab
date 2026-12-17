@@ -1,0 +1,25 @@
+name: RM01 reconstructive memory
+on:
+  push:
+    branches: [research/reconstructive-memory-rm01]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node research/rm01/run.js > /tmp/rm01.json
+          node research/rm01/run.js > /tmp/rm01-repeat.json
+          cmp /tmp/rm01.json /tmp/rm01-repeat.json
+          cat /tmp/rm01.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rm01-results
+          path: /tmp/rm01.json
