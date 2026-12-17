@@ -1,0 +1,91 @@
+{
+  "groups": [
+    {
+      "group": "other",
+      "previous": "0-39",
+      "learners": 358,
+      "rows": 452,
+      "mean_probability": 0.7129506348418763,
+      "pass_rate": 0.668141592920354,
+      "contribution": -0.0016983794128372304
+    },
+    {
+      "group": "other",
+      "previous": "40-59",
+      "learners": 1212,
+      "rows": 1919,
+      "mean_probability": 0.8956604587475582,
+      "pass_rate": 0.8879624804585722,
+      "contribution": -0.0004238489913141823
+    },
+    {
+      "group": "other",
+      "previous": "60-79",
+      "learners": 3113,
+      "rows": 7443,
+      "mean_probability": 0.9605618157596895,
+      "pass_rate": 0.9653365578395808,
+      "contribution": -5.205990898499375e-05
+    },
+    {
+      "group": "other",
+      "previous": "80-100",
+      "learners": 3568,
+      "rows": 13128,
+      "mean_probability": 0.9842585519202283,
+      "pass_rate": 0.9920018281535649,
+      "contribution": -0.0006756754404147535
+    },
+    {
+      "group": "BBB",
+      "previous": "0-39",
+      "learners": 656,
+      "rows": 685,
+      "mean_probability": 0.6706341832334433,
+      "pass_rate": 0.9737226277372263,
+      "contribution": 0.004141444500404452
+    },
+    {
+      "group": "BBB",
+      "previous": "40-59",
+      "learners": 534,
+      "rows": 876,
+      "mean_probability": 0.9568376911508819,
+      "pass_rate": 0.930365296803653,
+      "contribution": -0.00015102242414313715
+    },
+    {
+      "group": "BBB",
+      "previous": "60-79",
+      "learners": 1084,
+      "rows": 2109,
+      "mean_probability": 0.9813773151119668,
+      "pass_rate": 0.9919393077287814,
+      "contribution": 6.536695984239584e-07
+    },
+    {
+      "group": "BBB",
+      "previous": "80-100",
+      "learners": 1087,
+      "rows": 1736,
+      "mean_probability": 0.9940320120606266,
+      "pass_rate": 0.9902073732718893,
+      "contribution": 8.462113450891893e-06
+    }
+  ],
+  "by_module": {
+    "AAA": -0.0001602896302731315,
+    "BBB": 0.003999537859310629,
+    "DDD": -0.001883247986175784,
+    "EEE": -0.00015370907327960472,
+    "FFF": -0.0005094928899957614,
+    "GGG": -0.00014322417382687809
+  },
+  "after_low_15020": {
+    "rows": 624,
+    "pass_rate": 0.9951923076923077,
+    "predicted": 0.6490446528322337,
+    "contribution": 0.004209369065428263,
+    "remaining": -0.0030597949596687934
+  }
+}
