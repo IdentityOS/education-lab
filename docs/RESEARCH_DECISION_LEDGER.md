@@ -287,3 +287,6 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 ## SB03 | 2026-12-16
 
 [Action measurement and specialist memory comparison](../research/sb03/README.md). All 45 prior gaps have comparison contracts, three with matched observations including one proxy. FSRS improved over the frozen mapping but lost to empirical baselines. No general provider portability or human cognitive simulation claim.
+
+## 2026-12-16 | SB04
+[Temporal contest and action inventory](../research/sb04/README.md). Retain both PFA and timing variant for future evaluation. The overall gain hides module reversals. Do not change defaults or infer causal spacing effects. Six newly measured definitions overlap, one proxy remains provisional and 35 still lack arm data.
