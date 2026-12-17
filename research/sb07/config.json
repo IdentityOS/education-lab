@@ -1,0 +1,13 @@
+{
+  "person": "participant",
+  "group": "task",
+  "features": ["confidence_bin"],
+  "target": "correct",
+  "baseline": 50,
+  "options": [0, 5, 20, 200, "pool"],
+  "alpha": 0.05,
+  "margin": 0.0,
+  "minimum": 30,
+  "loss": "brier",
+  "prior": 10
+}
