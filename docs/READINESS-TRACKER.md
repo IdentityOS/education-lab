@@ -1,6 +1,6 @@
 # IEL readiness tracker
 
-Status: **provisional, 2026-12-15.** This is an administrative progress record,
+Status: **provisional, 2026-12-16.** This is an administrative progress record,
 not a scientific validation score and not a claim about classrooms.
 
 Owner: IEL maintainer. Review cadence: weekly, with a dated change log.
@@ -22,8 +22,7 @@ The eight milestones are fixed. Each is scored on a three-point scale:
   repository or by an external party.
 
 Half-points are **preparatory progress**, not validated outcomes. A score of
-5/8 does not mean 62.5% of a classroom result; it means five milestones have
-some documented progress and three have none or only preparatory work.
+5/8 does not mean 62.5% of a classroom result; it means two milestones receive full administrative credit and six receive partial credit; this is not scientific validation.
 
 ---
 
@@ -33,12 +32,12 @@ some documented progress and three have none or only preparatory work.
 |---|---|---|---|---|---|
 | 1 | Reproducible research foundation | **1.0** | **1.0** | Public repository; prospective protocols; decision ledger; protocol digests; dedicated CI; tests; workbench with one-command reproduction of IEL-009/010/011; no restricted data in public artifacts. | A failed independent reproduction of the core synthetic results. |
 | 2 | Reliable scientific experiment-design method | **0.5** | **0.5** | IEL-010 and IEL-011 synthetic benchmarks; exact nonidentification certificates; failed safety/efficiency gates. No human test. | A method that passes prespecified accuracy and safety gates on a held-out, independent evaluation. |
-| 3 | Independently held human validation | **0.5** | **0.0** | Validation package, custodian protocol and human-evidence ranking exist. Zero human data, no custodian, no independent validator, no executed validation. | An executed (B) or (C) evaluation with a custodian and frozen predictions. |
+| 3 | Independently held human validation | **0.5** | **0.0** | Validation package, custodian protocol and human-evidence ranking exist. Class-A retrospective human benchmark and proposed evaluation handoff; no custodian, no independent validator, no independently scored human intervention. | An executed (B) or (C) evaluation with a custodian and frozen predictions. |
 | 4 | Alpha-ready reproducible demonstration | **0.5** | **0.5** | Executable workbench demo, synthetic experiments, offline scorer, demo plan and one-pagers. No Alpha-specific rehearsal, no live test at Alpha, no Alpha data. | A rehearsed, Alpha-specific demonstration that the school has seen and discussed. |
-| 5 | Confirmed Alpha visit and learning-science discussion | **1.0** | **0.5** | Visit confirmed: 2027-03-04 (Thursday), 10:00 CST, 79 days from 2026-12-15. The discussion has not yet happened. | The visit occurs and a learning-science discussion is recorded. |
-| 6 | Substantive mutually agreed academic collaboration | **0.5** | **0.0** | Four draft proposals; no contact, no agreement, no co-authored work. | A written, mutually agreed collaboration with a named academic partner. |
-| 7 | Rwanda locally co-designed question or partnership | **0.5** | **0.0** | Framework and concept note only; no contact, no co-design, no ethics approval. | A locally led question or partnership agreed with a Rwandan institution. |
-| 8 | Concrete collaboration proposal with value, endpoints and next steps | **0.5** | **0.5** | Four proposals, validation protocol, demo plan and outreach drafts. Not individually reviewed or sent. | A reviewed, individualized proposal with a named recipient and agreed next step. |
+| 5 | Confirmed Alpha visit and learning-science discussion | **1.0** | **0.5** | Visit confirmed: 2027-03-04 (Thursday), 10:00 CST, 78 days from 2026-12-16. The discussion has not yet happened. | The visit occurs and a learning-science discussion is recorded. |
+| 6 | Substantive mutually agreed academic collaboration | **0.5** | **0.0** | Individualized outreach and proposals; no mutually agreed collaboration or co-authored work. | A written, mutually agreed collaboration with a named academic partner. |
+| 7 | Rwanda locally co-designed question or partnership | **0.5** | **0.0** | Framework, concept note and introductory outreach; no agreed local question, co-design or ethics approval. | A locally led question or partnership agreed with a Rwandan institution. |
+| 8 | Concrete collaboration proposal with value, endpoints and next steps | **0.5** | **0.5** | Reviewed proposals, outreach, demo plan and concrete independent-evaluation handoff. No agreed next step with an external recipient yet. | A reviewed, individualized proposal with a named recipient and agreed next step. |
 
 **Official total: 5.0/8 = 62.5%.**
 **Strict evidence score: 3.0/8 = 37.5%.**
@@ -62,7 +61,7 @@ promises from partners.
 | Target | Current | Status | Note |
 |---|---|---|---|
 | 10 documented reproducible experiments | 11 documented; 3 verified reproducible | Documented target met; reproducible target **not met** | See §4. |
-| 5 active mutually agreed collaborations | 0 | Not met | Alpha visit is logistics only; academic proposals are unsent drafts. |
+| 5 active mutually agreed collaborations | 0 | Not met | Alpha visit is logistics only; proposals and outreach do not establish agreements. |
 | 2 manuscripts prepared/submitted | 0 | Not met | Reports and protocols only; no manuscript draft. |
 | 1 independently reviewed institutional pilot plan | 0 | Not met | Validation protocol is not independently reviewed; no institutional pilot plan. |
 | 1 external funding source pursued | 0 | Not met | No funding application or source identified. |
@@ -83,9 +82,7 @@ Workbench v1 adds the following, without changing any target above:
 
 The "10 documented reproducible experiments" target conflates two things:
 documentation and independent reproducibility. The repository has 11 documented
-experiments; only 3 currently meet the reproducibility bar used here. The target
-should be split into "10 documented experiments" (met) and "10 independently
-reproducible experiments" (not met).
+experiments; only 3 currently meet the reproducibility bar used here. Keep the original combined target unchanged; documentation alone does not meet it.
 
 ---
 
@@ -153,6 +150,8 @@ verified reproducible count would be at most 5/10, still short of the target.
 | 2026-12-15 | Added S5 mechanism correction to the evidence notes for milestone 2. | The S5 implementation scores missing outcomes as failures; the gate verdict is unchanged but the causal claim is narrower. |
 | 2026-12-15 | Corrected Ntalindwa citations in collaboration documents. | Three DOIs were not his. |
 | 2026-12-15 | Workbench v1 added: unified registry, reproducible IEL-009/010/011, E-TRIALS retrospective benchmark, pyBKT adapter, acceptance tests. Scores unchanged. | Executable tooling is milestone-1 evidence and milestone-4 preparation, not human validation or an Alpha rehearsal. |
+
+| 2026-12-16 | Active IEL-010/011/workbench stack integrated; aggregate benchmark reanalysis and external evaluation handoff prepared. Official 5/8; strict 3/8 unchanged. | [Audit](workbench/BENCHMARK-AUDIT-2026-12-16.md) and [evaluation handoff](validation/INDEPENDENT-RESEARCHER-EVALUATION.md). Raw-source audit and external participation remain blocked. |
 
 Future changes require a dated entry and a link to the evidence. Do not upgrade a
 score because work was done; upgrade it only when the milestone's outcome exists
