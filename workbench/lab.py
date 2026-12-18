@@ -472,6 +472,20 @@ class LabManager:
                 self._procs.pop(job_id, None)
                 self._watchers.pop(job_id, None)
 
+    def shutdown(self, timeout: float = 10.0) -> None:
+        """Wait for worker watcher threads to finish writing receipts.
+
+        Workers write their own terminal job.json before exiting, while the
+        watcher updates exit_code after proc.wait().  Callers that remove a
+        temporary data home must join watchers first so no write races rmtree.
+        """
+        with self._lock:
+            watchers = list(self._watchers.values())
+        deadline = time.time() + timeout
+        for watcher in watchers:
+            remaining = max(0.0, deadline - time.time())
+            watcher.join(remaining)
+
     def inspect_job(self, job_id: str) -> dict[str, Any]:
         with self._lock:
             job_dir = self._job_dir(job_id)

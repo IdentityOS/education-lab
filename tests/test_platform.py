@@ -152,6 +152,7 @@ class ExtensionTests(unittest.TestCase):
             result = json.loads((Path(job["job_dir"]) / "results.json").read_text())
             self.assertAlmostEqual(result["effect"], 0.5)
             self.assertIn("synthetic fixture", (Path(job["job_dir"]) / "report.md").read_text())
+            mgr.shutdown()
 
 
 class ScienceTests(unittest.TestCase):
@@ -258,6 +259,7 @@ class LabTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.mgr = LabManager(Path(self.tmp.name) / "home")
+        self.addCleanup(self.mgr.shutdown)
 
     def _small_frozen(self, study="LAB-1"):
         exp = self.mgr.create_experiment({
@@ -415,6 +417,7 @@ class ServerTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.mgr = LabManager(Path(self.tmp.name) / "home")
+        self.addCleanup(self.mgr.shutdown)
         self.server = create_server("127.0.0.1", 0, self.mgr)
         self.port = self.server.server_address[1]
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
