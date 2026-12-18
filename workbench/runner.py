@@ -73,11 +73,21 @@ def _run_009(run_dir: Path, work: Path, log: list) -> dict:
         return {"status": "failed", "stage": "score", "detail": score["stderr"][-2000:]}
     new = read_json(scored)
     archived = read_json(REPO / "research" / "iel009" / "scored.json")
+    reference = REPO / "research" / "iel009" / "frozen.json"
     agreement = {k: bool(new["gates"].get(k) == archived["gates"].get(k)) for k in archived["gates"]}
+    def without(data, field):
+        return {k: v for k, v in data.items() if k != field}
+
+    matches = (
+        archived["frozen_sha256"] == sha256_file(reference)
+        and new["frozen_sha256"] == digest
+        and without(new, "frozen_sha256") == without(archived, "frozen_sha256")
+        and without(read_json(frozen), "environment") == without(read_json(reference), "environment")
+    )
     out = run_dir / "results.json"
     write_json(out, {"frozen_sha256": digest, "scored": new, "archived_gates": archived["gates"],
-                     "gate_agreement": agreement, "all_gates_agree": all(agreement.values())})
-    return {"status": "completed" if all(agreement.values()) else "disagreement", "gates": new["gates"],
+                     "scientific_agreement": matches, "gate_agreement": agreement, "all_gates_agree": all(agreement.values())})
+    return {"status": "completed" if matches else "disagreement", "gates": new["gates"],
             "frozen_sha256": digest, "gate_agreement": agreement}
 
 
@@ -86,6 +96,8 @@ def _run_010(run_dir: Path, work: Path, log: list) -> dict:
     env = {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
     tests = run_command([sys.executable, "-m", "unittest", "-v", "test_discovery.py"], work, env=env, timeout=120)
     log.append(tests)
+    if tests["returncode"] != 0:
+        return {"status": "failed", "stage": "tests", "detail": tests["stderr"][-2000:]}
     disc = run_command([sys.executable, "discovery.py"], work, env=env, timeout=300)
     log.append(disc)
     if disc["returncode"] != 0:
@@ -104,7 +116,28 @@ def _run_010(run_dir: Path, work: Path, log: list) -> dict:
     (run_dir / "results.json").write_text(canonical_json(summary), encoding="utf-8")
     for name in ("results.json", "confirmation.json"):
         shutil.copy2(work / name, run_dir / ("discovery-" + name if name == "results.json" else name))
-    return {"status": "completed", **summary}
+    # No full reference archive in git. Require the published verdicts
+    # AND byte equality from a second clean execution on this machine.
+    repeat = work / "repeat"
+    _stage(work, repeat, ["discovery.py", "confirm.py"])
+    for script in ("discovery.py", "confirm.py"):
+        check = run_command([sys.executable, script], repeat, env=env, timeout=300)
+        log.append(check)
+        if check["returncode"]:
+            return {"status": "failed", "stage": "repeat " + script}
+    stable = all(sha256_file(work / name) == sha256_file(repeat / name)
+                 for name in ("results.json", "confirmation.json"))
+    expected = (
+        discovery["gates"] == dict(accuracy=True, efficiency=False, certificate=True)
+        and discovery["best_qualifying"] == "sign_mi"
+        and abs(discovery["groups"]["eligible"]["sign_mi"]["correct"] - .995) < .01
+        and len(discovery["certificates"]) == 4
+        and confirmation["H"]["gates"] == dict(accuracy=True, efficiency=False, wrong_sign=True, ood_wrong_sign=True)
+        and confirmation["L"]["gates"] == dict(accuracy=True, efficiency=True, wrong_sign=True, ood_wrong_sign=False)
+        and abs(confirmation["L"]["groups"]["stress"]["sign_mi"]["wrong"] - .30) < .02
+    )
+    return {"status": "completed" if stable and expected else "disagreement",
+            "repeat_equal": stable, "published_checks": expected, **summary}
 
 
 def _run_011(run_dir: Path, work: Path, log: list) -> dict:
@@ -178,6 +211,15 @@ def run_experiment(
     )
     if data_dir:
         cfg.setdefault("parameters", {})["data_dir"] = str(data_dir)
+    if cfg.get("experiment_id") != experiment_id:
+        raise ValueError("configuration experiment_id differs from requested experiment")
+    if execute and experiment_id in {"IEL-009", "IEL-010", "IEL-011", "ETRIALS-RETRO-1"}:
+        human = experiment_id == "ETRIALS-RETRO-1"
+        fixed = configlib.default_config(experiment_id, "human" if human else "synthetic")
+        if human and "data_dir" in cfg.get("parameters", {}):
+            fixed["parameters"]["data_dir"] = cfg["parameters"]["data_dir"]
+        if any(cfg.get(k) != fixed[k] for k in ("seed", "mode", "parameters", "evaluation")):
+            raise ValueError("fixed protocol cannot execute custom settings")
     run_dir = Path(out_dir) if out_dir else RUNS / f"{_utc()}-{experiment_id}"
     if run_dir.exists():
         raise FileExistsError(f"run directory exists: {run_dir}")
@@ -225,12 +267,12 @@ def run_experiment(
         "outputs": {},
         "limitations": exp["results"]["limitations"],
     }
+    (run_dir / "report.md").write_text(_report(exp, frozen, manifest), encoding="utf-8")
     # Hash every artifact except the manifest itself.
     for path in sorted(run_dir.rglob("*")):
-        if path.is_file() and path.name != "manifest.json":
+        if path.is_file() and path != run_dir / "manifest.json":
             manifest["outputs"][str(path.relative_to(run_dir))] = sha256_file(path)
     write_json(run_dir / "manifest.json", manifest)
-    (run_dir / "report.md").write_text(_report(exp, frozen, manifest), encoding="utf-8")
     return {"run_dir": str(run_dir), "manifest": manifest, "config": frozen}
 
 
@@ -276,6 +318,6 @@ def _report(exp, cfg, manifest) -> str:
         f"python -m workbench reproduce --experiment {exp['id']} --out <new-directory>",
         "```",
         "",
-        "A completed run is evidence of execution and agreement with the recorded artifacts; it is not external independent reproduction or human validation.",
+        "Completion records execution. Check the experiment-specific comparisons and failed gates separately; it is not external independent reproduction or human validation.",
     ]
     return "\n".join(lines) + "\n"
