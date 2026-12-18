@@ -14,15 +14,27 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      PYTHONPATH: ${{ github.workspace }}/native-sdk
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check out pinned native IdentityOS persistence layer
+        uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - name: Verify pinned SDK revision
+        run: test "$(git -C native-sdk rev-parse HEAD)" = 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r workbench/requirements-optional.txt
       - run: python -m unittest discover -s tests -v
+      - run: python -m unittest discover -s validation_package -v
       - run: python -m workbench reproduce --experiment IEL-009 --out "$RUNNER_TEMP/iel009"
       - run: python -m workbench reproduce --experiment IEL-010 --out "$RUNNER_TEMP/iel010"
       - run: python -m workbench reproduce --experiment IEL-011 --out "$RUNNER_TEMP/iel011"
