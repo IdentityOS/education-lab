@@ -1,0 +1,37 @@
+name: HCT01 external human transfer
+on:
+  push:
+    branches: [research/human-category-transfer-hct01]
+    paths: ['research/hct01/**','.github/workflows/hct01.yml']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3 pyarrow==19.0.1
+      - name: Native synthetic state replay
+        run: |
+          test "$(git -C native-sdk rev-parse HEAD)" = 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          PYTHONPATH="$PWD/native-sdk" python research/hct01/native_replay.py both "$RUNNER_TEMP/hct-state"
+      - name: Evaluate external human archive
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: python research/hct01/run.py "$RUNNER_TEMP/hct-data" "$RUNNER_TEMP/hct-results.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hct01-aggregate-only
+          path: ${{ runner.temp }}/hct-results.json

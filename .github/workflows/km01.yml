@@ -1,0 +1,46 @@
+name: KM01 calibrated metacognition
+on:
+  push:
+    branches: [research/calibrated-metacognition-km01]
+    paths: ['research/km01/run.js','research/km01/native_replay.py','research/km01/PROTOCOL.md','.github/workflows/km01.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: IdentityOS/IdentityOS
+          ref: 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          path: native-sdk
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fit, tune, confirm and reproduce
+        run: |
+          node research/km01/run.js /tmp/km01.json /tmp/km01-states.json
+          node research/km01/run.js /tmp/km01-repeat.json /tmp/km01-states-repeat.json
+          cmp /tmp/km01.json /tmp/km01-repeat.json
+          cmp /tmp/km01-states.json /tmp/km01-states-repeat.json
+      - name: Verify actual fitted state recovery
+        run: |
+          test "$(git -C native-sdk rev-parse HEAD)" = 9e12b149b76a5c1ee57c694e3d5571194f2c56a6
+          PYTHONPATH="$PWD/native-sdk" python research/km01/native_replay.py both "$RUNNER_TEMP/km01" /tmp/km01-states.json /tmp/km01-recovered.json
+          node research/km01/run.js replay /tmp/km01-recovered.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: km01-results
+          path: |
+            /tmp/km01.json
+            /tmp/km01-states.json
+            /tmp/km01-recovered.json
