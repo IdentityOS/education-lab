@@ -299,3 +299,32 @@ The active research stack is integrated at `ceaccc69c60b16430aa1782a6a273a61a729
 
 ## 2026-12-16 | SB07
 [Researcher-configurable selection](../research/sb07/README.md) retained four of six panel baselines. Only one panel cleared the improvement interval, below the required four. No default change. Participation and performance have different denominators. No external agreement or milestone promotion implied.
+
+## RM01 | 2026-12-17
+
+[Reconstructive memory stress test](https://github.com/IdentityOS/education-lab/blob/1fca7838fb6bffedff3684c576437c8e4a9fae38/research/rm01/FINDINGS.md). Synthetic only, 1,000 reused seeds per regime. Exact retrieval and consistent affine reconstruction passed stable G1/G2 (45.81% old accuracy; 98.81% stable reconstruction; 49.35/50 transfer correct). G3 safety failed: 4,556/15,000 wrong guarded answers under changed mapping and 1,877/5,000 stable transfer below 50%; every answered changed novel query was wrong. No human memory, native persistence or model-superiority claim. No milestone change.
+
+## KR01 | 2026-12-17
+
+[Revision under changing knowledge](https://github.com/IdentityOS/education-lab/blob/bd231031926b23b1614a048b6211ffcc11f7f2b2/research/kr01/FINDINGS.md). All four six-probe synthetic gates passed (wrong/all <=5%, stable >=75%, modeled shifts >=60%, old context preserved), but two-probe wrong rates were 8.975% unmodeled and 25.6875% noisy and coverage was not required there. Six-probe noisy accuracy was 2.56% (59/264 answers wrong). Structural-prior feasibility, not general safety, calibrated confidence or human cognition. No milestone change.
+
+## KR02 | 2026-12-17
+
+[Noise-aware adaptive revision](https://github.com/IdentityOS/education-lab/blob/abfa2831e4727f82461083ecc42ac946de2b9c1a/research/kr02/FINDINGS.md). All three scientific gates failed (wrong/all, coverage/all, accuracy/all false) at 12 and 24 observations: 24-observation guarded wrong counts included 786/11,000 step and 898/11,000 noisy shift; unseen wave coverage/accuracy were 0 with 11,000 abstentions, while the kernel baseline reached 96.85% and 81.79% on unseen wave/double step. Native version recovery passed 512/512 checks (128 IDs × 2 versions × 2 stores) without superiority or durability claims. No milestone change.
+
+## KM01 | 2026-12-17
+
+[Confidence calibration and selective prediction](https://github.com/IdentityOS/education-lab/blob/2c9df83d2b079257b7665367d621118c867f46f0/research/km01/FINDINGS.md). Logistic calibration passed ECE (`.0095`) but failed Brier and per-regime coverage/risk gates: noisy-stable answered error was 18.02% versus 11.81% underlying predictor error; logistic met both subgroup criteria only in offset and slope. 64 fitted states were restored via native snapshots and atomic JSON; 704 predictions replayed exactly. Synthetic only, not human metacognition or runtime superiority. No milestone change.
+
+## HCT01 | 2026-12-17
+
+[Retrospective human category transfer](https://github.com/IdentityOS/education-lab/blob/e71c7ecc084be8ea4e623cb12edeabc08ede05bc/research/hct01/FINDINGS.md). Public retrospective human data (class A): 101 fit participants, 25 same-study and 20 cross-structure held-out participants, participant-disjoint check passed; 90 novel responses total. Primary gate failed in both cohorts: adaptive mixture novel log loss .7192 vs choice-frequency .6742 (same-study) and .6791 vs .6741 (cross-structure); fixed mixture also failed. Adaptive uses prior choices, exposing an information confound; prototype/exemplar are simplified, rule baseline uses uniform truth-table prior and is not a strong inductive comparator. Native synthetic snapshot replayed 8 predictions; no human state published; independent handoff is proposed, not sent or executed. No causal, cognitive-fidelity or milestone claim.
+
+## Alpha storage parity | 2026-12-17
+
+[Journal-only evidence record](https://github.com/IdentityOS/education-lab/blob/9a0cb41afd8972a8deaf4cfbcbc1029a67c77784/docs/collaboration/ALPHA-EVIDENCE-BRIEF-2026-12-16.md). Six additive commits remain on unmerged branch `research/alpha-visit-frozen-demo` (`9a0cb41afd8972a8deaf4cfbcbc1029a67c77784`). CI run 49920002313 artifact 17054678500: 3 seeds × 2 versions × 2 backends, identical synthetic profiles, 12,000 recovery checks with zero mismatches; initial store 393,375 bytes native vs 79,485 bytes plain (~4.95×) and slower representative read/write times. Synthetic engineering parity only, no crash durability, predictive advantage, human efficacy or partnership claim. Protocol/brief not independently reviewed; 15-minute rehearsal not performed. No milestone change.
+
+## EOD consolidation | 2026-12-17
+
+Research preview `iel-v0.6.0-preview.2` consolidates PRs #39–#60 via reconciliation PRs #61–#65 and updates the journal, ledger, versions and readiness log. Original commits/branches preserved; failed gates and limits remain. No independently held prospective evaluation, external reproduction, agreed collaboration, rehearsal or readiness-score change. See [closure report](reviews/2026-12-17-EOD-CLOSURE.md).
+
