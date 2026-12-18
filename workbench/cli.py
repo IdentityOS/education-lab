@@ -219,6 +219,120 @@ def cmd_acceptance(args):
     return 0 if result["manifest"]["status"] == "completed" else 2
 
 
+
+def cmd_extensions(args):
+    from .extensions import discover_plugins
+    reg = discover_plugins()
+    if getattr(args, "json", False):
+        print(json.dumps({"plugins": reg.list(), "errors": reg.errors}, indent=2, sort_keys=True))
+        return 0
+    print(f"{'PLUGIN':24} {'API':4} {'VERSION':10} TITLE")
+    for row in reg.list():
+        print(f"{row['plugin_id']:24} {row['api_version']:4} {row['version']:10} {row['title']}")
+    for err in reg.errors:
+        print(f"ERROR {err['source']}: {err['error']}", file=sys.stderr)
+    return 1 if reg.errors else 0
+
+
+def _lab_manager(args):
+    from .lab import LabManager
+    return LabManager(getattr(args, "home", None))
+
+
+def _print_job(job):
+    print(json.dumps({k: job.get(k) for k in (
+        "id", "experiment_id", "plugin_id", "study_id", "split", "kind", "status",
+        "error", "protocol_sha256", "result_sha256", "recovered", "reproduction",
+        "job_dir",
+    )}, indent=2, sort_keys=True))
+
+
+def cmd_lab_new(args):
+    mgr = _lab_manager(args)
+    options = json.loads(args.options) if args.options else {}
+    exp = mgr.create_experiment({
+        "plugin_id": args.plugin, "study_id": args.study_id, "title": args.title,
+        "description": args.description or "", "options": options,
+        "experiment_id": args.experiment_id,
+    })
+    print(json.dumps(exp, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_lab_freeze(args):
+    mgr = _lab_manager(args)
+    exp = mgr.freeze_experiment(args.experiment)
+    print(json.dumps({"id": exp["id"], "frozen": exp["frozen"],
+                      "protocol_sha256": exp["protocol_sha256"]}, indent=2, sort_keys=True))
+    return 0
+
+
+def _wait_job(mgr, job_id, timeout=1800):
+    import time
+    deadline = time.time() + timeout
+    while True:
+        job = mgr.inspect_job(job_id)
+        if job["status"] not in ("queued", "running"):
+            return job
+        if time.time() > deadline:
+            raise TimeoutError(f"timed out waiting for job {job_id}")
+        time.sleep(0.2)
+
+
+def cmd_lab_run(args):
+    mgr = _lab_manager(args)
+    job = mgr.create_job({"experiment_id": args.experiment, "split": args.split,
+                          "reproduce_of": getattr(args, "reproduce_of", None)})
+    if not getattr(args, "no_wait", False):
+        job = _wait_job(mgr, job["id"])
+    _print_job(job)
+    return 0 if job["status"] in ("completed", "running", "queued", "interrupted") else 2
+
+
+def cmd_lab_reproduce(args):
+    mgr = _lab_manager(args)
+    job = mgr.reproduce_job(args.job)
+    if not getattr(args, "no_wait", False):
+        job = _wait_job(mgr, job["id"])
+    _print_job(job)
+    return 0 if job["status"] in ("completed", "running", "queued") else 2
+
+
+def cmd_lab_jobs(args):
+    mgr = _lab_manager(args)
+    for row in mgr.list_jobs():
+        print(f"{row.get('id'):26} {row.get('status',''):14} {row.get('split',''):12} {row.get('study_id','')} {row.get('kind','')}")
+    return 0
+
+
+def cmd_lab_inspect(args):
+    _print_job(_lab_manager(args).inspect_job(args.job))
+    return 0
+
+
+def cmd_lab_cancel(args):
+    _print_job(_lab_manager(args).cancel_job(args.job))
+    return 0
+
+
+def cmd_lab_verify(args):
+    result = _lab_manager(args).verify_job(args.job)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["verified"] else 2
+
+
+def cmd_lab_export(args):
+    result = _lab_manager(args).export_job(args.job, args.out)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
+def cmd_lab_compare(args):
+    result = _lab_manager(args).compare_jobs(args.a, args.b)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["scientific_equal"] else 2
+
+
 def build_parser():
     p = argparse.ArgumentParser(prog="workbench", description="IEL Research Workbench v1")
     sub = p.add_subparsers(dest="command", required=True)
@@ -266,10 +380,77 @@ def build_parser():
     q.add_argument("--learner", default="iel-bank")
     q.set_defaults(func=cmd_learner_demo)
 
+    q = sub.add_parser("extensions", help="list discovered experiment plugins")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_extensions)
+
     q = sub.add_parser("serve", help="start the local research interface")
     q.add_argument("--port", type=int, default=8765)
     q.add_argument("--host", default="127.0.0.1")
-    q.set_defaults(func=lambda args: __import__("workbench.server", fromlist=["serve"]).serve(args.host, args.port))
+    q.add_argument("--home")
+    q.set_defaults(func=lambda args: __import__("workbench.server", fromlist=["serve"]).serve(
+        args.host, args.port,
+        __import__("workbench.lab", fromlist=["LabManager"]).LabManager(args.home) if args.home else None))
+
+    q = sub.add_parser("lab-new", help="create a plugin experiment draft")
+    q.add_argument("--plugin", required=True)
+    q.add_argument("--study-id", required=True)
+    q.add_argument("--title", required=True)
+    q.add_argument("--description", default="")
+    q.add_argument("--options", help="JSON object of plugin options")
+    q.add_argument("--experiment-id")
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_new)
+
+    q = sub.add_parser("lab-freeze", help="freeze an experiment protocol")
+    q.add_argument("--experiment", required=True)
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_freeze)
+
+    q = sub.add_parser("lab-run", help="start (and optionally wait for) a frozen study job")
+    q.add_argument("--experiment", required=True)
+    q.add_argument("--split", default="development", choices=["development", "confirmation"])
+    q.add_argument("--reproduce-of")
+    q.add_argument("--no-wait", action="store_true")
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_run)
+
+    q = sub.add_parser("lab-reproduce", help="rerun a completed job and compare scientific content")
+    q.add_argument("--job", required=True)
+    q.add_argument("--no-wait", action="store_true")
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_reproduce)
+
+    q = sub.add_parser("lab-jobs", help="list platform jobs")
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_jobs)
+
+    q = sub.add_parser("lab-inspect", help="inspect a platform job")
+    q.add_argument("--job", required=True)
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_inspect)
+
+    q = sub.add_parser("lab-cancel", help="cancel a running job with SIGINT")
+    q.add_argument("--job", required=True)
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_cancel)
+
+    q = sub.add_parser("lab-verify", help="verify a platform job manifest and protocol")
+    q.add_argument("--job", required=True)
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_verify)
+
+    q = sub.add_parser("lab-export", help="export a verified platform job package")
+    q.add_argument("--job", required=True)
+    q.add_argument("--out")
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_export)
+
+    q = sub.add_parser("lab-compare", help="compare two platform jobs' scientific content")
+    q.add_argument("a")
+    q.add_argument("b")
+    q.add_argument("--home")
+    q.set_defaults(func=cmd_lab_compare)
 
     q = sub.add_parser("acceptance", help="run tests and a reference experiment")
     q.set_defaults(func=cmd_acceptance)

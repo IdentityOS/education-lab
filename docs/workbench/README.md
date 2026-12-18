@@ -1,5 +1,16 @@
 # IEL Research Workbench v1
 
+> **v2 platform preview (2026-12-16):** the workbench now also provides an
+> extensible plugin interface, persistent native synthetic learner populations,
+> durable subprocess jobs with cancellation/recovery, integrity verification,
+> package export, scientific reproduction comparison, and a local browser study
+> wizard. See [PLATFORM.md](PLATFORM.md), [TUTORIAL.md](TUTORIAL.md),
+> [EXTENSIONS.md](EXTENSIONS.md) and [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+> This is still preparatory tooling: no human validation, external independent
+> reproduction or readiness promotion.
+
+# IEL Research Workbench v1
+
 An executable workbench for the IdentityOS Education Lab experiments. It exists
 to replace prose claims with commands that either run, block for a precise
 reason, or fail visibly.

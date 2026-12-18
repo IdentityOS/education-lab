@@ -33,7 +33,7 @@ Expect four tasks and a candidate minus uniform baseline mean Brier difference n
 
 ## Audit of existing reproduction paths
 
-- IEL-009 previously compared only gates. Now both frozen predictions and scores must match the checked-in references, with environment metadata excluded and both prediction hashes checked separately. Exact comparisons can flag numerical drift across platforms. Investigate the first difference before changing any tolerance.
+- IEL-009 previously compared only gates. Now both frozen predictions and scores must match the checked-in references, with environment metadata excluded, both prediction hashes checked separately, and numeric values compared with an absolute tolerance of `1e-6`. The archived run used numpy 2.3.5/scipy 1.17.0; a run on numpy 2.5.5/scipy 1.18.1 showed maximum absolute drift 1.61e-7 in fitted parameters and 5.07e-8 in scored contrasts, while all gates and both self-hashes matched. Larger differences fail; investigate any future failure before changing the tolerance.
 - IEL-010 ignored a failed test command. It now stops immediately, checks published verdicts and runs discovery and confirmation again in a clean directory. Repeat equality on one host cannot establish cross-platform agreement.
 - IEL-011 already compared scientific content. Local replay reproduced the accuracy pass, safety failure and efficiency failure. These failures remain research findings.
 - Fixed protocols reject conflicting configurations. The workbench seed is a configuration default. The underlying frozen scripts determine actual seeds.

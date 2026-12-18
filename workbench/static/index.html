@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IEL Research Workbench</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#ffffff;--ink:#16212b;--muted:#5d6b7a;--line:#dde3e9;--accent:#1f5f8b;--accent-2:#2d7d9a;--ok:#1b7a4b;--warn:#9a6700;--bad:#b42318;--soft:#eef4f8;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.05);--radius:12px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#12364f,#1f5f8b 60%,#2d7d9a);color:#fff;padding:22px 28px 18px}
+header .wrap{max-width:1320px;margin:0 auto;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:.2px}h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+.sub{color:#d6e7f1;font-size:13px;margin-top:4px}.header-meta{font-size:12px;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+nav{max-width:1320px;margin:0 auto;padding:10px 28px;display:flex;gap:6px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+nav button{background:transparent;border:0;color:var(--muted);font:inherit;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+nav button.active{background:var(--soft);color:var(--accent)}
+main{max-width:1320px;margin:18px auto 50px;padding:0 28px}.banner{border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px;background:#fff8e6;border:1px solid #f2d58b;color:#6b4e00}
+.page{display:none}.page.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card.tight{padding:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 4px}input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cbd5df;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:64px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #a9cfe4;border-color:var(--accent)}
+button{font:inherit;font-weight:600;border-radius:8px;padding:8px 13px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:filter .12s}
+button:hover{filter:brightness(1.08)}button.secondary{background:#fff;color:var(--accent)}button.ghost{background:transparent;color:var(--muted);border-color:var(--line)}button.danger{background:#fff;color:var(--bad);border-color:#e6b8b3}button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.muted{color:var(--muted)}.small{font-size:12px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--line);background:#f3f5f7;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.pill.ok{background:#e8f6ee;color:var(--ok);border-color:#bfe3cd}.pill.bad{background:#fdecea;color:var(--bad);border-color:#f3c2bd}.pill.warn{background:#fff5db;color:var(--warn);border-color:#efd18a}.pill.info{background:#eaf3f9;color:var(--accent);border-color:#bdd8e9}
+.item{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:8px 0;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}.item:hover{border-color:#a9cfe4;background:#fbfdff}.item.selected{border-color:var(--accent);background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.item .title{font-weight:650}.empty{border:1px dashed #cbd5df;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:700px){.option-grid{grid-template-columns:1fr}}
+.progress{height:8px;background:#e7edf2;border-radius:999px;overflow:hidden;margin:8px 0}.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .25s}
+pre{background:#101923;color:#dbe7f0;padding:12px;border-radius:10px;overflow:auto;max-height:260px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin:8px 0}
+pre.resultjson{background:#f4f7fa;color:#263442;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:6px 7px;border-bottom:1px solid var(--line)}
+td{padding:7px;border-bottom:1px solid #edf1f4;vertical-align:top}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto}
+.gate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.gate{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}.gate.pass{border-left:4px solid var(--ok)}.gate.fail{border-left:4px solid var(--bad);background:#fffafa}.gate .gname{font-weight:650;font-size:12px;word-break:break-word}.gate .gdetail{font-size:11px;color:var(--muted);margin-top:3px;word-break:break-word}
+.note{border-left:3px solid var(--accent);padding:8px 11px;background:var(--soft);border-radius:0 8px 8px 0;font-size:13px;margin:10px 0}.note.warn{border-color:var(--warn);background:#fff9e9}.note.bad{border-color:var(--bad);background:#fdf0ef}.note.ok{border-color:var(--ok);background:#eef8f2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.split{grid-template-columns:1fr}}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eef1f4;padding:5px 0;font-size:12.5px}.kv span:first-child{color:var(--muted)}.kv span:last-child{text-align:right;word-break:break-all}
+.toast{position:fixed;right:18px;bottom:18px;max-width:420px;z-index:50;display:flex;flex-direction:column;gap:8px}.toast div{background:#16212b;color:#fff;padding:10px 14px;border-radius:9px;box-shadow:var(--shadow);font-size:13px}.toast div.err{background:#8f1d14}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid #cbd5df;border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;vertical-align:-1px}@keyframes spin{to{transform:rotate(360deg)}}
+.error{color:var(--bad);font-size:12.5px;margin-top:8px;white-space:pre-wrap}.tag{display:inline-block;background:#eef1f4;border-radius:5px;padding:1px 6px;font-size:11px;color:var(--muted);margin-left:4px}
+a{color:var(--accent)}.filelinks a{margin-right:10px;font-size:12.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><h1>IEL Research Workbench</h1><div class="sub">Local-first, reproducible research platform for persistent learners, paired interventions and honest uncertainty.</div></div><div class="header-meta" id="healthPill">checking environment…</div></div></header>
+<nav>
+<button data-tab="study" class="active">Study workspace</button>
+<button data-tab="jobs">Runs &amp; recovery</button>
+<button data-tab="compare">Compare</button>
+<button data-tab="system">Extensions &amp; diagnostics</button>
+</nav>
+<main>
+<div class="banner"><b>Evidence scope:</b> synthetic learner populations are a known-truth platform demonstration, not children or human validation. Frozen confirmation gates are evaluated once in a separate population and failed gates are shown, never tuned away. No production identity store or restricted student data is used.</div>
+
+<section class="page active" id="page-study">
+  <div class="layout">
+    <div>
+      <div class="card">
+        <div class="between"><h2>1 · Create or edit an experiment</h2><span class="pill info">draft → freeze</span></div>
+        <label for="pluginSelect">Experiment plugin</label><select id="pluginSelect"></select>
+        <p class="small muted" id="pluginHelp" style="margin:6px 0 0"></p>
+        <div class="row" style="gap:12px">
+          <div style="flex:1;min-width:150px"><label for="studyId">Study ID</label><input id="studyId" placeholder="e.g. SYNTH-ABC-1"></div>
+          <div style="flex:2;min-width:220px"><label for="studyTitle">Title</label><input id="studyTitle"></div>
+        </div>
+        <label for="studyDescription">Description / research intent</label><textarea id="studyDescription" placeholder="What question should this study execute and what limitations apply?"></textarea>
+        <div id="pluginOptions" class="option-grid"></div>
+        <div class="btnrow"><button id="createBtn">Create experiment draft</button><button id="resetDraftBtn" class="ghost">Load selected / clear</button></div>
+        <div id="draftError" class="error"></div>
+      </div>
+      <div class="card">
+        <div class="between"><h2>Experiments</h2><button class="ghost small" id="refreshExpsBtn">Refresh</button></div>
+        <div id="experimentList"><div class="empty">No experiments yet. Create one above.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" id="editorCard">
+        <div class="between"><h2>2 · Review &amp; freeze protocol</h2><span id="expFrozenPill" class="pill">no experiment selected</span></div>
+        <div id="editorEmpty" class="empty">Select an experiment on the left to inspect its protocol, freeze it and run it.</div>
+        <div id="editorBody" style="display:none">
+          <div class="kv"><span>Experiment</span><span class="mono" id="edId"></span></div>
+          <div class="kv"><span>Plugin</span><span id="edPlugin"></span></div>
+          <div class="kv"><span>Study ID</span><span id="edStudy"></span></div>
+          <div class="kv"><span>Evidence class</span><span id="edEvidence"></span></div>
+          <div class="kv"><span>Human validation</span><span>Explicitly not human validation</span></div>
+          <div class="kv" id="edHashRow"><span>Frozen protocol SHA-256</span><span class="mono" id="edHash"></span></div>
+          <label>Protocol JSON (frozen protocols are read-only; edit via a new draft/experiment only)</label>
+          <pre id="edProtocol" style="max-height:230px"></pre>
+          <div id="edLimitations" class="note"></div>
+          <div class="btnrow" id="edActions">
+            <button id="freezeBtn">Freeze protocol</button>
+            <button id="runDevBtn" class="secondary">Run development split</button>
+            <button id="runConfirmBtn" class="secondary">Run confirmation split</button>
+          </div>
+          <p class="small muted" id="freezeHint"></p>
+          <div id="editorError" class="error"></div>
+        </div>
+      </div>
+      <div class="card tight" id="launchCard" style="display:none">
+        <h2 style="margin-bottom:8px">Active run</h2>
+        <div id="launchInfo" class="small muted">No run launched from this screen.</div>
+        <div class="progress"><div id="launchProgress"></div></div>
+        <div id="launchStatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-jobs">
+  <div class="layout">
+    <div>
+      <div class="card">
+        <div class="between"><h2>Jobs</h2><button class="ghost small" id="refreshJobsBtn">Refresh now</button></div>
+        <div class="row" style="margin-bottom:8px"><span class="small muted" id="jobsAutoLabel">Auto-refreshing live status</span></div>
+        <div id="jobList"><div class="empty">No jobs yet.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" id="jobDetailCard">
+        <div id="jobEmpty" class="empty">Select a job to inspect its live progress, logs, uncertainty, gates, integrity and reproducibility controls.</div>
+        <div id="jobDetail" style="display:none">
+          <div class="between"><div><h2 id="jdTitle" style="margin-bottom:2px"></h2><div class="small muted" id="jdSub"></div></div><span id="jdStatus" class="pill"></span></div>
+          <div id="jdNotice"></div>
+          <div class="progress"><div id="jdProgress"></div></div>
+          <div class="small muted" id="jdStage">Waiting for progress events…</div>
+          <div class="btnrow" id="jdControls">
+            <button id="jdCancelBtn" class="danger" style="display:none">Cancel run (SIGINT)</button>
+            <button id="jdVerifyBtn" class="secondary">Verify integrity</button>
+            <button id="jdExportBtn" class="secondary">Export package</button>
+            <button id="jdReproduceBtn" class="secondary">Reproduce &amp; compare</button>
+            <button id="jdRerunBtn" class="ghost">New run from frozen protocol</button>
+            <button id="jdCompareBtn" class="ghost">Send to compare</button>
+          </div>
+          <div id="jdActionMsg"></div>
+          <div class="filelinks" id="jdFiles"></div>
+          <h3>Live log</h3>
+          <pre id="jdLogs">No log events.</pre>
+          <div id="jdReproduction"></div>
+          <div id="jdVerdict"></div>
+          <div id="jdResults"></div>
+          <h3>Manifest &amp; provenance</h3>
+          <pre id="jdManifest" class="resultjson"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-compare">
+  <div class="card">
+    <h2>Compare two completed runs</h2>
+    <p class="small muted">Scientific comparison excludes environment versions, elapsed time, local population store paths, generated timestamps and job IDs; every estimate, interval, gate, seed and configuration remains included.</p>
+    <div class="split">
+      <div><label for="cmpA">Run A</label><select id="cmpA"></select></div>
+      <div><label for="cmpB">Run B</label><select id="cmpB"></select></div>
+    </div>
+    <div class="btnrow"><button id="compareBtn">Compare scientific content</button><button id="cmpReloadBtn" class="ghost">Refresh job choices</button></div>
+    <div id="cmpError" class="error"></div>
+    <div id="cmpResult"></div>
+  </div>
+</section>
+
+<section class="page" id="page-system">
+  <div class="split">
+    <div class="card"><h2>Installed extension plugins</h2><div id="pluginList"></div></div>
+    <div class="card"><h2>Environment &amp; native persistence</h2><div id="doctorBox"><div class="empty">Loading…</div></div></div>
+  </div>
+  <div class="card"><h2>Extension contract</h2><p class="small muted">A plugin implements the version 1 <span class="mono">ExperimentPlugin</span> interface: metadata, option fields, protocol default/validation/freeze, code hashes, split execution and report rendering. Drop a Python file exposing <span class="mono">PLUGIN</span> on <span class="mono">IEL_PLUGIN_PATH</span> (or register an <span class="mono">iel.workbench.plugins</span> entry point); it appears here and runs through the same job, integrity, export and reproduction machinery without editing core code. Every plugin must explicitly declare <span class="mono">not_human_validation = True</span> and limitations.</p><pre>IEL_PLUGIN_PATH=/path/to/my_plugin.py python -m workbench serve</pre></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=(id)=>document.getElementById(id);
+const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=4)=>typeof v==='number'?v.toFixed(d):String(v);
+const state={plugins:[],pluginErrors:[],experiments:[],jobs:[],selectedExp:null,selectedJob:null,launchJob:null,pollTimer:null,doctor:null};
+function toast(msg,err=false){const t=document.createElement('div');if(err)t.className='err';t.textContent=msg;$('toast').appendChild(t);setTimeout(()=>t.remove(),4500)}
+async function api(path,opts={}){const r=await fetch(path,opts);let data;try{data=await r.json()}catch(e){data={error:'invalid response'}}if(!r.ok){throw new Error((data.error||('HTTP '+r.status))+(data.code?' ['+data.code+']':''))}return data}
+async function post(path,body={}){return api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
+function statusClass(s){if(s==='completed')return 'ok';if(s==='disagreement'||s==='failed')return 'bad';if(s==='running'||s==='queued')return 'info';if(s==='interrupted'||s==='cancelled')return 'warn';return ''}
+function statusLabel(s){return s?s.replace(/_/g,' '):'unknown'}
+
+// ---------- tabs ----------
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+b.dataset.tab));
+ if(b.dataset.tab==='jobs'){loadJobs();if(state.selectedJob)openJob(state.selectedJob)}
+ if(b.dataset.tab==='compare'){fillCompareSelects()}
+}));
+
+// ---------- plugins & doctor ----------
+async function loadPlugins(){
+ const data=await api('/api/plugins');state.plugins=data.plugins;state.pluginErrors=data.errors||[];
+ const sel=$('pluginSelect');const prev=sel.value;sel.innerHTML='';
+ for(const p of state.plugins){const o=document.createElement('option');o.value=p.plugin_id;o.textContent=p.title+' ('+p.plugin_id+' v'+p.version+')';sel.appendChild(o)}
+ if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+ renderPluginOptions();
+ $('pluginList').innerHTML=state.plugins.map(p=>`<div class="item" style="cursor:default"><div class="between"><span class="title">${esc(p.title)}</span><span class="pill info">${esc(p.plugin_id)} · API v${esc(p.api_version)}</span></div><div class="small muted" style="margin:5px 0">${esc(p.description)}</div><div class="small">Evidence class: <b>${esc(p.evidence_class)}</b> · not human validation: <b>${p.not_human_validation}</b></div><div class="small" style="margin-top:4px">Arms: ${Object.entries(p.arms).map(([k,v])=>esc(k+'='+v)).join(' · ')}</div><div class="small muted" style="margin-top:4px">Limitations: ${p.limitations.map(esc).join(' ')}</div><div class="small muted" style="margin-top:4px">Source: <span class="mono">${esc(p.source)}</span></div></div>`).join('')||'<div class="empty">No plugins discovered.</div>'
+ if(state.pluginErrors.length){$('pluginList').innerHTML+=`<div class="note bad"><b>Discovery errors (not hidden):</b><br>${state.pluginErrors.map(e=>esc(e.source+': '+e.error)).join('<br>')}</div>`}
+}
+function currentPlugin(){return state.plugins.find(p=>p.plugin_id===$('pluginSelect').value)}
+function renderPluginOptions(){
+ const p=currentPlugin();const box=$('pluginOptions');box.innerHTML='';$('pluginHelp').textContent=p?p.description:'';
+ if(!p)return;
+ for(const f of p.option_fields){const wrap=document.createElement('div');
+  wrap.innerHTML=`<label for="opt_${esc(f.name)}">${esc(f.label||f.name)}</label><input id="opt_${esc(f.name)}" data-option="${esc(f.name)}" type="number" value="${esc(f.default)}" min="${esc(f.min??'')}" max="${esc(f.max??'')}"><div class="small muted">${esc(f.help||'')}</div>`;
+  box.appendChild(wrap);
+ }
+ if(!$('studyTitle').value)$('studyTitle').textContent='';
+}
+$('pluginSelect').addEventListener('change',renderPluginOptions);
+
+async function loadDoctor(){
+ try{const d=await api('/api/health');state.doctor=d;
+  $('healthPill').textContent=(d.native.available?'Native IdentityOS ready':'Native SDK missing')+' · '+d.plugins.length+' plugin(s)';
+  $('doctorBox').innerHTML=`<div class="kv"><span>Data home</span><span class="mono">${esc(d.home)}</span></div>
+   <div class="kv"><span>Python</span><span>${esc(d.python)}</span></div>
+   <div class="kv"><span>Native IdentityOS persistence</span><span class="pill ${d.native.available?'ok':'bad'}">${d.native.available?'available':'missing'}</span></div>
+   <div class="kv"><span>Pinned SDK commit</span><span class="mono">${esc(d.native.pinned_commit)}</span></div>
+   <div class="kv"><span>Archived registry entries</span><span>${esc(d.legacy_registry_entries)}</span></div>
+   ${d.native.available?'':'<div class="note warn">Native SDK not importable in this server process. Use the install script or set <span class="mono">IEL_NATIVE_SDK_DIR</span>/<span class="mono">PYTHONPATH</span> to the pinned IdentityOS checkout before running studies.</div>'}
+   <h3>Plugin discovery errors</h3>${d.plugin_errors.length?`<div class="note bad">${d.plugin_errors.map(e=>esc(e.source+': '+e.error)).join('<br>')}</div>`:'<div class="small muted">None.</div>'}
+   <h3>Environment versions</h3><pre class="resultjson" style="max-height:180px">${esc(JSON.stringify(d.environment,null,2))}</pre>`;
+ }catch(e){$('doctorBox').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}
+}
+
+// ---------- experiments ----------
+function collectOptions(){const opts={};document.querySelectorAll('#pluginOptions [data-option]').forEach(el=>{opts[el.dataset.option]=parseInt(el.value,10)});return opts}
+function applyExperimentToForm(exp){
+ const p=state.plugins.find(x=>x.plugin_id===exp.plugin_id);if(p){$('pluginSelect').value=exp.plugin_id;renderPluginOptions()}
+ $('studyId').value=exp.study_id||'';$('studyTitle').value=exp.title||'';$('studyDescription').value=exp.description||'';
+ const draft=exp.draft||{};const opts=exp.options||{};
+ for(const f of (currentPlugin()?.option_fields||[])){
+  const el=document.querySelector(`#pluginOptions [data-option="${CSS.escape(f.name)}"]`);if(!el)continue;
+  let val=opts[f.name];
+  if(val===undefined&&draft.populations){if(f.name==='development_size')val=draft.populations.development?.size;else if(f.name==='confirmation_size')val=draft.populations.confirmation?.size;else if(f.name==='development_seed_start')val=draft.populations.development?.seed_start;else if(f.name==='confirmation_seed_start')val=draft.populations.confirmation?.seed_start}
+  el.value=val??f.default;
+ }
+}
+async function loadExperiments(){
+ const data=await api('/api/experiments');state.experiments=data.experiments||[];
+ const box=$('experimentList');
+ if(!state.experiments.length){box.innerHTML='<div class="empty">No experiments yet. Create one above.</div>';return}
+ box.innerHTML=state.experiments.map(e=>`<div class="item ${e.id===state.selectedExp?'selected':''}" data-exp="${esc(e.id)}"><div class="between"><span class="title">${esc(e.title||e.id)}</span><span class="pill ${e.frozen?'ok':'warn'}">${e.frozen?'frozen':'draft'}</span></div><div class="small muted">${esc(e.id)} · ${esc(e.plugin_id)} · study ${esc(e.study_id)}</div>${e.protocol_sha256?`<div class="small mono">SHA-256 ${esc(e.protocol_sha256.slice(0,24))}…</div>`:''}</div>`).join('');
+ box.querySelectorAll('[data-exp]').forEach(el=>el.addEventListener('click',()=>selectExperiment(el.dataset.exp)));
+}
+async function selectExperiment(id){
+ state.selectedExp=id;await renderEditor();await loadExperiments();
+}
+async function renderEditor(){
+ const id=state.selectedExp;
+ if(!id){$('editorEmpty').style.display='block';$('editorBody').style.display='none';return}
+ try{const exp=await api('/api/experiments/'+encodeURIComponent(id));
+  $('editorEmpty').style.display='none';$('editorBody').style.display='block';
+  $('edId').textContent=exp.id;$('edPlugin').textContent=exp.plugin_id;$('edStudy').textContent=exp.study_id;
+  $('edEvidence').textContent=exp.draft?.evidence_class||exp.plugin?.evidence_class||'';
+  $('edHashRow').style.display=exp.frozen?'flex':'none';$('edHash').textContent=exp.protocol_sha256||'';
+  $('expFrozenPill').textContent=exp.frozen?'frozen before confirmation':'draft — not frozen';$('expFrozenPill').className='pill '+(exp.frozen?'ok':'warn');
+  const shown=exp.frozen?exp.protocol:exp.draft;
+  $('edProtocol').textContent=JSON.stringify(shown,null,2);
+  const lim=(exp.draft?.limitations||exp.plugin?.limitations||[]);
+  $('edLimitations').innerHTML='<b>Declared limitations:</b><br>'+lim.map(esc).join('<br>');
+  $('freezeBtn').disabled=exp.frozen;$('runDevBtn').disabled=!exp.frozen;$('runConfirmBtn').disabled=!exp.frozen;
+  $('freezeHint').textContent=exp.frozen?'This protocol is frozen. Confirmation runs use a separate prespecified population and gates; the protocol cannot be edited or re-frozen here.':'Freeze snapshots the protocol file and scientific code hashes. Execution (including development exploration) is allowed only after freezing in this interface.';
+  $('editorError').textContent='';
+  applyExperimentToForm(exp);
+ }catch(e){$('editorError').textContent=e.message}
+}
+$('createBtn').addEventListener('click',async()=>{
+ $('draftError').textContent='';
+ try{const body={plugin_id:$('pluginSelect').value,study_id:$('studyId').value.trim(),title:$('studyTitle').value.trim(),description:$('studyDescription').value.trim(),options:collectOptions()};
+  const exp=await post('/api/experiments',body);toast('Experiment draft created: '+exp.id);state.selectedExp=exp.id;
+  await loadExperiments();await renderEditor();
+ }catch(e){$('draftError').textContent=e.message}
+});
+$('resetDraftBtn').addEventListener('click',()=>{if(state.selectedExp)renderEditor().then(()=>{const e=state.experiments.find(x=>x.id===state.selectedExp);if(e)applyExperimentToForm(e)});else{$('studyId').value='';$('studyTitle').value='';$('studyDescription').value='';renderPluginOptions()}});
+$('refreshExpsBtn').addEventListener('click',loadExperiments);
+$('freezeBtn').addEventListener('click',async()=>{
+ if(!state.selectedExp)return;
+ try{const exp=await post('/api/experiments/'+encodeURIComponent(state.selectedExp)+'/freeze');toast('Frozen protocol: '+exp.protocol_sha256.slice(0,16)+'…');await loadExperiments();await renderEditor()}
+ catch(e){$('editorError').textContent=e.message}
+});
+async function launchRun(expId,split){
+ try{const job=await post('/api/jobs',{experiment_id:expId,split});state.launchJob=job.id;state.selectedJob=job.id;toast('Started '+split+' job '+job.id);
+  $('launchCard').style.display='block';let lastEvents=0;let info='';
+  const tick=async()=>{try{const j=await api('/api/jobs/'+encodeURIComponent(job.id));const ev=j.log_events||[];const last=ev[ev.length-1]||{};
+   const pct=last.total?Math.min(100,Math.round(100*(last.completed||0)/last.total)):0;$('launchProgress').style.width=pct+'%';
+   $('launchInfo').innerHTML=`<b>${esc(j.study_id)}</b> · ${esc(j.split)} · <span class="mono">${esc(j.id)}</span>`;
+   $('launchStatus').innerHTML=`<span class="pill ${statusClass(j.status)}">${esc(statusLabel(j.status))}</span> <span class="small muted">${esc(last.message||j.error||'')}</span> <a href="#" data-goto-job="${esc(j.id)}" class="small">Inspect run</a>`;
+   $('launchStatus').querySelector('[data-goto-job]').addEventListener('click',(e)=>{e.preventDefault();openJobTab(j.id)});
+   if(j.status==='running'||j.status==='queued'){setTimeout(tick,700)}else{loadJobs();if(state.selectedJob===j.id)openJob(j.id)}
+  }catch(e){$('launchStatus').innerHTML='<span class="error">'+esc(e.message)+'</span>'}};
+  tick();
+ }catch(e){$('editorError').textContent=e.message;toast(e.message,true)}
+}
+$('runDevBtn').addEventListener('click',()=>{if(state.selectedExp)launchRun(state.selectedExp,'development')});
+$('runConfirmBtn').addEventListener('click',()=>{if(state.selectedExp)launchRun(state.selectedExp,'confirmation')});
+
+// ---------- jobs ----------
+function openJobTab(id){document.querySelector('nav button[data-tab="jobs"]').click();openJob(id)}
+async function loadJobs(){
+ try{const data=await api('/api/jobs');state.jobs=data.jobs||[];
+  const box=$('jobList');if(!state.jobs.length){box.innerHTML='<div class="empty">No jobs yet.</div>'}
+  else{box.innerHTML=state.jobs.map(j=>`<div class="item ${j.id===state.selectedJob?'selected':''}" data-job="${esc(j.id)}"><div class="between"><span class="title">${esc(j.study_id||j.title||j.id)} <span class="tag">${esc(j.split||'')}</span> <span class="tag">${esc(j.kind||'run')}</span></span><span class="pill ${statusClass(j.status)}">${esc(statusLabel(j.status))}</span></div><div class="small muted mono">${esc(j.id)} · ${esc(j.title||'')}</div>${j.reproduce_of?`<div class="small muted">reproduces <span class="mono">${esc(j.reproduce_of)}</span>${j.reproduction_match===true?' · <b>match</b>':j.reproduction_match===false?' · <b style="color:var(--bad)">disagreement</b>':''}</div>`:''}${j.error&&j.status!=='interrupted'?`<div class="small" style="color:var(--bad);margin-top:3px">${esc(j.error)}</div>`:''}</div>`).join('');
+   box.querySelectorAll('[data-job]').forEach(el=>el.addEventListener('click',()=>openJob(el.dataset.job)))}
+  fillCompareSelects();
+ }catch(e){$('jobList').innerHTML='<div class="error">'+esc(e.message)+'</div>'}
+}
+$('refreshJobsBtn').addEventListener('click',loadJobs);
+
+function lastProgress(events){for(let i=events.length-1;i>=0;i--){if(events[i].stage&&events[i].total!==undefined)return events[i]}return events[events.length-1]||{}}
+async function openJob(id){
+ state.selectedJob=id;
+ try{const j=await api('/api/jobs/'+encodeURIComponent(id));
+  $('jobEmpty').style.display='none';$('jobDetail').style.display='block';
+  $('jdTitle').textContent=(j.title||j.study_id)+' · '+j.split;
+  $('jdSub').innerHTML=`<span class="mono">${esc(j.id)}</span> · ${esc(j.plugin_id)} · ${esc(j.kind)}${j.reproduce_of?' of <span class="mono">'+esc(j.reproduce_of)+'</span>':''}`;
+  $('jdStatus').textContent=statusLabel(j.status);$('jdStatus').className='pill '+statusClass(j.status);
+  const active=j.status==='running'||j.status==='queued';
+  $('jdCancelBtn').style.display=active?'inline-block':'none';
+  $('jdVerifyBtn').disabled=!j.manifest;$('jdExportBtn').disabled=!j.manifest;$('jdReproduceBtn').disabled=!j.has_results;
+  $('jdRerunBtn').disabled=!j.experiment_id;
+  const lp=lastProgress(j.log_events||[]);const pct=lp.total?Math.min(100,Math.round(100*(lp.completed||0)/lp.total)):0;
+  $('jdProgress').style.width=pct+'%';$('jdStage').textContent=lp.message?`${lp.stage||''}: ${lp.message} (${lp.completed||0}/${lp.total||0})`: (jp(j.status));
+  let notice='';
+  if(j.recovered||j.status==='interrupted'){notice+=`<div class="note warn"><b>Interrupted / recovered run.</b> ${esc(j.error||'The worker did not finish.')} Partial artifacts are preserved, not a completed result. Use “New run from frozen protocol” to rerun into a new job directory; this job is never overwritten.</div>`}
+  if(j.status==='failed'){notice+=`<div class="note bad"><b>Run failed.</b> ${esc(j.error||'See worker output')}</div>`}
+  if(j.status==='disagreement'){notice+=`<div class="note bad"><b>Scientific disagreement with original run.</b> The rerun completed but differed; inspect the comparison below.</div>`}
+  if(j.status==='running'||j.status==='queued'){notice+=`<div class="note"><span class="spinner"></span> Subprocess live progress is streaming below. You may cancel with SIGINT.</div>`}
+  if(j.status==='completed'&&j.split==='development'){notice+=`<div class="note">Development exploratory run. Prespecified confirmation gates are not evaluated and this is not confirmation evidence.</div>`}
+  $('jdNotice').innerHTML=notice;
+  $('jdLogs').textContent=(j.log_events||[]).map(e=>`[${e.timestamp||''}] ${e.stage||'log'}${e.total!==undefined?` ${e.completed??0}/${e.total}`:''} ${e.message||''}`).join('\n')||'No log events.';
+  $('jdLogs').scrollTop=$('jdLogs').scrollHeight;
+  $('jdFiles').innerHTML=j.has_report?`<a target="_blank" href="/api/jobs/${encodeURIComponent(j.id)}/file?path=report.md">report.md</a>`:'';
+  if(j.has_results)$('jdFiles').innerHTML+=`<a target="_blank" href="/api/jobs/${encodeURIComponent(j.id)}/file?path=results.json">results.json</a>`;
+  if(j.manifest)$('jdFiles').innerHTML+=`<a target="_blank" href="/api/jobs/${encodeURIComponent(j.id)}/file?path=manifest.json">manifest.json</a>`;
+  $('jdManifest').textContent=j.manifest?JSON.stringify(j.manifest,null,2):'No manifest yet (job not finished).';
+  renderReproduction(j);
+  renderVerdict(j);
+  renderResults(j);
+  $('jdActionMsg').innerHTML='';
+  if(active){clearTimeout(state.pollTimer);state.pollTimer=setTimeout(()=>{if(state.selectedJob===id)openJob(id);loadJobs()},900)}
+  else loadJobs();
+ }catch(e){$('jobDetail').style.display='block';$('jdNotice').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}
+}
+function jp(s){return ({queued:'Queued; waiting for worker.',running:'Worker is running.',completed:'Completed.',failed:'Failed.',interrupted:'Interrupted.',cancelled:'Cancelled.',disagreement:'Completed with disagreement.'}[s]||s)}
+function renderReproduction(j){
+ if(!j.reproduction){$('jdReproduction').innerHTML='';return}
+ const r=j.reproduction;
+ $('jdReproduction').innerHTML=`<div class="note ${r.match?'ok':'bad'}"><b>Reproduction ${r.match?'matched':'DISAGREED'}.</b> Original <span class="mono">${esc(r.original_job)}</span> vs rerun <span class="mono">${esc(j.id)}</span>; differing sections: ${r.differing_sections.length?esc(r.differing_sections.join(', ')):'none'}. <div class="small">${esc(r.note)}</div><div class="mono small">original ${esc(r.original_scientific_sha256)}<br>rerun &nbsp;&nbsp;&nbsp; ${esc(r.rerun_scientific_sha256)}</div></div>`;
+}
+function renderVerdict(j){
+ const s=j.result_summary;
+ if(!s){$('jdVerdict').innerHTML='';return}
+ if(s.gates){
+  const checks=s.gates.checks||{};
+  $('jdVerdict').innerHTML=`<h3>Prespecified confirmation gates</h3><div class="note ${s.gates.all_passed?'ok':'bad'}"><b>${s.gates.all_passed?'All prespecified gates passed':'One or more prespecified gates failed'}</b> — reported as-is; thresholds and seeds are not changed after seeing results.</div><div class="gate-grid">${Object.entries(checks).map(([k,v])=>`<div class="gate ${v.passed?'pass':'fail'}"><div class="gname">${esc(k)} <span class="pill ${v.passed?'ok':'bad'}">${v.passed?'PASS':'FAIL'}</span></div><div class="gdetail">${esc(JSON.stringify(Object.fromEntries(Object.entries(v).filter(([kk])=>kk!=='passed')),null,0))}</div></div>`).join('')}</div>`;
+ }else{
+  $('jdVerdict').innerHTML=`<h3>Confirmation gates</h3><div class="note">No confirmation gates were evaluated for this ${esc(s.split)} run (${esc(s.result_status)}).</div>`;
+ }
+}
+function renderResults(j){
+ const s=j.result_summary;if(!s){$('jdResults').innerHTML='';return}
+ const outcomes=s.outcomes||[];let html='';
+ html+=`<h3>Paired contrast estimates &amp; bootstrap uncertainty</h3><div class="table-wrap"><table><thead><tr><th>Contrast</th><th>Outcome</th><th class="num">Observed</th><th class="num">Known-truth expected</th><th class="num">Abs error</th><th>Paired 95% CI</th><th>CI covers truth</th></tr></thead><tbody>`;
+ for(const [ck,c] of Object.entries(s.paired_contrasts||{})){for(const o of outcomes){const r=c.outcomes?.[o];if(!r)continue;const ci=r.bootstrap_95_ci||[];html+=`<tr><td><b>${esc(ck)}</b></td><td>${esc(o)}</td><td class="num">${fmt(r.observed_mean_difference)}</td><td class="num">${fmt(r.known_truth_expected_difference)}</td><td class="num">${fmt(r.absolute_error_vs_truth)}</td><td class="num">[${fmt(ci[0])}, ${fmt(ci[1])}]</td><td>${r.ci_includes_truth?'yes':'<b style="color:var(--bad)">no</b>'}</td></tr>`}}
+ html+='</tbody></table></div>';
+ html+=`<h3>Cost accounting</h3><div class="small">Practice items by arm: <span class="mono">${esc(JSON.stringify(s.cost?.practice_items_by_arm))}</span> · active ticks: <span class="mono">${esc(JSON.stringify(s.cost?.active_ticks_by_arm))}</span> · delayed gain per added practice item: <b>${Object.entries(s.cost?.delayed_gain_per_added_item||{}).map(([k,v])=>esc(k)+'='+(v==null?'n/a':Number(v).toFixed(3))).join(', ')}</b></div>`;
+ html+=`<h3>Misspecification diagnostics (deliberately wrong analyses)</h3><div class="table-wrap"><table><thead><tr><th>Contrast</th><th class="num">Immediate-as-delayed abs error</th><th class="num">Delayed-as-transfer abs error</th><th class="num">Naive independent-item CI width ratio</th><th>Naive CI</th></tr></thead><tbody>`;
+ for(const ck of Object.keys(s.paired_contrasts||{})){
+  const ie=s.misspecified_models?.immediate_equals_delayed?.contrasts?.[ck], te=s.misspecified_models?.transfer_equals_delayed?.contrasts?.[ck];
+  const nv=s.naive_item_pseudoreplication?.[ck]?.outcomes?.delayed_target;const ci=nv?.independent_item_bootstrap_95_ci||[];
+  html+=`<tr><td><b>${esc(ck)}</b></td><td class="num">${fmt(ie?.absolute_error)}</td><td class="num">${fmt(te?.absolute_error)}</td><td class="num">${fmt(nv?.width_ratio_vs_paired_learner_ci,3)}</td><td class="num">[${fmt(ci[0])}, ${fmt(ci[1])}]</td></tr>`;
+ }
+ html+='</tbody></table></div>';
+ html+=`<div class="note"><b>Scientific result hash:</b> <span class="mono">${esc(s.scientific_result_sha256)}</span><br>Model <span class="mono">${esc(s.model_version)}</span> · simulated paired seeds: <b>${esc(s.n_paired_seeds)}</b> · evidence class: <b>${esc(s.evidence_class)}</b>.</div>`;
+ $('jdResults').innerHTML=html;
+}
+$('jdCancelBtn').addEventListener('click',async()=>{if(!state.selectedJob)return;try{const j=await post('/api/jobs/'+encodeURIComponent(state.selectedJob)+'/cancel');toast('Cancellation recorded: '+j.status);await openJob(j.id)}catch(e){$('jdActionMsg').innerHTML='<div class="error">'+esc(e.message)+'</div>'}});
+$('jdVerifyBtn').addEventListener('click',async()=>{if(!state.selectedJob)return;try{const v=await api('/api/jobs/'+encodeURIComponent(state.selectedJob)+'/verify');$('jdActionMsg').innerHTML=v.verified?`<div class="note ok"><b>Integrity verified.</b> All hashed artifacts and frozen protocol match. Manifest file SHA-256: <span class="mono">${esc(v.manifest_file_sha256)}</span></div>`:`<div class="note bad"><b>Verification failed:</b> ${v.errors.map(esc).join('; ')}</div>`}catch(e){$('jdActionMsg').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}});
+$('jdExportBtn').addEventListener('click',async()=>{if(!state.selectedJob)return;try{const e=await post('/api/jobs/'+encodeURIComponent(state.selectedJob)+'/export',{});$('jdActionMsg').innerHTML=`<div class="note ok"><b>Reproduction package exported.</b> Directory: <span class="mono">${esc(e.export_dir)}</span><br>Files: ${e.files.map(esc).join(', ')} · tree SHA-256 <span class="mono">${esc(e.tree.sha256)}</span></div>`}catch(e){$('jdActionMsg').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}});
+$('jdReproduceBtn').addEventListener('click',async()=>{if(!state.selectedJob)return;try{const j=await post('/api/jobs/'+encodeURIComponent(state.selectedJob)+'/reproduce',{});toast('Reproduction job started: '+j.id);$('jdActionMsg').innerHTML=`<div class="note"><span class="spinner"></span> Reproduction job <span class="mono">${esc(j.id)}</span> started. It will compare scientific content against this run on completion.</div>`;setTimeout(()=>{loadJobs();openJob(j.id)},400)}catch(e){$('jdActionMsg').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}});
+$('jdRerunBtn').addEventListener('click',async()=>{if(!state.selectedJob)return;try{const j=await api('/api/jobs/'+encodeURIComponent(state.selectedJob));const n=await post('/api/jobs',{experiment_id:j.experiment_id,split:j.split});toast('New run started: '+n.id);setTimeout(()=>{loadJobs();openJob(n.id)},300)}catch(e){$('jdActionMsg').innerHTML='<div class="note bad">'+esc(e.message)+'</div>'}});
+$('jdCompareBtn').addEventListener('click',()=>{if(!state.selectedJob)return;document.querySelector('nav button[data-tab="compare"]').click();fillCompareSelects();if($('cmpA').querySelector(`option[value="${CSS.escape(state.selectedJob)}"]`))$('cmpA').value=state.selectedJob;toast('Selected '+state.selectedJob+' as run A')});
+
+// ---------- compare ----------
+function jobChoices(){return state.jobs.filter(j=>['completed','disagreement'].includes(j.status))}
+function fillCompareSelects(){
+ const choices=jobChoices();
+ for(const sid of ['cmpA','cmpB']){const el=$(sid);const prev=el.value;el.innerHTML=choices.length?choices.map(j=>`<option value="${esc(j.id)}">${esc(j.study_id)} · ${esc(j.split)} · ${esc(j.id)} (${esc(j.status)})</option>`).join(''):'<option value="">No finished runs</option>';if(prev&&[...el.options].some(o=>o.value===prev))el.value=prev}
+ if(choices.length>1&&!$('cmpB').value||$('cmpB').value===$('cmpA').value){if($('cmpA').value===$('cmpB').value){const other=choices.find(j=>j.id!==$('cmpA').value);if(other)$('cmpB').value=other.id}}
+}
+$('cmpReloadBtn').addEventListener('click',async()=>{await loadJobs();fillCompareSelects()});
+$('compareBtn').addEventListener('click',async()=>{
+ $('cmpError').textContent='';const a=$('cmpA').value,b=$('cmpB').value;
+ if(!a||!b){$('cmpError').textContent='Select two finished runs.';return}
+ try{const r=await post('/api/compare',{a,b});
+  $('cmpResult').innerHTML=`<div class="note ${r.scientific_equal?'ok':'bad'}"><b>${r.scientific_equal?'Scientific content is identical.':'Scientific content differs.'}</b>${r.differing_sections.length?' Differing sections: '+r.differing_sections.map(esc).join(', ')+'.':' No differing scientific sections.'}<div class="small mono">A ${esc(r.a)}: ${esc(r.a_scientific_sha256)}<br>B ${esc(r.b)}: ${esc(r.b_scientific_sha256)}</div></div>`;
+ }catch(e){$('cmpError').textContent=e.message;$('cmpResult').innerHTML=''}
+});
+
+async function boot(){
+ try{await loadPlugins();await loadDoctor();await loadExperiments();await loadJobs();
+  if(state.jobs.length){const first=state.jobs.find(j=>['completed','disagreement','running'].includes(j.status))||state.jobs[0];state.selectedJob=first.id;document.querySelector('nav button[data-tab="jobs"]').click();openJob(first.id)}
+ }catch(e){toast('Startup error: '+e.message,true)}
+}
+boot();
+</script>
+</body>
+</html>

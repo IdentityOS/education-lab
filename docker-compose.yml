@@ -1,0 +1,13 @@
+services:
+  workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8765:8765"
+    environment:
+      IEL_WORKBENCH_HOME: /data
+    volumes:
+      - iel-workbench-data:/data
+volumes:
+  iel-workbench-data:
