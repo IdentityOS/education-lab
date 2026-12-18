@@ -2,7 +2,7 @@
 
 [Run a paired prediction study with IdentityOS](docs/workbench/STUDIES.md)
 
-[Visit the research website](https://identityos.github.io/education-lab/) · [v0.6.0-preview.2 release notes](docs/releases/iel-v0.6.0-preview.2.md)
+[Visit the research website](https://identityos.github.io/education-lab/) · [v0.6.0-preview.2 release notes](docs/releases/iel-v0.6.0-preview.2.md) · [GitHub prerelease](https://github.com/IdentityOS/education-lab/releases/tag/iel-v0.6.0-preview.2)
 
 Current research preview `iel-v0.6.0-preview.2` consolidates the research platform (PRs #39–#41 via #61–#63), the SD01/SB01–SB07 stack (#42–#54 via #64) and RM01/KR01/KR02/KM01/HCT01 (#56–#60 via #65). It preserves failed gates, synthetic-only limits and retrospective class-A human-data limits; no human validation, external reproduction or partnership is claimed. Alpha storage parity remains on `research/alpha-visit-frozen-demo` (`9a0cb41afd8972a8deaf4cfbcbc1029a67c77784`) and is cited in the journal without merging that branch.
 
