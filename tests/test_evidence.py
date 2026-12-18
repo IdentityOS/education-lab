@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from workbench import cli, config, runner
 from workbench.integrity import verify
+from workbench.runner import scientific_close_enough
 
 
 class Evidence(unittest.TestCase):
@@ -14,6 +15,15 @@ class Evidence(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
+
+    def test_cross_version_float_drift_within_tolerance_only(self):
+        ok, detail = scientific_close_enough({"a": [0.1, 1e-7]}, {"a": [0.1 + 1e-8, 1e-7 + 5e-8]})
+        self.assertTrue(ok)
+        self.assertLess(detail["max_abs_difference"], 1e-6)
+        bad, reason = scientific_close_enough({"a": 0.1}, {"a": 0.1 + 1e-5})
+        self.assertFalse(bad)
+        self.assertEqual(reason["reason"], "numeric drift exceeds tolerance")
+        self.assertFalse(scientific_close_enough({"flag": True}, {"flag": 1})[0])
 
     def test_failed_discovery_tests_stop_execution(self):
         with patch.object(runner, "run_command", return_value={"returncode": 1, "stderr": "failure"}) as call:

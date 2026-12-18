@@ -50,6 +50,42 @@ def _scientific_content_sha256(path: Path) -> str:
     return __import__("hashlib").sha256(canonical_json(data).encode()).hexdigest()
 
 
+def scientific_close_enough(left, right, path="", tol=1e-6):
+    """Compare scientific content; allow tiny float drift across library versions."""
+    if isinstance(left, dict) and isinstance(right, dict):
+        if set(left) != set(right):
+            return False, {"path": path, "reason": "keys differ"}
+        max_diff = 0.0
+        for key in sorted(left):
+            ok, diff = scientific_close_enough(left[key], right[key], f"{path}/{key}", tol)
+            if not ok:
+                return ok, diff
+            max_diff = max(max_diff, diff.get("max_abs_difference", 0.0))
+        return True, {"max_abs_difference": max_diff, "tolerance": tol}
+    if isinstance(left, list) and isinstance(right, list):
+        if len(left) != len(right):
+            return False, {"path": path, "reason": "lengths differ"}
+        max_diff = 0.0
+        for index, (a, b) in enumerate(zip(left, right)):
+            ok, diff = scientific_close_enough(a, b, f"{path}[{index}]", tol)
+            if not ok:
+                return ok, diff
+            max_diff = max(max_diff, diff.get("max_abs_difference", 0.0))
+        return True, {"max_abs_difference": max_diff, "tolerance": tol}
+    if isinstance(left, bool) or isinstance(right, bool):
+        if isinstance(left, bool) and isinstance(right, bool) and left == right:
+            return True, {"max_abs_difference": 0.0, "tolerance": tol}
+        return False, {"path": path, "reason": "values differ"}
+    if not isinstance(left, (int, float)) or not isinstance(right, (int, float)):
+        if left == right:
+            return True, {"max_abs_difference": 0.0, "tolerance": tol}
+        return False, {"path": path, "reason": "values differ"}
+    difference = abs(float(left) - float(right))
+    if difference <= tol:
+        return True, {"max_abs_difference": difference, "tolerance": tol}
+    return False, {"path": path, "reason": "numeric drift exceeds tolerance", "difference": difference}
+
+
 def _run_009(run_dir: Path, work: Path, log: list) -> dict:
     _stage(REPO / "research" / "iel009", work, ["policy_recovery.py", "test_policy_recovery.py"])
     tests = run_command([sys.executable, "-m", "unittest", "-v", "test_policy_recovery.py"], work, timeout=120)
@@ -78,15 +114,20 @@ def _run_009(run_dir: Path, work: Path, log: list) -> dict:
     def without(data, field):
         return {k: v for k, v in data.items() if k != field}
 
+    scored_ok, scored_diff = scientific_close_enough(without(new, "frozen_sha256"), without(archived, "frozen_sha256"))
+    frozen_ok, frozen_diff = scientific_close_enough(without(read_json(frozen), "environment"),
+                                          without(read_json(reference), "environment"))
     matches = (
         archived["frozen_sha256"] == sha256_file(reference)
         and new["frozen_sha256"] == digest
-        and without(new, "frozen_sha256") == without(archived, "frozen_sha256")
-        and without(read_json(frozen), "environment") == without(read_json(reference), "environment")
+        and scored_ok
+        and frozen_ok
     )
     out = run_dir / "results.json"
     write_json(out, {"frozen_sha256": digest, "scored": new, "archived_gates": archived["gates"],
-                     "scientific_agreement": matches, "gate_agreement": agreement, "all_gates_agree": all(agreement.values())})
+                     "scientific_agreement": matches, "gate_agreement": agreement,
+                     "all_gates_agree": all(agreement.values()),
+                     "numeric_comparison": {"scored": scored_diff, "frozen": frozen_diff}})
     return {"status": "completed" if matches else "disagreement", "gates": new["gates"],
             "frozen_sha256": digest, "gate_agreement": agreement}
 
