@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "R01": {
+      "measure": "accuracy",
+      "by_context": {
+        "week": {
+          "studies": 3,
+          "contrasts": 6,
+          "difference": 0.17078333333333331
+        }
+      },
+      "missing": []
+    },
+    "R02": {
+      "measure": "accuracy",
+      "by_context": {
+        "five_minutes": {
+          "studies": 1,
+          "contrasts": 3,
+          "difference": -0.13323333333333334
+        }
+      },
+      "missing": []
+    },
+    "R04": {
+      "measure": "accuracy",
+      "by_context": {
+        "classroom": {
+          "studies": 2,
+          "contrasts": 2,
+          "difference": 0.15109999999999996
+        }
+      },
+      "missing": []
+    }
+  },
+  "unique_contrasts": 10,
+  "paired_rows": 16,
+  "studies": 4,
+  "equal_study": {
+    "constant": 0.5840156916411005,
+    "delay": 0.43728564494584293,
+    "constant_sign": 0.6071428571428572,
+    "delay_sign": 0.8392857142857143
+  },
+  "per_row": {
+    "constant": 0.5161552857958221,
+    "delay": 0.38696016944090406,
+    "constant_sign": 0.5,
+    "delay_sign": 0.8125
+  }
+}

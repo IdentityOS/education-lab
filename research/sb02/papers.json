@@ -1,0 +1,262 @@
+{
+  "generation": {
+    "rows": 1653,
+    "articles": 126,
+    "groups": 804,
+    "eligible": 804,
+    "all": {
+      "n_pairs": 804,
+      "articles": 126,
+      "positive": 116,
+      "mean_pp": 11.602236511666682,
+      "zero_mae": 12.622633337063508
+    },
+    "by_type": {
+      "context": {
+        "n_pairs": 169,
+        "articles": 43,
+        "positive": 28,
+        "mean_pp": 5.645355758582503,
+        "zero_mae": 10.61501245847176
+      },
+      "item": {
+        "n_pairs": 626,
+        "articles": 123,
+        "positive": 116,
+        "mean_pp": 13.595789970358684,
+        "zero_mae": 14.085925471713697
+      },
+      "mixed": {
+        "n_pairs": 9,
+        "articles": 2,
+        "positive": 0,
+        "mean_pp": -4.755,
+        "zero_mae": 4.755
+      }
+    },
+    "loao_mae": 7.387067831711729,
+    "mae_change_interval": [
+      -6.522562020183,
+      -3.939419270997457
+    ],
+    "mean_pp_interval": [
+      9.85348751617364,
+      13.275448456194129
+    ]
+  },
+  "spacing": {
+    "rows": 69,
+    "studies": 31,
+    "counts": {
+      "Cumulative": 26,
+      "ISI": 23,
+      "Retrieval": 20
+    },
+    "eligible": 17,
+    "study_count": 7,
+    "primary": {
+      "contrasts": 14,
+      "studies": 5,
+      "first_author_labels": 4,
+      "positive": 11,
+      "zero": 0,
+      "methods": {
+        "positive": {
+          "correct": 11,
+          "abstain": 0,
+          "equal_study": 0.7,
+          "predict_positive": 14
+        },
+        "day": {
+          "correct": 9,
+          "abstain": 0,
+          "equal_study": 0.7,
+          "predict_positive": 6
+        },
+        "day_shared": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 0.3,
+          "predict_positive": 0
+        },
+        "week": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 0.3,
+          "predict_positive": 0
+        },
+        "week_shared": {
+          "correct": 2,
+          "abstain": 9,
+          "equal_study": 0.25,
+          "predict_positive": 0
+        },
+        "halfday": {
+          "correct": 7,
+          "abstain": 0,
+          "equal_study": 0.45,
+          "predict_positive": 8
+        },
+        "halfday_shared": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 0.3,
+          "predict_positive": 0
+        }
+      }
+    },
+    "aligned": {
+      "contrasts": 11,
+      "studies": 4,
+      "first_author_labels": 3,
+      "positive": 8,
+      "zero": 0,
+      "methods": {
+        "positive": {
+          "correct": 8,
+          "abstain": 0,
+          "equal_study": 0.625,
+          "predict_positive": 11
+        },
+        "day": {
+          "correct": 9,
+          "abstain": 0,
+          "equal_study": 0.875,
+          "predict_positive": 6
+        },
+        "day_shared": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 0.375,
+          "predict_positive": 0
+        },
+        "week": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 0.375,
+          "predict_positive": 0
+        },
+        "week_shared": {
+          "correct": 2,
+          "abstain": 6,
+          "equal_study": 0.3125,
+          "predict_positive": 0
+        },
+        "halfday": {
+          "correct": 7,
+          "abstain": 0,
+          "equal_study": 0.5625,
+          "predict_positive": 8
+        },
+        "halfday_shared": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 0.375,
+          "predict_positive": 0
+        }
+      }
+    },
+    "unaligned": {
+      "contrasts": 3,
+      "studies": 1,
+      "first_author_labels": 1,
+      "positive": 3,
+      "zero": 0,
+      "methods": {
+        "positive": {
+          "correct": 3,
+          "abstain": 0,
+          "equal_study": 1.0,
+          "predict_positive": 3
+        },
+        "day": {
+          "correct": 0,
+          "abstain": 0,
+          "equal_study": 0.0,
+          "predict_positive": 0
+        },
+        "day_shared": {
+          "correct": 0,
+          "abstain": 0,
+          "equal_study": 0.0,
+          "predict_positive": 0
+        },
+        "week": {
+          "correct": 0,
+          "abstain": 0,
+          "equal_study": 0.0,
+          "predict_positive": 0
+        },
+        "week_shared": {
+          "correct": 0,
+          "abstain": 3,
+          "equal_study": 0.0,
+          "predict_positive": 0
+        },
+        "halfday": {
+          "correct": 0,
+          "abstain": 0,
+          "equal_study": 0.0,
+          "predict_positive": 0
+        },
+        "halfday_shared": {
+          "correct": 0,
+          "abstain": 0,
+          "equal_study": 0.0,
+          "predict_positive": 0
+        }
+      }
+    },
+    "including_pilots": {
+      "contrasts": 17,
+      "studies": 7,
+      "first_author_labels": 5,
+      "positive": 13,
+      "zero": 0,
+      "methods": {
+        "positive": {
+          "correct": 13,
+          "abstain": 0,
+          "equal_study": 0.7142857142857143,
+          "predict_positive": 17
+        },
+        "day": {
+          "correct": 11,
+          "abstain": 0,
+          "equal_study": 0.6428571428571429,
+          "predict_positive": 7
+        },
+        "day_shared": {
+          "correct": 5,
+          "abstain": 0,
+          "equal_study": 0.35714285714285715,
+          "predict_positive": 1
+        },
+        "week": {
+          "correct": 5,
+          "abstain": 0,
+          "equal_study": 0.35714285714285715,
+          "predict_positive": 1
+        },
+        "week_shared": {
+          "correct": 4,
+          "abstain": 9,
+          "equal_study": 0.32142857142857145,
+          "predict_positive": 1
+        },
+        "halfday": {
+          "correct": 9,
+          "abstain": 0,
+          "equal_study": 0.4642857142857143,
+          "predict_positive": 9
+        },
+        "halfday_shared": {
+          "correct": 5,
+          "abstain": 0,
+          "equal_study": 0.35714285714285715,
+          "predict_positive": 1
+        }
+      }
+    }
+  }
+}

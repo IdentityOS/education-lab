@@ -1,0 +1,7 @@
+# SB03b | Retrospective action comparison, 2026-12-16
+
+SB03 scored 20 mathematics retrieval effects. Short-delay and long-delay signs differed. We saw these data and arm descriptions before this exploratory follow-up. No fresh validation. For the registered R01 and R02 contrasts, select only records labelled Short-answer versus Restudy at equal seven-day or five-minute intervals. Report arm differences in percentage points and equal-study results, even if only one study qualifies. Also describe the classroom subset of retrieval versus restudy (R04 proxy, no guarantee of quiz conditions). Do not count overlapping rows twice as independent evidence.
+
+For a distinct prediction exercise, retain all retrieval rows with reported short versus long delay classification. Hold out study IDs in turn. Compare the training mean of study means with its within-delay counterpart, falling back to the overall training mean if absent. Score absolute error against standardized effects and sign, average within study then equally over studies. Include failure and no tuning. A delay effect may reflect composition rather than learning. Reproduction of synthetic inputs in the plugin checks arithmetic only.
+
+The earlier provider comparison ran twice successfully after renaming a reserved SQL alias before scoring. New specialist is FSRS, a memory model. This is a direct numerical provider comparison on a model-neutral event stored by IdentityOS, not an LLM switch. Anki benchmark access required authorization and no Anki records were used.

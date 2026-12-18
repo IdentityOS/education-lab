@@ -1,0 +1,518 @@
+{
+  "s23de": {
+    "reported": {
+      "people": 181,
+      "fit": 14480,
+      "validation": 7240,
+      "held": 7240,
+      "trace": {
+        "EF": {
+          "best": 20,
+          "upper": 0.00045662590831336896,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "EM": {
+          "best": 20,
+          "upper": 0.0010853871939677621,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "SM": {
+          "best": 200,
+          "upper": 0.0008691875068610538,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "VP": {
+          "best": 200,
+          "upper": 0.0004644455788568107,
+          "chosen": 50,
+          "validation_people": 181
+        }
+      },
+      "loss": {
+        "baseline": 0.1530403090911954,
+        "selected": 0.1530403090911954,
+        "pool": 0.1532574932048052
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "prior": {
+      "people": 181,
+      "fit": 14480,
+      "validation": 7240,
+      "held": 7240,
+      "trace": {
+        "EF": {
+          "best": 20,
+          "upper": 0.000509070429801499,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "EM": {
+          "best": 20,
+          "upper": 0.0007315915557501969,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "SM": {
+          "best": 20,
+          "upper": 0.0012780279365413975,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "VP": {
+          "best": "pool",
+          "upper": -5.797334973406225e-05,
+          "chosen": "pool",
+          "validation_people": 181
+        }
+      },
+      "loss": {
+        "baseline": 0.16928634929598343,
+        "selected": 0.16884973009532864,
+        "pool": 0.1707862817069076
+      },
+      "change": [
+        -0.0007549800707447254,
+        -0.00043661920065483386,
+        -0.00011825833056494227
+      ]
+    },
+    "high": {
+      "people": 181,
+      "fit": 14480,
+      "validation": 7240,
+      "held": 7240,
+      "trace": {
+        "EF": {
+          "best": 5,
+          "upper": -0.0004867896340689992,
+          "chosen": 5,
+          "validation_people": 181
+        },
+        "EM": {
+          "best": 5,
+          "upper": -0.007454317588578898,
+          "chosen": 5,
+          "validation_people": 181
+        },
+        "SM": {
+          "best": 5,
+          "upper": 0.0022093671058098984,
+          "chosen": 50,
+          "validation_people": 181
+        },
+        "VP": {
+          "best": 5,
+          "upper": -0.0163236251672222,
+          "chosen": 5,
+          "validation_people": 181
+        }
+      },
+      "loss": {
+        "baseline": 0.18749667894690616,
+        "selected": 0.1779021063808448,
+        "pool": 0.2038569106559628
+      },
+      "change": [
+        -0.012927132846369375,
+        -0.009594572566061313,
+        -0.006262012285753251
+      ]
+    }
+  },
+  "ya3k8": {
+    "reported": {
+      "people": 443,
+      "fit": 106320,
+      "validation": 52717,
+      "held": 53603,
+      "trace": {
+        "1": {
+          "best": 20,
+          "upper": -0.0010807292648415047,
+          "chosen": 20,
+          "validation_people": 443
+        },
+        "2": {
+          "best": 20,
+          "upper": -0.001505028744888618,
+          "chosen": 20,
+          "validation_people": 443
+        }
+      },
+      "loss": {
+        "baseline": 0.16011835695583035,
+        "selected": 0.15869481036757288,
+        "pool": 0.16988337570565107
+      },
+      "change": [
+        -0.00178000362319147,
+        -0.0014235465882573449,
+        -0.0010670895533232197
+      ]
+    },
+    "prior": {
+      "people": 443,
+      "fit": 106320,
+      "validation": 52717,
+      "held": 53603,
+      "trace": {
+        "1": {
+          "best": 0,
+          "upper": -0.0003614227819046239,
+          "chosen": 0,
+          "validation_people": 443
+        },
+        "2": {
+          "best": 20,
+          "upper": -0.00028994096788800643,
+          "chosen": 20,
+          "validation_people": 443
+        }
+      },
+      "loss": {
+        "baseline": 0.16486641655300724,
+        "selected": 0.16437285152237374,
+        "pool": 0.17745466446692754
+      },
+      "change": [
+        -0.0008101592967500027,
+        -0.0004935650306336866,
+        -0.00017697076451737056
+      ]
+    },
+    "high": {
+      "people": 443,
+      "fit": 106320,
+      "validation": 52717,
+      "held": 53603,
+      "trace": {
+        "1": {
+          "best": 5,
+          "upper": -0.0015432200005822637,
+          "chosen": 5,
+          "validation_people": 443
+        },
+        "2": {
+          "best": 5,
+          "upper": -0.0060094042261242715,
+          "chosen": 5,
+          "validation_people": 443
+        }
+      },
+      "loss": {
+        "baseline": 0.17180016705193407,
+        "selected": 0.16935461113947606,
+        "pool": 0.22637117470346801
+      },
+      "change": [
+        -0.004082514541541812,
+        -0.002445555912458272,
+        -0.0008085972833747315
+      ]
+    }
+  },
+  "zaxup": {
+    "reported": {
+      "people": 75,
+      "fit": 125625,
+      "validation": 62775,
+      "held": 62850,
+      "trace": {
+        "all": {
+          "best": 5,
+          "upper": 7.463832569068022e-05,
+          "chosen": 50,
+          "validation_people": 75
+        }
+      },
+      "loss": {
+        "baseline": 0.1738015706432075,
+        "selected": 0.1738015706432075,
+        "pool": 0.18300532912785403
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "prior": {
+      "people": 75,
+      "fit": 125625,
+      "validation": 62775,
+      "held": 62850,
+      "trace": {
+        "all": {
+          "best": 0,
+          "upper": 9.286811028957384e-06,
+          "chosen": 50,
+          "validation_people": 75
+        }
+      },
+      "loss": {
+        "baseline": 0.18177549828971132,
+        "selected": 0.18177549828971132,
+        "pool": 0.18808569157467037
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "high": {
+      "people": 75,
+      "fit": 125625,
+      "validation": 62775,
+      "held": 62850,
+      "trace": {
+        "all": {
+          "best": 0,
+          "upper": 0.00015445585490597862,
+          "chosen": 50,
+          "validation_people": 75
+        }
+      },
+      "loss": {
+        "baseline": 0.1729720053316437,
+        "selected": 0.1729720053316437,
+        "pool": 0.25091536070836407
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "5hcuz": {
+    "reported": {
+      "people": 498,
+      "fit": 52290,
+      "validation": 25896,
+      "held": 26394,
+      "trace": {
+        "all": {
+          "best": 20,
+          "upper": 0.0003939530073711573,
+          "chosen": 50,
+          "validation_people": 498
+        }
+      },
+      "loss": {
+        "baseline": 0.18121401470642273,
+        "selected": 0.18121401470642273,
+        "pool": 0.18340700442961344
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "prior": {
+      "people": 498,
+      "fit": 52290,
+      "validation": 25896,
+      "held": 26394,
+      "trace": {
+        "all": {
+          "best": 200,
+          "upper": 0.0006611930440120666,
+          "chosen": 50,
+          "validation_people": 498
+        }
+      },
+      "loss": {
+        "baseline": 0.19225984946848024,
+        "selected": 0.19225984946848024,
+        "pool": 0.1938899805396387
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "high": {
+      "people": 498,
+      "fit": 52290,
+      "validation": 25896,
+      "held": 26394,
+      "trace": {
+        "all": {
+          "best": 20,
+          "upper": 0.0004996254728187092,
+          "chosen": 50,
+          "validation_people": 498
+        }
+      },
+      "loss": {
+        "baseline": 0.09232496923406813,
+        "selected": 0.09232496923406813,
+        "pool": 0.10174423542327277
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "48qns": {
+    "reported": {
+      "people": 289,
+      "fit": 13872,
+      "validation": 6936,
+      "held": 6936,
+      "trace": {
+        "all": {
+          "best": 20,
+          "upper": -2.9214549873600166e-05,
+          "chosen": 20,
+          "validation_people": 289
+        }
+      },
+      "loss": {
+        "baseline": 0.13519815991097997,
+        "selected": 0.13462771592968645,
+        "pool": 0.1385001420977318
+      },
+      "change": [
+        -0.0011488331961591013,
+        -0.0005704439812933525,
+        7.94523357239632e-06
+      ]
+    },
+    "prior": {
+      "people": 289,
+      "fit": 13872,
+      "validation": 6936,
+      "held": 6936,
+      "trace": {
+        "all": {
+          "best": 20,
+          "upper": 4.61583202984879e-05,
+          "chosen": 50,
+          "validation_people": 289
+        }
+      },
+      "loss": {
+        "baseline": 0.1426363850318786,
+        "selected": 0.1426363850318786,
+        "pool": 0.146746838619429
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "high": {
+      "people": 289,
+      "fit": 13872,
+      "validation": 6936,
+      "held": 6936,
+      "trace": {
+        "all": {
+          "best": 0,
+          "upper": -0.004523720752165761,
+          "chosen": 0,
+          "validation_people": 289
+        }
+      },
+      "loss": {
+        "baseline": 0.17969628730958365,
+        "selected": 0.16724937524029218,
+        "pool": 0.21240266918898626
+      },
+      "change": [
+        -0.01852329367366871,
+        -0.012446912069291374,
+        -0.006370530464914037
+      ]
+    }
+  },
+  "qvp6y": {
+    "reported": {
+      "people": 171,
+      "fit": 453673,
+      "validation": 226836,
+      "held": 226929,
+      "trace": {
+        "all": {
+          "best": 20,
+          "upper": 3.047164228709825e-05,
+          "chosen": 50,
+          "validation_people": 171
+        }
+      },
+      "loss": {
+        "baseline": 0.0824826412589231,
+        "selected": 0.0824826412589231,
+        "pool": 0.0865432203760803
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "prior": {
+      "people": 171,
+      "fit": 453673,
+      "validation": 226836,
+      "held": 226929,
+      "trace": {
+        "all": {
+          "best": 5,
+          "upper": 1.1276765506453672e-05,
+          "chosen": 50,
+          "validation_people": 171
+        }
+      },
+      "loss": {
+        "baseline": 0.09418387561623576,
+        "selected": 0.09418387561623576,
+        "pool": 0.09755140114770301
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "high": {
+      "people": 171,
+      "fit": 453673,
+      "validation": 226836,
+      "held": 226929,
+      "trace": {
+        "all": {
+          "best": 0,
+          "upper": 3.2581345045688275e-05,
+          "chosen": 50,
+          "validation_people": 171
+        }
+      },
+      "loss": {
+        "baseline": 0.12947949048080493,
+        "selected": 0.12947949048080493,
+        "pool": 0.14202775747820245
+      },
+      "change": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

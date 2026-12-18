@@ -1,0 +1,603 @@
+{
+  "screen": [
+    {
+      "case": "S06",
+      "status": "open",
+      "question": "Does a single within-day spacing policy suit both simple and complex subtraction?",
+      "required": [
+        "practice.distributed",
+        "practice.massed",
+        "accuracy",
+        "simple,complex"
+      ]
+    },
+    {
+      "case": "F05",
+      "status": "open",
+      "question": "Can the model recover relearning savings measured as trials to criterion?",
+      "required": [
+        "learn.relearn",
+        "learn.first",
+        "trials_to_criterion",
+        "same_criterion"
+      ]
+    },
+    {
+      "case": "F06",
+      "status": "open",
+      "question": "Can expected retention rebound across sleep without review?",
+      "required": [
+        "interval.sleep",
+        "interval.awake",
+        "retention_change",
+        "equal_delay"
+      ]
+    },
+    {
+      "case": "R03",
+      "status": "observed",
+      "question": "Do repeated retrieval attempts outperform a single retrieval after delay?",
+      "required": [
+        "retrieve.repeated",
+        "retrieve.once",
+        "accuracy",
+        "delayed"
+      ]
+    },
+    {
+      "case": "R05",
+      "status": "observed",
+      "question": "Does the effect extend to free recall of prose?",
+      "required": [
+        "retrieve.free_prose",
+        "study.prose_restudy",
+        "recall_fraction",
+        "delayed"
+      ]
+    },
+    {
+      "case": "R06",
+      "status": "observed",
+      "question": "Does unsuccessful retrieval help when followed by correction?",
+      "required": [
+        "retrieve.failed_then_correct",
+        "study.correct_answer",
+        "accuracy",
+        "initial_error"
+      ]
+    },
+    {
+      "case": "R07",
+      "status": "open",
+      "question": "Does multiple choice produce a different benefit from cued recall?",
+      "required": [
+        "retrieve.multiple_choice",
+        "retrieve.cued",
+        "accuracy",
+        "matched_items"
+      ]
+    },
+    {
+      "case": "R09",
+      "status": "observed",
+      "question": "Can retrieval before instruction benefit novices with no correct responses?",
+      "required": [
+        "retrieve.pretest",
+        "study.no_pretest",
+        "accuracy",
+        "zero_prior_success"
+      ]
+    },
+    {
+      "case": "R10",
+      "status": "open",
+      "question": "Can learners benefit from alternating recognition and recall at equal time cost?",
+      "required": [
+        "retrieve.alternating",
+        "retrieve.fixed_format",
+        "accuracy",
+        "equal_duration"
+      ]
+    },
+    {
+      "case": "C01",
+      "status": "open",
+      "question": "Do worked examples improve novice algebra performance over solving alone?",
+      "required": [
+        "study.worked_example",
+        "practice.solve",
+        "accuracy",
+        "algebra_novice"
+      ]
+    },
+    {
+      "case": "C02",
+      "status": "open",
+      "question": "Does separating diagrams and relevant text impose split attention costs?",
+      "required": [
+        "present.separated",
+        "present.integrated",
+        "load_score",
+        "matched_content"
+      ]
+    },
+    {
+      "case": "C03",
+      "status": "open",
+      "question": "Does redundant guidance hinder advanced learners?",
+      "required": [
+        "guide.redundant",
+        "guide.none",
+        "accuracy",
+        "expert"
+      ]
+    },
+    {
+      "case": "C04",
+      "status": "open",
+      "question": "Does the worked example benefit transfer to geometry?",
+      "required": [
+        "study.worked_example",
+        "practice.solve",
+        "transfer_accuracy",
+        "geometry"
+      ]
+    },
+    {
+      "case": "C05",
+      "status": "open",
+      "question": "Does the expertise reversal replicate under multimedia instruction?",
+      "required": [
+        "present.guided_media",
+        "present.unguided_media",
+        "accuracy",
+        "novice,expert"
+      ]
+    },
+    {
+      "case": "C06",
+      "status": "open",
+      "question": "Does gradually fading guidance outperform abrupt removal?",
+      "required": [
+        "guide.faded",
+        "guide.abrupt",
+        "accuracy",
+        "equal_exposure"
+      ]
+    },
+    {
+      "case": "C07",
+      "status": "open",
+      "question": "Does irrelevant formatting leave performance unchanged?",
+      "required": [
+        "present.reformatted",
+        "present.original",
+        "accuracy",
+        "same_content"
+      ]
+    },
+    {
+      "case": "C09",
+      "status": "open",
+      "question": "Can prior skill predict the point at which guidance becomes harmful?",
+      "required": [
+        "guide.full",
+        "guide.none",
+        "accuracy",
+        "low,medium,high"
+      ]
+    },
+    {
+      "case": "C10",
+      "status": "open",
+      "question": "Can shorter sessions reduce overload at fixed total exposure?",
+      "required": [
+        "practice.short_sessions",
+        "practice.long_sessions",
+        "load_score",
+        "equal_exposure"
+      ]
+    },
+    {
+      "case": "P01",
+      "status": "open",
+      "question": "Does personalized vocabulary review beat fixed review over a semester?",
+      "required": [
+        "schedule.personal",
+        "schedule.fixed",
+        "accuracy",
+        "semester_vocabulary"
+      ]
+    },
+    {
+      "case": "P02",
+      "status": "open",
+      "question": "Can step tutoring outperform answer-only tutoring?",
+      "required": [
+        "tutor.step",
+        "tutor.answer",
+        "accuracy",
+        "equal_time"
+      ]
+    },
+    {
+      "case": "P05",
+      "status": "open",
+      "question": "Does the personalized-review result extend to multiple mathematics skills?",
+      "required": [
+        "schedule.personal",
+        "schedule.fixed",
+        "accuracy",
+        "math_skill_one,math_skill_two"
+      ]
+    },
+    {
+      "case": "M01",
+      "status": "open",
+      "question": "Do interpolated quizzes reduce mind wandering during lectures?",
+      "required": [
+        "retrieve.interpolated",
+        "study.uninterrupted",
+        "wander_fraction",
+        "lecture"
+      ]
+    },
+    {
+      "case": "M02",
+      "status": "open",
+      "question": "Do interpolated tests improve note taking?",
+      "required": [
+        "retrieve.interpolated",
+        "study.uninterrupted",
+        "notes_count",
+        "lecture"
+      ]
+    },
+    {
+      "case": "M03",
+      "status": "open",
+      "question": "Does a motivational message affect completion?",
+      "required": [
+        "message.encourage",
+        "message.none",
+        "completion",
+        "assignment"
+      ]
+    },
+    {
+      "case": "M04",
+      "status": "open",
+      "question": "Does intermittent testing affect attention in a second subject?",
+      "required": [
+        "retrieve.interpolated",
+        "study.uninterrupted",
+        "wander_fraction",
+        "second_subject"
+      ]
+    },
+    {
+      "case": "M05",
+      "status": "open",
+      "question": "Do motivational prompts alter persistence during online mathematics?",
+      "required": [
+        "message.encourage",
+        "message.none",
+        "persistence_minutes",
+        "online_math"
+      ]
+    },
+    {
+      "case": "M06",
+      "status": "open",
+      "question": "Does giving a choice of tasks improve engagement?",
+      "required": [
+        "task.choose",
+        "task.assigned",
+        "completion",
+        "matched_tasks"
+      ]
+    },
+    {
+      "case": "M07",
+      "status": "open",
+      "question": "Does an encouragement message without instructional content leave learning unchanged?",
+      "required": [
+        "message.encourage",
+        "message.none",
+        "accuracy",
+        "no_instruction"
+      ]
+    },
+    {
+      "case": "M09",
+      "status": "open",
+      "question": "Can a behavioral lapse be distinguished from an unobserved response?",
+      "required": [
+        "observe.lapse",
+        "observe.censored",
+        "detector_positive_rate",
+        "known_status"
+      ]
+    },
+    {
+      "case": "M10",
+      "status": "open",
+      "question": "Do self-selected breaks offset fatigue after controlling for total time?",
+      "required": [
+        "break.self_selected",
+        "break.fixed",
+        "fatigue_score",
+        "equal_time"
+      ]
+    },
+    {
+      "case": "T03",
+      "status": "observed",
+      "question": "Does repeated testing facilitate novel inference more than restudy?",
+      "required": [
+        "retrieve.repeated",
+        "study.restudy",
+        "inference_accuracy",
+        "novel"
+      ]
+    },
+    {
+      "case": "T06",
+      "status": "open",
+      "question": "Can different surface features reverse transfer?",
+      "required": [
+        "transfer.changed_surface",
+        "transfer.same_surface",
+        "transfer_change",
+        "matched_rule"
+      ]
+    },
+    {
+      "case": "T07",
+      "status": "open",
+      "question": "Can longer training induce negative transfer to a conflicting rule?",
+      "required": [
+        "practice.conflicting_long",
+        "practice.conflicting_short",
+        "transfer_accuracy",
+        "competing_rule"
+      ]
+    },
+    {
+      "case": "T10",
+      "status": "open",
+      "question": "Can training a second skill interfere with the first?",
+      "required": [
+        "train.other_skill",
+        "interval.wait",
+        "accuracy",
+        "test_first,test_second"
+      ]
+    },
+    {
+      "case": "B01",
+      "status": "observed",
+      "question": "Does correcting a wrong answer improve delayed performance?",
+      "required": [
+        "feedback.correction",
+        "feedback.none",
+        "accuracy",
+        "delayed"
+      ]
+    },
+    {
+      "case": "B02",
+      "status": "proxy",
+      "question": "Does feedback timing affect multiple-choice retention?",
+      "required": [
+        "feedback.immediate",
+        "feedback.delayed",
+        "accuracy",
+        "multiple_choice"
+      ]
+    },
+    {
+      "case": "B03",
+      "status": "open",
+      "question": "Does explanatory feedback outperform correctness-only signals?",
+      "required": [
+        "feedback.explanation",
+        "feedback.correctness",
+        "accuracy",
+        "matched_errors"
+      ]
+    },
+    {
+      "case": "B04",
+      "status": "open",
+      "question": "Does a common-error hint help in online mathematics?",
+      "required": [
+        "feedback.common_error_hint",
+        "feedback.none",
+        "accuracy",
+        "online_math"
+      ]
+    },
+    {
+      "case": "B05",
+      "status": "open",
+      "question": "Does video feedback outperform text on equivalent content?",
+      "required": [
+        "feedback.video",
+        "feedback.text",
+        "accuracy",
+        "same_content"
+      ]
+    },
+    {
+      "case": "B06",
+      "status": "open",
+      "question": "Can praise impair later learning relative to task-specific feedback?",
+      "required": [
+        "feedback.praise",
+        "feedback.task",
+        "accuracy",
+        "delayed"
+      ]
+    },
+    {
+      "case": "B09",
+      "status": "open",
+      "question": "Should an uncertain tutor withhold a hint when the error cause is ambiguous?",
+      "required": [
+        "tutor.withhold",
+        "tutor.hint",
+        "accuracy",
+        "uncertain_error"
+      ]
+    },
+    {
+      "case": "B10",
+      "status": "open",
+      "question": "Does correcting misconceptions early reduce later dependence on hints?",
+      "required": [
+        "feedback.early_correction",
+        "feedback.late_correction",
+        "hint_fraction",
+        "misconception"
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "case": "R03",
+      "study": "10.1111/j.1467-9280.2006.01693.x",
+      "contrast": "Exp 2 week STTT vs SSST",
+      "measure": "accuracy",
+      "context": "delayed",
+      "a": {
+        "action": "retrieve.repeated",
+        "mean": 0.61
+      },
+      "b": {
+        "action": "retrieve.once",
+        "mean": 0.56
+      }
+    },
+    {
+      "case": "R05",
+      "study": "10.1111/j.1467-9280.2006.01693.x",
+      "contrast": "Exp 2 week STTT vs SSSS",
+      "measure": "recall_fraction",
+      "context": "delayed",
+      "a": {
+        "action": "retrieve.free_prose",
+        "mean": 0.61
+      },
+      "b": {
+        "action": "study.prose_restudy",
+        "mean": 0.4
+      }
+    },
+    {
+      "case": "R06",
+      "study": "10.1037/a0015729",
+      "contrast": "Exp 1 fictional questions, same data in R06 and R09",
+      "measure": "accuracy",
+      "context": "initial_error",
+      "a": {
+        "action": "retrieve.failed_then_correct",
+        "mean": 0.41
+      },
+      "b": {
+        "action": "study.correct_answer",
+        "mean": 0.31
+      }
+    },
+    {
+      "case": "R09",
+      "study": "10.1037/a0015729",
+      "contrast": "Exp 1 fictional questions, same data in R06 and R09",
+      "measure": "accuracy",
+      "context": "zero_prior_success",
+      "a": {
+        "action": "retrieve.pretest",
+        "mean": 0.41
+      },
+      "b": {
+        "action": "study.no_pretest",
+        "mean": 0.31
+      }
+    },
+    {
+      "case": "T03",
+      "study": "10.1037/a0019902",
+      "contrast": "Exp 2 factual inference vs passage",
+      "measure": "inference_accuracy",
+      "context": "novel",
+      "a": {
+        "action": "retrieve.repeated",
+        "mean": 0.53
+      },
+      "b": {
+        "action": "study.restudy",
+        "mean": 0.31
+      }
+    },
+    {
+      "case": "T03",
+      "study": "10.1037/a0019902",
+      "contrast": "Exp 2 conceptual inference vs passage",
+      "measure": "inference_accuracy",
+      "context": "novel",
+      "a": {
+        "action": "retrieve.repeated",
+        "mean": 0.58
+      },
+      "b": {
+        "action": "study.restudy",
+        "mean": 0.41
+      }
+    },
+    {
+      "case": "B01",
+      "study": "10.1037/1076-898X.13.4.273",
+      "contrast": "Exp 1 standard correction vs none given initial error, day 1 follow-up",
+      "measure": "accuracy",
+      "context": "delayed",
+      "a": {
+        "action": "feedback.correction",
+        "mean": 0.53
+      },
+      "b": {
+        "action": "feedback.none",
+        "mean": 0.11
+      }
+    },
+    {
+      "case": "B02",
+      "study": "10.1037/1076-898X.13.4.273",
+      "contrast": "Exp 1 initial MC, final cued recall one day",
+      "measure": "accuracy",
+      "context": "multiple_choice",
+      "a": {
+        "action": "feedback.immediate",
+        "mean": 0.68
+      },
+      "b": {
+        "action": "feedback.delayed",
+        "mean": 0.73
+      }
+    },
+    {
+      "case": "B02",
+      "study": "10.1037/1076-898X.13.4.273",
+      "contrast": "Exp 2 initial MC, final cued recall one week",
+      "measure": "accuracy",
+      "context": "multiple_choice",
+      "a": {
+        "action": "feedback.immediate",
+        "mean": 0.6
+      },
+      "b": {
+        "action": "feedback.delayed",
+        "mean": 0.7
+      }
+    }
+  ]
+}

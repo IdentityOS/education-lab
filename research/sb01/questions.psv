@@ -1,0 +1,101 @@
+id|role|question|test
+S01|E|Which studied gap maximizes recall after 7 days?|gap7
+S02|E|Which studied gap maximizes recall after 35 days?|gap35
+S03|E|Which studied gap maximizes recall after 70 days?|gap70
+S04|R|Does the best gap remain above zero after 350 days?|gap350
+S05|R|Does 2 plus 2 outperform 4 together one week later in permutation problems?|S2.W1.S2.W1:M4.W1
+S06|D|Does a single within-day spacing policy suit both simple and complex subtraction?|!task_complexity
+S07|D|Does an expanding schedule beat a uniform schedule with equal last exposure?|S2.W1.S2.W3.S2.W4:S2.W2.S2.W2.S2.W4
+S08|N|Does partitioning four massed items without time passing change mastery?|M2.M2:M4
+S09|U|Can expanding gaps beat contracting gaps on delayed transfer?|S2.W1.S2.W3.S2.W8:S2.W3.S2.W1.S2.W8:T
+S10|U|Does a middle booster outperform a late booster at the same final session?|S2.W2.S2.W2.S2.W8:S2.W3.S2.W1.S2.W8
+F01|E|Does recall fall after an unpracticed interval?|W4:W0
+F02|E|Is loss from tick 0 to 4 greater than loss from 4 to 8?|curvature
+F03|E|Does review after a gap restore target accuracy relative to waiting?|M2.W3.M2:M2.W3
+F04|R|Does the early versus late loss pattern persist after six items?|curvature6
+F05|R|Can the model recover relearning savings measured as trials to criterion?|!relearning_criterion
+F06|D|Can expected retention rebound across sleep without review?|!sleep
+F07|N|Does doubling massed dosage from two to four have negligible delayed effect in the 2007 study?|M4.W1:M2.W1
+F08|N|Does dividing an unobserved time interval affect retention?|M3.W2.W6:M3.W8
+F09|U|Does a short booster remain useful after 32 ticks?|M4.W4.M1.W32:M4.W36
+F10|U|Does a transfer benefit persist after 64 ticks?|M8.W64:W64:T
+R01|E|Does effortful recall beat restudy after one week?|!restudy
+R02|E|Can restudy outperform testing on a five-minute assessment?|!restudy
+R03|E|Do repeated retrieval attempts outperform a single retrieval after delay?|!retrieval_learning
+R04|R|Does the retrieval effect generalize to classroom quizzes?|!retrieval_learning
+R05|R|Does the effect extend to free recall of prose?|!free_recall
+R06|D|Does unsuccessful retrieval help when followed by correction?|!error_correction
+R07|D|Does multiple choice produce a different benefit from cued recall?|!test_format
+R08|N|Does a measurement-only probe leave later expected performance unchanged?|M3.Q.W4:M3.W4
+R09|U|Can retrieval before instruction benefit novices with no correct responses?|!pretesting
+R10|U|Can learners benefit from alternating recognition and recall at equal time cost?|!test_format
+C01|E|Do worked examples improve novice algebra performance over solving alone?|!worked_examples
+C02|E|Does separating diagrams and relevant text impose split attention costs?|!presentation
+C03|E|Does redundant guidance hinder advanced learners?|!guidance
+C04|R|Does the worked example benefit transfer to geometry?|!worked_examples
+C05|R|Does the expertise reversal replicate under multimedia instruction?|!presentation
+C06|D|Does gradually fading guidance outperform abrupt removal?|!guidance
+C07|N|Does irrelevant formatting leave performance unchanged?|!presentation
+C08|N|Do identical one-session exposures leave identical transfer under equal labels?|M6:M6:T
+C09|U|Can prior skill predict the point at which guidance becomes harmful?|!guidance
+C10|U|Can shorter sessions reduce overload at fixed total exposure?|!load
+P01|E|Does personalized vocabulary review beat fixed review over a semester?|!item_specific_memory
+P02|E|Can step tutoring outperform answer-only tutoring?|!tutor_actions
+P03|E|Does targeted extra practice raise scores relative to no review?|A.W4:W4
+P04|R|Does the same targeting policy improve transfer?|A.W4:W4:T
+P05|R|Does the personalized-review result extend to multiple mathematics skills?|!item_specific_memory
+P06|D|Can adaptive allocation beat uniform practice with the same item budget?|A.W4:M2.W4
+P07|D|Does allocating items by current errors beat rewarding high scores?|A.W4:H.W4
+P08|N|How large is the realized gap between complementary random allocations?|B.W4:J.W4
+P09|U|Does targeted review retain an advantage after 24 ticks?|A.W24:M2.W24
+P10|U|Can adaptive targeting improve transfer at fixed total dosage?|A.W4:M2.W4:T
+M01|E|Do interpolated quizzes reduce mind wandering during lectures?|!attention
+M02|E|Do interpolated tests improve note taking?|!note_taking
+M03|E|Does a motivational message affect completion?|!motivation
+M04|R|Does intermittent testing affect attention in a second subject?|!attention
+M05|R|Do motivational prompts alter persistence during online mathematics?|!motivation
+M06|D|Does giving a choice of tasks improve engagement?|!choice
+M07|N|Does an encouragement message without instructional content leave learning unchanged?|!motivation
+M08|N|Does inserting an empty practice event alter retention?|M2.M0.W2:M2.W2
+M09|U|Can a behavioral lapse be distinguished from an unobserved response?|!missingness
+M10|U|Do self-selected breaks offset fatigue after controlling for total time?|!fatigue
+T01|E|Does target practice change performance on a related skill?|M4:W0:T
+T02|E|Is improvement larger on the trained skill than on a related skill?|specificity
+T03|E|Does repeated testing facilitate novel inference more than restudy?|!inference
+T04|R|Does the target versus transfer contrast persist with distributed practice?|specificityS
+T05|R|Does transfer persist one interval after training?|M4.W1:W1:T
+T06|D|Can different surface features reverse transfer?|!item_features
+T07|D|Can longer training induce negative transfer to a conflicting rule?|!conflicting_rules
+T08|N|Does measuring a target skill alter transfer without training?|Q.W2:W2:T
+T09|U|Does spacing improve transfer at tick 14 with matched final exposure?|S2.W2.S2.W12:W2.M4.W12:T
+T10|U|Can training a second skill interfere with the first?|!bidirectional_training
+B01|E|Does correcting a wrong answer improve delayed performance?|!error_correction
+B02|E|Does feedback timing affect multiple-choice retention?|!feedback
+B03|E|Does explanatory feedback outperform correctness-only signals?|!feedback
+B04|R|Does a common-error hint help in online mathematics?|!feedback
+B05|R|Does video feedback outperform text on equivalent content?|!presentation
+B06|D|Can praise impair later learning relative to task-specific feedback?|!feedback
+B07|N|Does an identical assessment repeated at the same tick yield new evidence?|repeat
+B08|N|Does observing an answer without giving feedback alter the latent score?|M4.Q:M4
+B09|U|Should an uncertain tutor withhold a hint when the error cause is ambiguous?|!tutor_actions
+B10|U|Does correcting misconceptions early reduce later dependence on hints?|!misconceptions
+I01|E|Do initially stronger learners retain an advantage after equal practice?|rank
+I02|E|Do lower initial scores predict larger raw gains on equal practice?|gain
+I03|E|Is the fraction of remaining mastery acquired constant across learners?|fraction
+I04|R|Does the starting-score advantage persist after a delay?|rankDelay
+I05|R|Does proportional learning remain constant in spaced mode without gaps?|fractionS
+I06|D|Can raw gain differences be interpreted as distinct learning rates?|gainRate
+I07|D|Does baseline rank predict relative benefit of targeted versus uniform practice?|adaptiveRank
+I08|N|Does identical starting history with different branch names alter practice gains?|M3.W1:M3.W1
+I09|U|Does initial target mastery predict transfer gains after eight items?|transferRank
+I10|U|Does an observed diagnostic test preserve the ordering of true mastery?|observedRank
+L01|E|Do different latent states produce the same short observed score?|collision
+L02|E|Can matched observed scores diverge after equal practice?|future
+L03|E|Does a later probe reduce uncertainty within baseline score groups?|uncertainty
+L04|R|Do score collisions persist with a longer diagnostic?|collision32
+L05|R|Do matched scores diverge on delayed transfer?|futureT
+L06|D|Can one observed pretest identify who benefits more from review?|policy
+L07|N|Does a fork without treatment disturb the parent?|parent
+L08|N|Does branch execution order change the delayed effect?|order
+L09|U|Does adding a later assessment improve prediction of retention?|predict
+L10|U|When should a tutor abstain from individual recommendations?|abstain
