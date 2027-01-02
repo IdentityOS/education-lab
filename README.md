@@ -13,6 +13,7 @@ Our long-term vision is to help researchers examine educational approaches befor
 ## Research reasoning and review
 
 - [Research decision ledger: v0.1 through IEL-011](docs/RESEARCH_DECISION_LEDGER.md): recorded evidence, why each experiment mattered, trade-offs, alternative explanations, decisions and concrete reviewer questions. Includes dated corrections and independent-validation limits.
+- [Original artifact provenance and publication audit](docs/reviews/2026-12-18-EVIDENCE-RETENTION.md): verified original execution archive hashes, retention status and remaining public verification limitations.
 - [Evidence-first research cycle](RESEARCH_CYCLE.md) and [prospective decision record template](docs/RESEARCH_DECISION_TEMPLATE.md): required before and after every substantive run.
 - [Annual roadmap](ROADMAP_2027.md) and [collaborator success framework](COLLABORATOR_SUCCESS.md).
 
